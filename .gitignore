@@ -1,0 +1,46 @@
+# build output
+bin/
+obj/
+.vs/
+*.user
+*.tmod
+
+# private: art sources, trailer, lab tooling, internal design notes (not part of the open-source repo)
+# (the internal docs are untracked at the history squash; only docs/guide/ is public)
+docs/*.md
+CLAUDE.md
+.claude/
+Private/
+tools/lab.py
+tools/ps1/
+tools/out/
+shots/
+.claude/settings.local.json
+.mcp.json
+.env
+
+# art work files, in case they end up outside Private
+*.aseprite
+*.ase
+*.psd
+*.kra
+
+# video and renders
+*.mp4
+*.mkv
+*.mov
+*.webm
+
+# OS, editor and tool junk
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp

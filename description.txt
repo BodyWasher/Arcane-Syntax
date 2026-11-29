@@ -1,0 +1,12 @@
+Arcane Syntax — modular spellcrafting mod inspired by Ars Nouveau, built for Terraria.
+Build spells from chains of 101 glyphs across 5 book tiers, Boss Seals, and Spell Scrolls.
+
+Controls:
+- LMB: Cast selected spell
+- RMB on book / X: Spell editor & built-in Handbook ("?")
+- Hold V: Radial spell wheel
+- RMB on Scribe's Desk: Write Spell Scrolls
+
+Start: Craft the Scribe's Desk (20 Stone + 10 Wood + 2 Fallen Stars at a Work Bench).
+Source code, bug reports and ideas: https://github.com/BodyWasher/Arcane-Syntax
+Full English & Russian localization. Open "?" in any book for all glyphs and recipes.

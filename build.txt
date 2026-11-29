@@ -1,0 +1,7 @@
+displayName = Arcane Syntax
+author = bodywasher
+version = 1.0.0
+side = Both
+homepage = https://github.com/BodyWasher/Arcane-Syntax
+
+buildIgnore = .claude/*, .git/*, .vs/*, bin/*, obj/*, docs/*, *.md, .gitignore, .gitattributes, *.csproj, *.sln, *.user, *.gitkeep, tools/*, *.py, Private/*, *.fx, *.fxh

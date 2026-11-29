@@ -1,0 +1,826 @@
+Items: {
+	ScrollPaper: {
+		DisplayName: Бумага для свитков
+		Tooltip: Один лист на любой свиток. Свитки пишут на Столе писца.
+	}
+
+	SpellScrollI: {
+		DisplayName: Свиток I
+		Tooltip: ""
+	}
+
+	SpellScrollII: {
+		DisplayName: Свиток II
+		Tooltip: ""
+	}
+
+	SpellScrollIII: {
+		DisplayName: Свиток III
+		Tooltip: ""
+	}
+
+	SpellScrollIV: {
+		DisplayName: Свиток IV
+		Tooltip: ""
+	}
+
+	SpellScrollV: {
+		DisplayName: Свиток V
+		Tooltip: ""
+	}
+
+	ApprenticeSpellbook: {
+		DisplayName: Книга ученика
+		Tooltip: Книга второго тира: длиннее цепочки и больше заклинаний.
+	}
+
+	GlyphForge: {
+		DisplayName: Стол писца
+		Tooltip: Здесь пустой глиф заполняется сутью и становится глифом.
+	}
+
+	BlankGlyphI: {
+		DisplayName: Пустой глиф I
+		Tooltip: Заготовка глифа тира I. Заполни её сутью на Столе писца.
+	}
+
+	BlankGlyphII: {
+		DisplayName: Пустой глиф II
+		Tooltip: Заготовка глифа тира II. Заполни её сутью на Столе писца.
+	}
+
+	NoviceSpellbook: {
+		DisplayName: Книга новичка
+		Tooltip: Первая книга заклинаний. Собери заклинание из глифов.
+	}
+
+	MageSpellbook: {
+		DisplayName: Книга мага
+		Tooltip: Книга третьего тира: 7 глифов в цепочке, 7 заклинаний, сила ×4.
+	}
+
+	BlankGlyphIII: {
+		DisplayName: Пустой глиф III
+		Tooltip: Заготовка глифа тира III. Заполни её сутью на Столе писца.
+	}
+
+	NoviceSeal: {
+		DisplayName: Печать новичка
+		Tooltip: Трофей Глаза Ктулху. Книга новичка: +1 слот в цепочке, сила ×1,25.
+	}
+
+	ApprenticeSeal: {
+		DisplayName: Печать ученика
+		Tooltip: Трофей Скелетрона. Книга ученика: +1 слот в цепочке, сила ×1,25.
+	}
+
+	MageSeal: {
+		DisplayName: Печать мага
+		Tooltip: Трофей последнего механического босса. Книга мага: +1 слот в цепочке, сила ×1,25.
+	}
+
+	ArchmageSpellbook: {
+		DisplayName: Книга архимага
+		Tooltip: Книга четвёртого тира: 9 глифов в цепочке, 9 заклинаний, сила ×7.
+	}
+
+	BlankGlyphIV: {
+		DisplayName: Пустой глиф IV
+		Tooltip: Заготовка глифа тира IV. Заполни её сутью на Столе писца.
+	}
+
+	ArchmageSeal: {
+		DisplayName: Печать архимага
+		Tooltip: Трофей Культиста-лунатика. Книга архимага: +1 слот в цепочке, сила ×1,25.
+	}
+
+	GreatestWizardSpellbook: {
+		DisplayName: Книга величайшего волшебника
+		Tooltip: Книга пятого тира: 11 глифов в цепочке, 10 заклинаний, сила ×11.
+	}
+
+	BlankGlyphV: {
+		DisplayName: Пустой глиф V
+		Tooltip: Заготовка глифа тира V. Заполни её сутью на Столе писца.
+	}
+
+	GreatestWizardSeal: {
+		DisplayName: Печать величайшего волшебника
+		Tooltip: Трофей Лунного лорда. Книга величайшего волшебника: +1 слот в цепочке, сила ×1,25.
+	}
+}
+
+Buffs: {
+	RewindSpent: {
+		DisplayName: Откат потрачен
+		Description: Время ещё не готово повернуться вспять.
+	}
+}
+
+Projectiles: {
+	LaserBeam.DisplayName: Магический луч
+	SporeBolt.DisplayName: Магическая спора
+	WispOrb.DisplayName: Блуждающий огонёк
+	SpellBolt.DisplayName: Магический снаряд
+	LightOrb.DisplayName: Магический огонёк
+	StreamDrop.DisplayName: Магическая капля
+	ShardBolt.DisplayName: Магический осколок
+	BoomerangBolt.DisplayName: Магический бумеранг
+	MeteorBolt.DisplayName: Магический метеор
+	FallingStar.DisplayName: Падающая звезда
+	LightningArc.DisplayName: Разряд молнии
+	BoulderBolt.DisplayName: Магический валун
+	FlameBolt.DisplayName: Магическое пламя
+	SpiritBolt.DisplayName: Дух
+	NeedleBolt.DisplayName: Магическая игла
+	StarsongBolt.DisplayName: Звезда песни
+	NebulaBolt.DisplayName: Сгусток туманности
+	SpearBolt.DisplayName: Магическое копьё
+	SlashSwing.DisplayName: Магический клинок
+	SupernovaBlast.DisplayName: Сверхновая
+	SentenceBlade.DisplayName: Клинок приговора
+	SwapRibbon.DisplayName: Обмен
+	RicochetRing.DisplayName: Рикошет
+	OrbitalStrike.DisplayName: Столб света
+	SingularityOrb.DisplayName: Сингулярность
+	ShowerStar.DisplayName: Звезда ливня
+	CursorStrike.DisplayName: Удар курсора
+}
+
+Glyphs: {
+	BounceAugment: {
+		DisplayName: Отскок
+		Description: Отскакивает от стен 3 раза.
+	}
+
+	DelayEffect: {
+		DisplayName: Задержка
+		Description: Всё справа срабатывает через секунду.
+	}
+
+	RecallEffect: {
+		DisplayName: Возвращение
+		Description: Домой, как волшебное зеркало.
+	}
+
+	HealEffect: {
+		DisplayName: Лечение I
+		Description: Лечит 5 здоровья.
+	}
+
+	BleedEffect: {
+		DisplayName: Кровотечение
+		Description: Рана, урон каждую секунду.
+	}
+
+	PoisonEffect: {
+		DisplayName: Яд
+		Description: Отравляет.
+	}
+
+	ChillEffect: {
+		DisplayName: Холод
+		Description: Замедляет.
+	}
+
+	IlluminateEffect: {
+		DisplayName: Озарение
+		Description: Подсвечивает руду и сокровища.
+	}
+
+	ExplosionEffect: {
+		DisplayName: Взрыв
+		Description: Бьёт всех вокруг, блоки не ломает.
+	}
+
+	WaterEffect: {
+		DisplayName: Вода
+		Description: Выливает воду, цель мокнет.
+	}
+
+	PiggyBankEffect: {
+		DisplayName: Копилка
+		Description: Открывает летающую копилку.
+	}
+
+	DigIIEffect: {
+		DisplayName: Копание II
+		Description: Ломает блок, как расплавленная кирка.
+	}
+
+	HoneyEffect: {
+		DisplayName: Мёд
+		Description: На тебе лечит, на враге замедляет.
+	}
+
+	LaserForm: {
+		DisplayName: Лазер
+		Description: Быстрый луч, бьёт очень далеко.
+	}
+
+	SporesForm: {
+		DisplayName: Споры
+		Description: Кольцо спор вокруг тебя.
+	}
+
+	SplitAugment: {
+		DisplayName: Разделение
+		Description: Вдвое больше снарядов, каждый слабее.
+	}
+
+	PierceAugment: {
+		DisplayName: Пробивание
+		Description: Пробивает ещё 2 цели.
+	}
+
+	RadiusAugment: {
+		DisplayName: Радиус
+		Description: Шире или больше область, но слабее.
+	}
+
+	ExtendAugment: {
+		DisplayName: Продление
+		Description: Глиф слева держится дольше.
+	}
+
+	LaunchEffect: {
+		DisplayName: Подброс
+		Description: Подбрасывает. На тебе: прыжок.
+	}
+
+	FellEffect: {
+		DisplayName: Рубка
+		Description: Рубит дерево.
+	}
+
+	FrostIgniteEffect: {
+		DisplayName: Холодный поджог
+		Description: Ледяной огонь.
+	}
+
+	FeatherfallEffect: {
+		DisplayName: Пёрышко
+		Description: Медленное падение.
+	}
+
+	WispForm: {
+		DisplayName: Блуждающий огонёк
+		Description: Летит за курсором, пока держишь кнопку.
+	}
+
+	ProjectileForm: {
+		DisplayName: Снаряд
+		Description: Летит к курсору, срабатывает при ударе.
+	}
+
+	TouchForm: {
+		DisplayName: Касание
+		Description: Срабатывает у курсора, недалеко от тебя.
+	}
+
+	SelfForm: {
+		DisplayName: На себя
+		Description: Срабатывает на тебе.
+	}
+
+	HarmEffect: {
+		DisplayName: Урон
+		Description: Магический урон.
+	}
+
+	IgniteEffect: {
+		DisplayName: Поджог
+		Description: Поджигает. Усиление: адский огонь.
+	}
+
+	DigEffect: {
+		DisplayName: Копание I
+		Description: Ломает блок, как платиновая кирка.
+	}
+
+	LightEffect: {
+		DisplayName: Свет
+		Description: Шар света. На тебе: летает за тобой.
+	}
+
+	PushEffect: {
+		DisplayName: Толчок
+		Description: Отталкивает. На тебе: рывок к курсору.
+	}
+
+	AmplifyAugment: {
+		DisplayName: Усиление
+		Description: Глиф слева сильнее на 50%.
+	}
+
+	StreamForm: {
+		DisplayName: Струя
+		Description: Капли дугой, каждая пробивает одну цель.
+	}
+
+	ShardsForm: {
+		DisplayName: Осколки
+		Description: Веер из 5 слабых осколков.
+	}
+
+	BoomerangForm: {
+		DisplayName: Бумеранг
+		Description: Летит к курсору и возвращается.
+	}
+
+	MeteorForm: {
+		DisplayName: Метеор
+		Description: Падает с неба на курсор сквозь блоки.
+	}
+
+	BlightEffect: {
+		DisplayName: Порча
+		Description: Проклятое пламя и ихор.
+	}
+
+	SnareEffect: {
+		DisplayName: Оковы
+		Description: Держит цель на месте секунду.
+	}
+
+	BlinkEffect: {
+		DisplayName: Скачок
+		Description: Телепорт в точку попадания.
+	}
+
+	HealIIEffect: {
+		DisplayName: Лечение II
+		Description: Лечит 10 здоровья.
+	}
+
+	DigIIIEffect: {
+		DisplayName: Копание III
+		Description: Ломает блок, как мифриловая кирка.
+	}
+
+	VenomEffect: {
+		DisplayName: Яд II
+		Description: Сильный яд.
+	}
+
+	StarfallEffect: {
+		DisplayName: Звездопад
+		Description: С неба падает звезда.
+	}
+
+	EvaporateEffect: {
+		DisplayName: Испарение
+		Description: Убирает воду и лаву.
+	}
+
+	CrushEffect: {
+		DisplayName: Сокрушение
+		Description: Удар сквозь 20 защиты, сильно отбрасывает.
+	}
+
+	RetributionEffect: {
+		DisplayName: Расплата
+		Description: Сильнее за каждый дебафф на цели.
+	}
+
+	VampirismEffect: {
+		DisplayName: Вампиризм
+		Description: Метка: урон по цели лечит тебя.
+	}
+
+	IceEffect: {
+		DisplayName: Лёд
+		Description: Ставит временный блок льда.
+	}
+
+	ShadowflameEffect: {
+		DisplayName: Теневое пламя
+		Description: Жжёт теневым пламенем.
+	}
+
+	RageEffect: {
+		DisplayName: Ярость
+		Description: Бафф зелья ярости.
+	}
+
+	WrathEffect: {
+		DisplayName: Гнев
+		Description: Бафф зелья гнева.
+	}
+
+	MagicPowerEffect: {
+		DisplayName: Магическая сила
+		Description: Бафф зелья магической силы.
+	}
+
+	EnduranceEffect: {
+		DisplayName: Выносливость
+		Description: Бафф зелья выносливости.
+	}
+
+	LifeforceEffect: {
+		DisplayName: Жизненная сила
+		Description: Бафф зелья жизненной силы.
+	}
+
+	ThornsEffect: {
+		DisplayName: Шипы
+		Description: Бафф зелья шипов.
+	}
+
+	InvisibilityEffect: {
+		DisplayName: Невидимость
+		Description: Бафф зелья невидимости.
+	}
+
+	LightningAugment: {
+		DisplayName: Молния
+		Description: Перескакивает на соседнего врага.
+	}
+
+	RadiusIIAugment: {
+		DisplayName: Радиус II
+		Description: Как два Радиуса в одном слоте.
+	}
+
+	HomingAugment: {
+		DisplayName: Преследование
+		Description: Снаряд наводится на врага.
+	}
+
+	AccelerateAugment: {
+		DisplayName: Ускорение
+		Description: Снаряд быстрее и дальше.
+	}
+
+	PhaseAugment: {
+		DisplayName: Сквозь стены
+		Description: Снаряд летит сквозь блоки.
+	}
+
+	GreedEffect: {
+		DisplayName: Жадность
+		Description: Метка: может выпасть двойной лут.
+	}
+
+	LavaEffect: {
+		DisplayName: Лава
+		Description: Выливает лаву.
+	}
+
+	PlummetEffect: {
+		DisplayName: Низвержение
+		Description: Швыряет вниз. На тебе: нырок.
+	}
+
+	BoulderForm: {
+		DisplayName: Валун
+		Description: Катится и прыгает, бьёт на 250%. Медленный.
+	}
+
+	FlamethrowerForm: {
+		DisplayName: Огнемёт
+		Description: Пламя вблизи, игнорирует 15 защиты.
+	}
+
+	NeedleForm: {
+		DisplayName: Иглы
+		Description: 2-4 иглы летят прямо, потом падают.
+	}
+
+	StarsongForm: {
+		DisplayName: Звёздная песнь
+		Description: Две звезды дугой к курсору сквозь блоки.
+	}
+
+	SpearForm: {
+		DisplayName: Копьё
+		Description: Втыкается и через секунду взрывается.
+	}
+
+	SlashForm: {
+		DisplayName: Взмах
+		Description: Магический клинок рубит всех на дуге.
+	}
+
+	OrbitalForm: {
+		DisplayName: Орбитальный удар
+		Description: Пока держишь кнопку, с неба жжёт широкий столб света и идёт за курсором. Маны ест очень много.
+	}
+
+	SingularityForm: {
+		DisplayName: Сингулярность
+		Description: Перед книгой вырастает чёрная сфера и летит к курсору, там раздувается, затягивает врагов и взрывается.
+	}
+
+	StarShowerForm: {
+		DisplayName: Звёздный ливень
+		Description: Залп звёзд падает сверху веером, и каждая проходит через курсор.
+	}
+
+	GreatCursorForm: {
+		DisplayName: Великий курсор
+		Description: Кликай — удар прямо в курсор, на любом расстоянии. Частые клики разгоняют накал: чем чаще, тем больнее.
+	}
+
+	NebulaForm: {
+		DisplayName: Туманность
+		Description: Большой сгусток сам летит к врагу.
+	}
+
+	SpiritForm: {
+		DisplayName: Дух
+		Description: Сам находит врагов и перескакивает.
+	}
+
+	HealIIIEffect: {
+		DisplayName: Лечение III
+		Description: Лечит 15 здоровья.
+	}
+
+	DigIVEffect: {
+		DisplayName: Копание IV
+		Description: Ломает даже кирпичи ящеров.
+	}
+
+	SiphonEffect: {
+		DisplayName: Сифон
+		Description: Метка: урон лечит самого раненого рядом.
+	}
+
+	BetsysCurseEffect: {
+		DisplayName: Проклятие Бетси
+		Description: Снимает 40 защиты.
+	}
+
+	BloodPriceEffect: {
+		DisplayName: Кровавая плата
+		Description: Тройной урон за 15 твоего здоровья.
+	}
+
+	EchoEffect: {
+		DisplayName: Эхо
+		Description: Всё справа срабатывает ещё раз, слабее.
+	}
+
+	ShatterAugment: {
+		DisplayName: Осколочность
+		Description: Снаряд разлетается на осколки с цепочкой.
+	}
+
+	PierceIIAugment: {
+		DisplayName: Пробивание II
+		Description: Пробивает ещё 4 цели.
+	}
+
+	DelayIIEffect: {
+		DisplayName: Задержка II
+		Description: Всё справа срабатывает через полсекунды.
+	}
+
+	AccelerateIIAugment: {
+		DisplayName: Ускорение II
+		Description: Как два Ускорения в одном слоте.
+	}
+
+	DigVEffect: {
+		DisplayName: Копание V
+		Description: Ломает люминит.
+	}
+
+	SupernovaEffect: {
+		DisplayName: Сверхновая
+		Description: Звезда сжимается в точке и взрывается по огромной площади.
+	}
+
+	DaybreakEffect: {
+		DisplayName: Проклятие дня
+		Description: Цель разгорается: урон со временем растёт к концу.
+	}
+
+	PullEffect: {
+		DisplayName: Притяжение
+		Description: Тянет существо к тебе. По блоку или на себя тянет тебя, как крюк.
+	}
+
+	StasisEffect: {
+		DisplayName: Стазис
+		Description: Существо замирает на 2 секунды. Боссы только замедляются.
+	}
+
+	AmplifyIIAugment: {
+		DisplayName: Усиление II
+		Description: Как два Усиления в одном слоте.
+	}
+
+	SplitIIAugment: {
+		DisplayName: Разделение II
+		Description: Вчетверо больше снарядов, урон режется как от одного Разделения.
+	}
+
+	RewindEffect: {
+		DisplayName: Откат
+		Description: Несёт тебя назад по твоему пути на 3 секунды, с тем HP. Потом 30 секунд нельзя.
+	}
+
+	BarrierEffect: {
+		DisplayName: Барьер
+		Description: Щит на 50 HP. Повторный каст только дозаряжает его.
+	}
+
+	SentenceEffect: {
+		DisplayName: Приговор
+		Description: Через 3 секунды клинок собирается над тобой и влетает в цель на 30% урона, что она получила.
+	}
+
+	LevitationEffect: {
+		DisplayName: Левитация
+		Description: Поднимает существо, держит в воздухе и бросает о землю.
+	}
+
+	SwapEffect: {
+		DisplayName: Обмен
+		Description: Ты и существо меняетесь местами. Не с боссами и не с червями.
+	}
+
+	RicochetAugment: {
+		DisplayName: Рикошет
+		Description: После попадания снаряд летит к следующему врагу. Два раза за глиф.
+	}
+
+	FuseAugment: {
+		DisplayName: Фитиль
+		Description: Аугменты формы после него срабатывают позже, прямо в полёте.
+	}
+}
+
+Keybinds: {
+	OpenEditor.DisplayName: Редактор заклинаний
+	SpellWheel.DisplayName: Колесо заклинаний
+}
+
+Book: {
+	Limits: Тир {0} · слотов в цепочке: {1} · заклинаний: {2} · сила ×{3}
+	Current: Заклинание: {0}
+	Unnamed: Страница {0}
+	Mana: Мана: {0}
+	Controls: ПКМ здесь или [X] — редактор, зажать [V] — колесо заклинаний
+	Sealed: Печать: +1 слот, сила ×1,25
+}
+
+Editor: {
+	ScrollUnnamed: Свиток без имени
+	Inscribe: Вписать x{0}
+	ScrollCount: Свитков
+	ScrollCountTip: Колесо или кнопки, с Shift по 10, ПКМ по +10 и +100 убавляет. Хватает на {0}
+	ScrollBroken: Свиток с ошибкой
+	KindForm: Формы
+	KindEffect: Эффекты
+	KindAugment: Аугменты
+	KindFormOne: Форма
+	KindEffectOne: Эффект
+	KindAugmentOne: Аугмент
+	Meta: "{0} · тир {1}"
+	MetaMana: мана {0}
+	MetaWeight: вес {0}
+	Unnamed: Стр. {0}
+	Chain: Цепочка
+	ManaTip: Мана заклинания: {0} (у тебя {1}). Книга даёт скидку.
+	WeightTip: Вес {0}: каст медленнее на {1}%.
+	ScrollManaTip: Мана одного свитка: {0}.
+	Clear: Очистить
+	Active: Активно
+	MakeActive: Выбрать
+	UnknownGlyph: Глиф ещё не изучен
+	DelayIdle: Эта Задержка ничего не откладывает и не ускоряет каст.
+	GlyphIdle: Здесь ничего не делает: стоит в заклинании, тратит ману и ничего не делает.
+}
+
+Wheel: {
+	Unnamed: Страница {0}
+	Mana: мана {0}
+	Empty: пусто
+}
+
+Errors: {
+	None: ""
+	Empty: Цепочка пуста.
+	Missing: В цепочке глиф, которого больше нет в моде. Убери его.
+	FormFirst: Первой должна стоять форма.
+	OneForm: «{0}»: форма может быть только одна и только первой.
+	NeedEffect: Нужен хотя бы один эффект.
+	TooManyAugments: На «{1}» уже максимум «{0}».
+	TierLocked: «{0}» нужна книга выше тиром.
+	OnlyOnce: «{0}» можно поставить в заклинание только один раз.
+	TooManyRepeats: «{0}» можно поставить в заклинание не больше трёх раз.
+	NotLearned: «{0}» ещё не изучен.
+	TooLong: Цепочка длиннее, чем позволяет книга.
+}
+
+Starter: {
+	Spark: Искра
+	Pick: Кирка
+}
+
+GlyphItem: {
+	Name: Глиф: {0}
+	Meta: "{0} · тир {1}"
+	Use: Используй, чтобы изучить навсегда
+	Known: Уже изучен
+	Learned: Изучен глиф: {0}
+	AnyCopperAxe: Медный или оловянный топор
+}
+
+Tiles.GlyphForgeTile.MapEntry: Стол писца
+
+RecipeGroups: {
+	CopperWatch: Медные или оловянные часы
+	IronOre: Железная или свинцовая руда
+	EvilOre: Демонитовая или кримтановая руда
+	EvilScale: Теневая чешуя или тканевый образец
+	CobaltBar: Кобальтовый или палладиевый слиток
+	LunarFragment: любой небесный фрагмент
+	IchorOrCursedFlame: Ихор или проклятое пламя
+	MythrilBar: Мифриловый или орихалковый слиток
+}
+
+BookSeal: {
+	Applied: Книга усилена!
+	Use: Используй, чтобы навсегда усилить книгу этого тира
+	Known: Книга этого тира уже усилена
+	LastMechCondition: Когда побеждены все три механических босса
+}
+
+Scroll: {
+	Tier: Свиток {0} · сила ×{1:0.##}
+	Empty: Пустой свиток
+	Mana: "{0} маны"
+	Broken: Заклинание в свитке не работает
+	Use: Используй, чтобы прочитать заклинание. Свиток тратится.
+	NeedDesk: Нужен Стол писца рядом
+	NeedBook: Нужна книга заклинаний
+	NoMaterials: Не хватает бумаги или добавки
+	Inscribed: Вписано свитков: {0}
+}
+
+BloodPrice.Death: "{0} заплатил кровью сполна."
+SelfHarm.Death: "{0} пал от собственного заклинания."
+
+Reactions: {
+	Freeze: Заморозка!
+	Shatter: Раскол!
+	Steam: Пар!
+	Conduct: Проводник!
+	ToxicBlood: Отравленная кровь!
+}
+
+Lab.Off: Команды лаборатории выключены. Включить: Настройки модов → Arcane Syntax → Разработка.
+
+Configs: {
+	LabConfig: {
+		DisplayName: Разработка
+
+		LabCommands: {
+			Label: Команды лаборатории (/as)
+			Tooltip: Команды для разработки и тестов: бессмертие, глифы, книги, спавн. Для обычной игры выключены. В мультиплеере решает хозяин сервера.
+		}
+	}
+
+	VisualsConfig: {
+		DisplayName: Визуал
+
+		Preset: {
+			Label: Пресет визуала
+			Tooltip:
+				'''
+				Аркейн синтакс — всё как задумано, частицы без ограничений.
+				Слабый — у частиц есть потолок, при массовых заклинаниях часть пропадает.
+				Слабейший — потолок ниже, без пикселей чернил.
+				'''
+		}
+
+		VanillaBookFont: {
+			Label: Обычный шрифт в книге
+			Tooltip: Текст книги и справочника — шрифтом Террарии вместо пиксельного.
+		}
+	}
+
+	VisualPreset: {
+		ArcaneSyntax: {
+			Label: Аркейн синтакс
+			Tooltip: ""
+		}
+
+		Weak: {
+			Label: Слабый
+			Tooltip: ""
+		}
+
+		Weakest: {
+			Label: Слабейший
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}

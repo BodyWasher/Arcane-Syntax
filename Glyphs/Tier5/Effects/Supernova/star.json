@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "keys": [
+    { "t": 0, "len": 1.24, "width": 5.5, "rot": 360, "alpha": 1, "diag": 0.32, "core": 39.5, "ease": "polyOut3" },
+    { "t": 14, "len": 0.07, "width": 2, "rot": 0, "alpha": 0, "diag": 0.35, "core": 8, "ease": "sineInOut" },
+    { "t": 16, "len": 1.25, "width": 5.5, "rot": 0, "alpha": 0.54, "diag": 0.97, "core": 1, "ease": "polyOut3" },
+    { "t": 30, "len": 0, "width": 2, "rot": -360, "alpha": 0, "diag": 0.35, "core": 8, "ease": "linear" }
+  ]
+}

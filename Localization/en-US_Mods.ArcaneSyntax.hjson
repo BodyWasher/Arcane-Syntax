@@ -1,0 +1,826 @@
+Items: {
+	ScrollPaper: {
+		DisplayName: Scroll Paper
+		Tooltip: One sheet for any scroll. Scrolls are written at the Scribe's Desk.
+	}
+
+	SpellScrollI: {
+		DisplayName: Scroll I
+		Tooltip: ""
+	}
+
+	SpellScrollII: {
+		DisplayName: Scroll II
+		Tooltip: ""
+	}
+
+	SpellScrollIII: {
+		DisplayName: Scroll III
+		Tooltip: ""
+	}
+
+	SpellScrollIV: {
+		DisplayName: Scroll IV
+		Tooltip: ""
+	}
+
+	SpellScrollV: {
+		DisplayName: Scroll V
+		Tooltip: ""
+	}
+
+	ApprenticeSpellbook: {
+		DisplayName: Apprentice Spellbook
+		Tooltip: A tier two spellbook: longer chains and more spells.
+	}
+
+	GlyphForge: {
+		DisplayName: Scribe's Desk
+		Tooltip: Fills a blank glyph with an essence to make a glyph.
+	}
+
+	BlankGlyphI: {
+		DisplayName: Blank Glyph I
+		Tooltip: A tier I glyph blank. Fill it with an essence at the Scribe's Desk.
+	}
+
+	BlankGlyphII: {
+		DisplayName: Blank Glyph II
+		Tooltip: A tier II glyph blank. Fill it with an essence at the Scribe's Desk.
+	}
+
+	NoviceSpellbook: {
+		DisplayName: Novice Spellbook
+		Tooltip: Your first spellbook. Build a spell out of glyphs.
+	}
+
+	MageSpellbook: {
+		DisplayName: Mage Spellbook
+		Tooltip: Tier three book: 7 glyphs per chain, 7 spells, power ×4.
+	}
+
+	BlankGlyphIII: {
+		DisplayName: Blank Glyph III
+		Tooltip: A tier III glyph blank. Fill it with an essence at the Scribe's Desk.
+	}
+
+	NoviceSeal: {
+		DisplayName: Novice Seal
+		Tooltip: A trophy of the Eye of Cthulhu. Novice Spellbook: +1 chain slot, power ×1.25.
+	}
+
+	ApprenticeSeal: {
+		DisplayName: Apprentice Seal
+		Tooltip: A trophy of Skeletron. Apprentice Spellbook: +1 chain slot, power ×1.25.
+	}
+
+	MageSeal: {
+		DisplayName: Mage Seal
+		Tooltip: A trophy of the last mechanical boss. Mage Spellbook: +1 chain slot, power ×1.25.
+	}
+
+	ArchmageSpellbook: {
+		DisplayName: Archmage Spellbook
+		Tooltip: Tier four book: 9 glyphs per chain, 9 spells, power ×7.
+	}
+
+	BlankGlyphIV: {
+		DisplayName: Blank Glyph IV
+		Tooltip: A tier IV glyph blank. Fill it with an essence at the Scribe's Desk.
+	}
+
+	ArchmageSeal: {
+		DisplayName: Archmage Seal
+		Tooltip: A trophy of the Lunatic Cultist. Archmage Spellbook: +1 chain slot, power ×1.25.
+	}
+
+	GreatestWizardSpellbook: {
+		DisplayName: Greatest Wizard Spellbook
+		Tooltip: Tier five book: 11 glyphs per chain, 10 spells, power ×11.
+	}
+
+	BlankGlyphV: {
+		DisplayName: Blank Glyph V
+		Tooltip: A tier V glyph blank. Fill it with an essence at the Scribe's Desk.
+	}
+
+	GreatestWizardSeal: {
+		DisplayName: Greatest Wizard Seal
+		Tooltip: A trophy of the Moon Lord. Greatest Wizard Spellbook: +1 chain slot, power ×1.25.
+	}
+}
+
+Buffs: {
+	RewindSpent: {
+		DisplayName: Rewind spent
+		Description: Time is not ready to turn back yet.
+	}
+}
+
+Projectiles: {
+	LaserBeam.DisplayName: Magic Beam
+	SporeBolt.DisplayName: Magic Spore
+	WispOrb.DisplayName: Wandering Wisp
+	SpellBolt.DisplayName: Spell Bolt
+	LightOrb.DisplayName: Spell Light
+	StreamDrop.DisplayName: Magic Drop
+	ShardBolt.DisplayName: Magic Shard
+	BoomerangBolt.DisplayName: Magic Boomerang
+	MeteorBolt.DisplayName: Magic Meteor
+	FallingStar.DisplayName: Falling Star
+	LightningArc.DisplayName: Lightning Arc
+	BoulderBolt.DisplayName: Magic Boulder
+	FlameBolt.DisplayName: Magic Flame
+	SpiritBolt.DisplayName: Spirit
+	NeedleBolt.DisplayName: Magic Needle
+	StarsongBolt.DisplayName: Song Star
+	NebulaBolt.DisplayName: Nebula Orb
+	SpearBolt.DisplayName: Magic Spear
+	SlashSwing.DisplayName: Magic Blade
+	SupernovaBlast.DisplayName: Supernova
+	SentenceBlade.DisplayName: Sentence Blade
+	SwapRibbon.DisplayName: Swap
+	RicochetRing.DisplayName: Ricochet
+	OrbitalStrike.DisplayName: Column of Light
+	SingularityOrb.DisplayName: Singularity
+	ShowerStar.DisplayName: Shower Star
+	CursorStrike.DisplayName: Cursor Strike
+}
+
+Glyphs: {
+	BounceAugment: {
+		DisplayName: Bounce
+		Description: Bounces off walls 3 times.
+	}
+
+	DelayEffect: {
+		DisplayName: Delay
+		Description: Everything to the right fires a second later.
+	}
+
+	RecallEffect: {
+		DisplayName: Recall
+		Description: Home, like a magic mirror.
+	}
+
+	HealEffect: {
+		DisplayName: Heal I
+		Description: Heals 5 HP.
+	}
+
+	BleedEffect: {
+		DisplayName: Bleed
+		Description: A wound, damage every second.
+	}
+
+	PoisonEffect: {
+		DisplayName: Poison
+		Description: Poisons.
+	}
+
+	ChillEffect: {
+		DisplayName: Chill
+		Description: Slows.
+	}
+
+	IlluminateEffect: {
+		DisplayName: Illuminate
+		Description: Highlights ore and treasure.
+	}
+
+	ExplosionEffect: {
+		DisplayName: Explosion
+		Description: Hits everyone around, keeps blocks.
+	}
+
+	WaterEffect: {
+		DisplayName: Water
+		Description: Pours water, the target gets wet.
+	}
+
+	PiggyBankEffect: {
+		DisplayName: Piggy Bank
+		Description: Opens a flying piggy bank.
+	}
+
+	DigIIEffect: {
+		DisplayName: Dig II
+		Description: Breaks a block like a molten pickaxe.
+	}
+
+	HoneyEffect: {
+		DisplayName: Honey
+		Description: Heals you, slows an enemy.
+	}
+
+	LaserForm: {
+		DisplayName: Laser
+		Description: A fast beam with a very long reach.
+	}
+
+	SporesForm: {
+		DisplayName: Spores
+		Description: A ring of spores around you.
+	}
+
+	SplitAugment: {
+		DisplayName: Split
+		Description: Twice as many bolts, each weaker.
+	}
+
+	PierceAugment: {
+		DisplayName: Pierce
+		Description: Pierces 2 more targets.
+	}
+
+	RadiusAugment: {
+		DisplayName: Radius
+		Description: Wider or a bigger area, but weaker.
+	}
+
+	ExtendAugment: {
+		DisplayName: Extend
+		Description: The glyph on the left lasts longer.
+	}
+
+	LaunchEffect: {
+		DisplayName: Launch
+		Description: Launches up. On you: a jump.
+	}
+
+	FellEffect: {
+		DisplayName: Fell
+		Description: Chops a tree.
+	}
+
+	FrostIgniteEffect: {
+		DisplayName: Frostfire
+		Description: Frostburn.
+	}
+
+	FeatherfallEffect: {
+		DisplayName: Featherfall
+		Description: Slow falling.
+	}
+
+	WispForm: {
+		DisplayName: Wandering Wisp
+		Description: Follows the cursor while you hold the button.
+	}
+
+	ProjectileForm: {
+		DisplayName: Projectile
+		Description: Flies to the cursor, triggers on impact.
+	}
+
+	TouchForm: {
+		DisplayName: Touch
+		Description: Triggers at the cursor, close to you.
+	}
+
+	SelfForm: {
+		DisplayName: Self
+		Description: Triggers on you.
+	}
+
+	HarmEffect: {
+		DisplayName: Harm
+		Description: Magic damage.
+	}
+
+	IgniteEffect: {
+		DisplayName: Ignite
+		Description: Sets on fire. Amplify: hellfire.
+	}
+
+	DigEffect: {
+		DisplayName: Dig I
+		Description: Breaks a block like a platinum pickaxe.
+	}
+
+	LightEffect: {
+		DisplayName: Light
+		Description: An orb of light. On you: follows you.
+	}
+
+	PushEffect: {
+		DisplayName: Push
+		Description: Pushes away. On you: a dash to the cursor.
+	}
+
+	AmplifyAugment: {
+		DisplayName: Amplify
+		Description: The glyph on the left is 50% stronger.
+	}
+
+	StreamForm: {
+		DisplayName: Stream
+		Description: Drops in an arc, each pierces one target.
+	}
+
+	ShardsForm: {
+		DisplayName: Shards
+		Description: A fan of 5 weak shards.
+	}
+
+	BoomerangForm: {
+		DisplayName: Boomerang
+		Description: Flies to the cursor and comes back.
+	}
+
+	MeteorForm: {
+		DisplayName: Meteor
+		Description: Falls from the sky onto the cursor through blocks.
+	}
+
+	BlightEffect: {
+		DisplayName: Blight
+		Description: Cursed flames and ichor.
+	}
+
+	SnareEffect: {
+		DisplayName: Snare
+		Description: Holds the target in place for a second.
+	}
+
+	BlinkEffect: {
+		DisplayName: Blink
+		Description: Teleports you where it hits.
+	}
+
+	HealIIEffect: {
+		DisplayName: Heal II
+		Description: Heals 10 HP.
+	}
+
+	DigIIIEffect: {
+		DisplayName: Dig III
+		Description: Breaks a block like a mythril pickaxe.
+	}
+
+	VenomEffect: {
+		DisplayName: Venom
+		Description: Strong venom.
+	}
+
+	StarfallEffect: {
+		DisplayName: Starfall
+		Description: A star falls from the sky.
+	}
+
+	EvaporateEffect: {
+		DisplayName: Evaporate
+		Description: Removes water and lava.
+	}
+
+	CrushEffect: {
+		DisplayName: Crush
+		Description: A hit through 20 defense, knocks back hard.
+	}
+
+	RetributionEffect: {
+		DisplayName: Retribution
+		Description: Stronger for each debuff on the target.
+	}
+
+	VampirismEffect: {
+		DisplayName: Vampirism
+		Description: Mark: damage to the target heals you.
+	}
+
+	IceEffect: {
+		DisplayName: Ice
+		Description: Places a temporary ice block.
+	}
+
+	ShadowflameEffect: {
+		DisplayName: Shadowflame
+		Description: Burns with shadowflame.
+	}
+
+	RageEffect: {
+		DisplayName: Rage
+		Description: The rage potion buff.
+	}
+
+	WrathEffect: {
+		DisplayName: Wrath
+		Description: The wrath potion buff.
+	}
+
+	MagicPowerEffect: {
+		DisplayName: Magic Power
+		Description: The magic power potion buff.
+	}
+
+	EnduranceEffect: {
+		DisplayName: Endurance
+		Description: The endurance potion buff.
+	}
+
+	LifeforceEffect: {
+		DisplayName: Lifeforce
+		Description: The lifeforce potion buff.
+	}
+
+	ThornsEffect: {
+		DisplayName: Thorns
+		Description: The thorns potion buff.
+	}
+
+	InvisibilityEffect: {
+		DisplayName: Invisibility
+		Description: The invisibility potion buff.
+	}
+
+	LightningAugment: {
+		DisplayName: Lightning
+		Description: Jumps to a nearby enemy.
+	}
+
+	RadiusIIAugment: {
+		DisplayName: Radius II
+		Description: Two Radius in one slot.
+	}
+
+	HomingAugment: {
+		DisplayName: Homing
+		Description: The bolt homes in on an enemy.
+	}
+
+	AccelerateAugment: {
+		DisplayName: Accelerate
+		Description: The bolt flies faster and further.
+	}
+
+	PhaseAugment: {
+		DisplayName: Phase
+		Description: The bolt passes through blocks.
+	}
+
+	GreedEffect: {
+		DisplayName: Greed
+		Description: Mark: may drop double loot.
+	}
+
+	LavaEffect: {
+		DisplayName: Lava
+		Description: Pours lava.
+	}
+
+	PlummetEffect: {
+		DisplayName: Plummet
+		Description: Hurls down. On you: a dive.
+	}
+
+	BoulderForm: {
+		DisplayName: Boulder
+		Description: Rolls and bounces, hits for 250%. Slow.
+	}
+
+	FlamethrowerForm: {
+		DisplayName: Flamethrower
+		Description: Close range flame, ignores 15 defense.
+	}
+
+	NeedleForm: {
+		DisplayName: Needles
+		Description: 2-4 needles fly straight, then fall.
+	}
+
+	StarsongForm: {
+		DisplayName: Starsong
+		Description: Two stars arc to the cursor through blocks.
+	}
+
+	SpearForm: {
+		DisplayName: Spear
+		Description: Sticks in and explodes a second later.
+	}
+
+	SlashForm: {
+		DisplayName: Slash
+		Description: A magic blade cuts everyone along its arc.
+	}
+
+	OrbitalForm: {
+		DisplayName: Orbital Strike
+		Description: While you hold the button, a wide column of light burns down from the sky and follows the cursor. Very mana-hungry.
+	}
+
+	SingularityForm: {
+		DisplayName: Singularity
+		Description: A black sphere grows in front of the book and flies to the cursor, then swells, pulls enemies in and bursts.
+	}
+
+	StarShowerForm: {
+		DisplayName: Star Shower
+		Description: A volley of stars falls from above in a fan, every star through the cursor.
+	}
+
+	GreatCursorForm: {
+		DisplayName: Great Cursor
+		Description: Click to strike right at the cursor, at any range. Quick clicks build heat: the faster you click, the harder it hits.
+	}
+
+	NebulaForm: {
+		DisplayName: Nebula
+		Description: A big orb that flies to an enemy by itself.
+	}
+
+	SpiritForm: {
+		DisplayName: Spirit
+		Description: Finds enemies by itself and hops between them.
+	}
+
+	HealIIIEffect: {
+		DisplayName: Heal III
+		Description: Heals 15 HP.
+	}
+
+	DigIVEffect: {
+		DisplayName: Dig IV
+		Description: Breaks even Lihzahrd bricks.
+	}
+
+	SiphonEffect: {
+		DisplayName: Siphon
+		Description: Mark: damage heals the most wounded nearby.
+	}
+
+	BetsysCurseEffect: {
+		DisplayName: Betsy's Curse
+		Description: Removes 40 defense.
+	}
+
+	BloodPriceEffect: {
+		DisplayName: Blood Price
+		Description: Triple damage for 15 of your HP.
+	}
+
+	EchoEffect: {
+		DisplayName: Echo
+		Description: Everything to the right fires again, weaker.
+	}
+
+	ShatterAugment: {
+		DisplayName: Shatter
+		Description: The bolt bursts into shards that carry the chain.
+	}
+
+	PierceIIAugment: {
+		DisplayName: Pierce II
+		Description: Pierces 4 more targets.
+	}
+
+	DelayIIEffect: {
+		DisplayName: Delay II
+		Description: Everything to the right fires half a second later.
+	}
+
+	AccelerateIIAugment: {
+		DisplayName: Accelerate II
+		Description: Two Accelerate in one slot.
+	}
+
+	DigVEffect: {
+		DisplayName: Dig V
+		Description: Breaks luminite.
+	}
+
+	SupernovaEffect: {
+		DisplayName: Supernova
+		Description: A star collapses at the point and bursts over a huge area.
+	}
+
+	DaybreakEffect: {
+		DisplayName: Daybreak
+		Description: The target catches fire: damage over time grows toward the end.
+	}
+
+	PullEffect: {
+		DisplayName: Pull
+		Description: Pulls a creature to you. On a block or on yourself it pulls you, like a hook.
+	}
+
+	StasisEffect: {
+		DisplayName: Stasis
+		Description: The creature freezes for 2 seconds. Bosses are only slowed.
+	}
+
+	AmplifyIIAugment: {
+		DisplayName: Amplify II
+		Description: Like two Amplifies in one slot.
+	}
+
+	SplitIIAugment: {
+		DisplayName: Split II
+		Description: Four times the bolts, damage cut like one Split.
+	}
+
+	RewindEffect: {
+		DisplayName: Rewind
+		Description: Carries you back along your path to 3 seconds ago, with that HP. Then 30 seconds of rest.
+	}
+
+	BarrierEffect: {
+		DisplayName: Barrier
+		Description: A 50 HP shield. Casting again only refills it.
+	}
+
+	SentenceEffect: {
+		DisplayName: Sentence
+		Description: After 3 seconds a blade forms above you and flies into the target for 30% of the damage it took.
+	}
+
+	LevitationEffect: {
+		DisplayName: Levitation
+		Description: Lifts a creature, holds it in the air and slams it down.
+	}
+
+	SwapEffect: {
+		DisplayName: Swap
+		Description: You and the creature swap places. Not bosses or worms.
+	}
+
+	RicochetAugment: {
+		DisplayName: Ricochet
+		Description: After a hit the bolt flies to the next enemy. Twice per glyph.
+	}
+
+	FuseAugment: {
+		DisplayName: Fuse
+		Description: Form augments after it kick in later, in flight.
+	}
+}
+
+Keybinds: {
+	OpenEditor.DisplayName: Spell Editor
+	SpellWheel.DisplayName: Spell Wheel
+}
+
+Book: {
+	Limits: Tier {0} · chain slots: {1} · spells: {2} · power ×{3}
+	Current: Spell: {0}
+	Unnamed: Page {0}
+	Mana: Mana: {0}
+	Controls: Right-click here or [X] for the editor, hold [V] for the spell wheel
+	Sealed: Seal: +1 slot, power ×1.25
+}
+
+Editor: {
+	ScrollUnnamed: Unnamed scroll
+	Inscribe: Inscribe x{0}
+	ScrollCount: Scrolls
+	ScrollCountTip: Wheel or buttons, with Shift by 10, right-click +10 and +100 to subtract. Enough for {0}
+	ScrollBroken: The scroll has an error
+	KindForm: Forms
+	KindEffect: Effects
+	KindAugment: Augments
+	KindFormOne: Form
+	KindEffectOne: Effect
+	KindAugmentOne: Augment
+	Meta: "{0} · tier {1}"
+	MetaMana: mana {0}
+	MetaWeight: weight {0}
+	Unnamed: Page {0}
+	Chain: Chain
+	ManaTip: Spell mana: {0} (you have {1}). The book gives a discount.
+	WeightTip: Weight {0}: the cast is {1}% slower.
+	ScrollManaTip: Mana of one scroll: {0}.
+	Clear: Clear
+	Active: Active
+	MakeActive: Select
+	UnknownGlyph: Glyph not learned yet
+	DelayIdle: This Delay delays nothing and does not speed up the cast.
+	GlyphIdle: Does nothing here: it stays in the spell, costs its mana and does nothing.
+}
+
+Wheel: {
+	Unnamed: Page {0}
+	Mana: mana {0}
+	Empty: empty
+}
+
+Errors: {
+	None: ""
+	Empty: The chain is empty.
+	Missing: The chain holds a glyph that no longer exists. Remove it.
+	FormFirst: A form must come first.
+	OneForm: "{0}: there can be only one form, and it goes first."
+	NeedEffect: At least one effect is needed.
+	TooManyAugments: "{1} already has the most {0} it can take."
+	TierLocked: "{0} needs a higher tier book."
+	OnlyOnce: "{0} can only be used once per spell."
+	TooManyRepeats: "{0} can be used at most three times per spell."
+	NotLearned: "{0} is not learned yet."
+	TooLong: The chain is longer than the book allows.
+}
+
+Starter: {
+	Spark: Spark
+	Pick: Pick
+}
+
+GlyphItem: {
+	Name: Glyph: {0}
+	Meta: "{0} · tier {1}"
+	Use: Use to learn it for good
+	Known: Already learned
+	Learned: Glyph learned: {0}
+	AnyCopperAxe: Copper or Tin Axe
+}
+
+Tiles.GlyphForgeTile.MapEntry: Scribe's Desk
+
+RecipeGroups: {
+	CopperWatch: Copper or Tin Watch
+	IronOre: Iron or Lead Ore
+	EvilOre: Demonite or Crimtane Ore
+	EvilScale: Shadow Scale or Tissue Sample
+	CobaltBar: Cobalt or Palladium Bar
+	LunarFragment: Any Lunar Fragment
+	IchorOrCursedFlame: Ichor or Cursed Flame
+	MythrilBar: Mythril or Orichalcum Bar
+}
+
+BookSeal: {
+	Applied: Spellbook empowered!
+	Use: Use to empower the spellbook of this tier forever
+	Known: The spellbook of this tier is already empowered
+	LastMechCondition: When all three mechanical bosses are defeated
+}
+
+Scroll: {
+	Tier: Scroll {0} · power ×{1:0.##}
+	Empty: Empty scroll
+	Mana: "{0} mana"
+	Broken: The spell in this scroll does not work
+	Use: Use to read the spell. The scroll is used up.
+	NeedDesk: You need a Scribe's Desk nearby
+	NeedBook: You need a spellbook
+	NoMaterials: Not enough paper or tier ingredient
+	Inscribed: Scrolls written: {0}
+}
+
+BloodPrice.Death: "{0} paid the blood price in full."
+SelfHarm.Death: "{0} was undone by their own spell."
+
+Reactions: {
+	Freeze: Freeze!
+	Shatter: Shatter!
+	Steam: Steam!
+	Conduct: Conduct!
+	ToxicBlood: Toxic blood!
+}
+
+Lab.Off: Lab commands are off. Turn them on in Mod Configuration → Arcane Syntax → Developer.
+
+Configs: {
+	LabConfig: {
+		DisplayName: Developer
+
+		LabCommands: {
+			Label: Lab commands (/as)
+			Tooltip: Developer and testing commands: god mode, glyphs, books, spawning. Off for normal play. In multiplayer the host decides.
+		}
+	}
+
+	VisualsConfig: {
+		DisplayName: Visuals
+
+		Preset: {
+			Label: Visual preset
+			Tooltip:
+				'''
+				Arcane Syntax - everything as intended, particles without limits.
+				Weak - particles have a cap; with mass spells some of them drop.
+				Weakest - a lower cap, no ink pixels.
+				'''
+		}
+
+		VanillaBookFont: {
+			Label: Terraria font in the book
+			Tooltip: Book and handbook text in Terraria's font instead of the pixel one.
+		}
+	}
+
+	VisualPreset: {
+		ArcaneSyntax: {
+			Label: Arcane Syntax
+			Tooltip: ""
+		}
+
+		Weak: {
+			Label: Weak
+			Tooltip: ""
+		}
+
+		Weakest: {
+			Label: Weakest
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
