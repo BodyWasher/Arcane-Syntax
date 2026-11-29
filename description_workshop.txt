@@ -4,11 +4,9 @@ Build your own spells from chains of glyphs: damage, mining, mobility, buffs, co
 [h1]▸ Features[/h1]
 [list]
 [*] 101 glyphs across 5 progression tiers: 22 Forms, 61 Effects, and 18 Augments.
-[*] 5 tiered Spellbooks — each tier has its own pages, power, slot count, and mana & weight discounts.
-[*] 5 Boss Book Seals that permanently upgrade the matching book tier.
-[*] Spell Scrolls: write any spell onto a stackable scroll or find preset scrolls in world chests.
-[*] Built-in Handbook ("?" tab inside the book) with all glyphs, rules, tips, and recipes.
-[*] Full English and Russian localization.
+[*] 5 Spellbooks: each tier has more slots, more power and cheaper mana.
+[*] Spell Scrolls: write any spell onto a scroll or find ready ones in chests.
+[*] Built-in Handbook (the "?" tab in the book): every glyph, rule and recipe.
 [/list]
 
 [h1]▸ Crafting & Learning[/h1]
@@ -16,7 +14,6 @@ Build your own spells from chains of glyphs: damage, mining, mobility, buffs, co
 [*] Learned glyphs are saved on your character permanently.
 [*] Craft the Scribe's Desk (20 Stone + 10 Wood + 2 Fallen Stars at a Work Bench). Use it to craft Blank Glyphs and new glyphs from a Blank Glyph + essence.
 [*] Some unique glyphs and preset Spell Scrolls can only be found in chests or dropped by enemies.
-[*] All recipes, numbers, and examples are in the "?" tab inside any spellbook.
 [/list]
 
 [h1]▸ Controls[/h1]
@@ -30,8 +27,6 @@ Build your own spells from chains of glyphs: damage, mining, mobility, buffs, co
 [h1]▸ How Spells Work[/h1]
 A spell is a chain of glyphs read left to right:
   [b]Form → Effects + Augments[/b]
-You can also do:
-  [b]Form → Augments + Effects[/b]
 
 [list]
 [*] [b]Form (blue):[/b] How the spell is delivered (Projectile, Touch, Self, Laser, Spear, Slash, etc.). Always first, one per chain.
@@ -48,17 +43,13 @@ Almost anything is allowed, but everything has a price:
 [h1]▸ Progression (5 Tiers)[/h1]
 A new character starts with the Novice Spellbook and two starter spells (Spark and Pick).
 
-・Tier I — Novice (Start): 3 slots, 3 spells, x1 power.
-・Tier II — Apprentice (Post-Evil Boss): 5 slots, 5 spells, x2 power, -10% mana.
-・Tier III — Mage (Hardmode): 7 slots, 7 spells, x4 power, -20% mana.
-・Tier IV — Archmage (Post-Plantera): 9 slots, 9 spells, x7 power, -30% mana.
-・Tier V — Greatest Wizard (Post-Moon Lord): 11 slots, 10 spells, x11 power, -40% mana.
+・Tier I — Novice (Start): 3 slots, x1 power.
+・Tier II — Apprentice (Post-Evil Boss): 5 slots, x2 power, -10% mana.
+・Tier III — Mage (Hardmode): 7 slots, x4 power, -20% mana.
+・Tier IV — Archmage (Post-Plantera): 9 slots, x7 power, -30% mana.
+・Tier V — Greatest Wizard (Post-Moon Lord): 11 slots, x11 power, -40% mana.
 
-Book Seals (boss drops, consumed permanently):
-[list]
-[*] Grant +1 chain slot and x1.25 power to the matching book tier.
-[*] Dropped by: Eye of Cthulhu (I), Skeletron (II), last Mechanical Boss (III), Lunatic Cultist (IV), Moon Lord (V).
-[/list]
+Book Seals (+1 slot and x1.25 power for their tier) drop from the Eye of Cthulhu (I), Skeletron (II), the last Mechanical Boss (III), the Lunatic Cultist (IV) and the Moon Lord (V).
 
 [h1]▸ Feedback[/h1]
 If you find a bug, weird interaction, or balance issue — leave a comment or open an issue on [url=https://github.com/BodyWasher/Arcane-Syntax]GitHub[/url]. The source code is there too.
@@ -71,11 +62,9 @@ Arcane Syntax — мод на конструктор заклинаний, вд�
 [h1]▸ Что в моде[/h1]
 [list]
 [*] 101 глиф на 5 тиров прогрессии: 22 формы, 61 эффект и 18 аугментов.
-[*] 5 книг заклинаний по тирам — у каждого тира свои страницы, сила, число слотов и скидка на ману и вес.
-[*] 5 Печатей книг с боссов, навсегда усиливающих книгу своего тира.
-[*] Свитки заклинаний: можно записать любое заклинание в стакаемый свиток или найти готовые пресеты в сундуках мира.
-[*] Встроенный справочник (вкладка «?» прямо в книге) со всеми глифами, правилами, советами и рецептами.
-[*] Полная локализация на русском и английском.
+[*] 5 книг заклинаний: с каждым тиром больше слотов, сильнее урон и дешевле мана.
+[*] Свитки: запиши любое заклинание в свиток или найди готовые в сундуках.
+[*] Справочник прямо в книге (вкладка «?»): все глифы, правила и рецепты.
 [/list]
 
 [h1]▸ Крафт и изучение[/h1]
@@ -83,7 +72,6 @@ Arcane Syntax — мод на конструктор заклинаний, вд�
 [*] Изученные глифы сохраняются за персонажем навсегда.
 [*] Скрафти Стол писца (20 камня + 10 дерева + 2 упавшие звезды на верстаке). На нём делаются Пустые глифы и новые глифы из Пустого глифа + сути.
 [*] Часть уникальных глифов и готовых свитков можно только найти в сундуках или выбить из врагов.
-[*] Все рецепты, цифры и примеры есть во вкладке «?» внутри любой книги.
 [/list]
 
 [h1]▸ Управление[/h1]
@@ -97,11 +85,9 @@ Arcane Syntax — мод на конструктор заклинаний, вд�
 [h1]▸ Как работают заклинания[/h1]
 Заклинание — это цепочка глифов слева направо:
   [b]Форма → Эффекты + Аугменты[/b]
-Также можно:
-  [b]Форма → Аугменты + Эффекты[/b]
 
 [list]
-[*] [b]Форма (синий):[/b] как доставляется заклинание (Снаряд, Касание, На себя, Лазер, Копьё, Взмах и др.). Всегда первая и одна на цепочку.
+[*] [b]Форма (синий):[/b] как доставляется заклинание (Снаряд, Касание, На себя, Лазер, Копьё, Рассечение и др.). Всегда первая и одна на цепочку.
 [*] [b]Эффект (красный):[/b] что происходит при попадании (урон, взрывы, дебаффы, гравитация и др.).
 [*] [b]Аугмент (зелёный):[/b] усиливает или меняет глиф строго слева от себя (Усиление, Разделение, Пробивание, Радиус, Преследование и др.).
 [/list]
@@ -115,17 +101,13 @@ Arcane Syntax — мод на конструктор заклинаний, вд�
 [h1]▸ Прогрессия (5 тиров)[/h1]
 Новый персонаж сразу получает Книгу новичка и два стартовых заклинания (Искра и Кирка).
 
-・Тир I — Новичок (старт): 3 слота, 3 заклинания, сила x1.
-・Тир II — Ученик (после босса зла): 5 слотов, 5 заклинаний, сила x2, мана -10%.
-・Тир III — Маг (хардмод): 7 слотов, 7 заклинаний, сила x4, мана -20%.
-・Тир IV — Архимаг (после Плантеры): 9 слотов, 9 заклинаний, сила x7, мана -30%.
-・Тир V — Величайший волшебник (после Лунного лорда): 11 слотов, 10 заклинаний, сила x11, мана -40%.
+・Тир I — Новичок (старт): 3 слота, сила x1.
+・Тир II — Ученик (после босса зла): 5 слотов, сила x2, мана -10%.
+・Тир III — Маг (хардмод): 7 слотов, сила x4, мана -20%.
+・Тир IV — Архимаг (после Плантеры): 9 слотов, сила x7, мана -30%.
+・Тир V — Величайший волшебник (после Лунного лорда): 11 слотов, сила x11, мана -40%.
 
-Печати книг (дроп с боссов, используются один раз навсегда):
-[list]
-[*] Дают +1 слот цепочки и силу x1,25 книге своего тира.
-[*] Падают с: Глаза Ктулху (I), Скелетрона (II), последнего механического босса (III), Культиста-лунатика (IV), Лунного лорда (V).
-[/list]
+Печати книг (+1 слот и сила x1,25 своему тиру) падают с Глаза Ктулху (I), Скелетрона (II), последнего механического босса (III), Культиста-лунатика (IV) и Лунного лорда (V).
 
 [h1]▸ Обратная связь[/h1]
 Если нашёл баг, странное взаимодействие или перекос в балансе — пиши в комментарии или открой issue на [url=https://github.com/BodyWasher/Arcane-Syntax]GitHub[/url]. Там же лежит исходный код.
