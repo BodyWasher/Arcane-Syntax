@@ -33,7 +33,8 @@ A new character starts with the Novice Spellbook and two ready spells.
 To learn more glyphs, craft a Scribe's Desk (20 Stone, 10 Wood and 2 Fallen Stars at a Work Bench).
 
 ## Install
-Subscribe on the Steam Workshop or find **Arcane Syntax** in tModLoader's Mod Browser.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847899963) or find
+**Arcane Syntax** in tModLoader's Mod Browser.
 
 To build from source, clone this repository into tModLoader's `ModSources` folder under the name `ArcaneSyntax` (the
 folder name must match the mod name), then build it from tModLoader's Develop Mods menu:
