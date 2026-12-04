@@ -1,0 +1,826 @@
+Items: {
+	ScrollPaper: {
+		DisplayName: Papel de Pergaminho
+		Tooltip: Uma folha para qualquer pergaminho. Pergaminhos sao escritos na Mesa do Escriba.
+	}
+
+	SpellScrollI: {
+		DisplayName: Pergaminho I
+		Tooltip: ""
+	}
+
+	SpellScrollII: {
+		DisplayName: Pergaminho II
+		Tooltip: ""
+	}
+
+	SpellScrollIII: {
+		DisplayName: Pergaminho III
+		Tooltip: ""
+	}
+
+	SpellScrollIV: {
+		DisplayName: Pergaminho IV
+		Tooltip: ""
+	}
+
+	SpellScrollV: {
+		DisplayName: Pergaminho V
+		Tooltip: ""
+	}
+
+	ApprenticeSpellbook: {
+		DisplayName: Livro de Feiticos de Aprendiz
+		Tooltip: Um livro de feiticos de nivel dois: correntes mais longas e mais feiticos.
+	}
+
+	GlyphForge: {
+		DisplayName: Mesa do Escriba
+		Tooltip: Preenche um glifo em branco com uma essencia para fazer um glifo.
+	}
+
+	BlankGlyphI: {
+		DisplayName: Glifo em Branco I
+		Tooltip: Um glifo em branco de nivel I. Preencha-o com uma essencia na Mesa do Escriba.
+	}
+
+	BlankGlyphII: {
+		DisplayName: Glifo em Branco II
+		Tooltip: Um glifo em branco de nivel II. Preencha-o com uma essencia na Mesa do Escriba.
+	}
+
+	NoviceSpellbook: {
+		DisplayName: Livro de Feiticos de Novico
+		Tooltip: Seu primeiro livro de feiticos. Monte um feitico a partir de glifos.
+	}
+
+	MageSpellbook: {
+		DisplayName: Livro de Feiticos de Mago
+		Tooltip: Livro de nivel tres: 7 glifos por corrente, 7 feiticos, poder ×4.
+	}
+
+	BlankGlyphIII: {
+		DisplayName: Glifo em Branco III
+		Tooltip: Um glifo em branco de nivel III. Preencha-o com uma essencia na Mesa do Escriba.
+	}
+
+	NoviceSeal: {
+		DisplayName: Selo de Novico
+		Tooltip: Um trofeu do Olho de Cthulhu. Livro de Feiticos de Novico: +1 espaco de corrente, poder ×1.25.
+	}
+
+	ApprenticeSeal: {
+		DisplayName: Selo de Aprendiz
+		Tooltip: Um trofeu do Skeletron. Livro de Feiticos de Aprendiz: +1 espaco de corrente, poder ×1.25.
+	}
+
+	MageSeal: {
+		DisplayName: Selo de Mago
+		Tooltip: Um trofeu do ultimo chefe mecanico. Livro de Feiticos de Mago: +1 espaco de corrente, poder ×1.25.
+	}
+
+	ArchmageSpellbook: {
+		DisplayName: Livro de Feiticos de Arquimago
+		Tooltip: Livro de nivel quatro: 9 glifos por corrente, 9 feiticos, poder ×7.
+	}
+
+	BlankGlyphIV: {
+		DisplayName: Glifo em Branco IV
+		Tooltip: Um glifo em branco de nivel IV. Preencha-o com uma essencia na Mesa do Escriba.
+	}
+
+	ArchmageSeal: {
+		DisplayName: Selo de Arquimago
+		Tooltip: Um trofeu do Cultista Lunatico. Livro de Feiticos de Arquimago: +1 espaco de corrente, poder ×1.25.
+	}
+
+	GreatestWizardSpellbook: {
+		DisplayName: Livro de Feiticos do Maior Mago
+		Tooltip: Livro de nivel cinco: 11 glifos por corrente, 10 feiticos, poder ×11.
+	}
+
+	BlankGlyphV: {
+		DisplayName: Glifo em Branco V
+		Tooltip: Um glifo em branco de nivel V. Preencha-o com uma essencia na Mesa do Escriba.
+	}
+
+	GreatestWizardSeal: {
+		DisplayName: Selo do Maior Mago
+		Tooltip: Um trofeu do Senhor da Lua. Livro de Feiticos do Maior Mago: +1 espaco de corrente, poder ×1.25.
+	}
+}
+
+Buffs: {
+	RewindSpent: {
+		DisplayName: Retorno gasto
+		Description: O tempo ainda nao esta pronto para voltar atras.
+	}
+}
+
+Projectiles: {
+	LaserBeam.DisplayName: Raio Magico
+	SporeBolt.DisplayName: Esporo Magico
+	WispOrb.DisplayName: Fogo-Fatuo Errante
+	SpellBolt.DisplayName: Raio de Feitico
+	LightOrb.DisplayName: Luz de Feitico
+	StreamDrop.DisplayName: Gota Magica
+	ShardBolt.DisplayName: Estilhaco Magico
+	BoomerangBolt.DisplayName: Boomerangue Magico
+	MeteorBolt.DisplayName: Meteoro Magico
+	FallingStar.DisplayName: Estrela Cadente
+	LightningArc.DisplayName: Arco de Raio
+	BoulderBolt.DisplayName: Rocha Magica
+	FlameBolt.DisplayName: Chama Magica
+	SpiritBolt.DisplayName: Espirito
+	NeedleBolt.DisplayName: Agulha Magica
+	StarsongBolt.DisplayName: Estrela Canora
+	NebulaBolt.DisplayName: Orbe Nebulosa
+	SpearBolt.DisplayName: Lanca Magica
+	SlashSwing.DisplayName: Lamina Magica
+	SupernovaBlast.DisplayName: Supernova
+	SentenceBlade.DisplayName: Lamina da Sentenca
+	SwapRibbon.DisplayName: Troca
+	RicochetRing.DisplayName: Ricochete
+	OrbitalStrike.DisplayName: Coluna de Luz
+	SingularityOrb.DisplayName: Singularidade
+	ShowerStar.DisplayName: Estrela da Chuva
+	CursorStrike.DisplayName: Golpe do Cursor
+}
+
+Glyphs: {
+	BounceAugment: {
+		DisplayName: Quique
+		Description: Quica nas paredes 3 vezes.
+	}
+
+	DelayEffect: {
+		DisplayName: Atraso
+		Description: Tudo a direita dispara um segundo depois.
+	}
+
+	RecallEffect: {
+		DisplayName: Retorno
+		Description: Volta para casa, como um espelho magico.
+	}
+
+	HealEffect: {
+		DisplayName: Cura I
+		Description: Cura 5 de vida.
+	}
+
+	BleedEffect: {
+		DisplayName: Sangramento
+		Description: Um ferimento, dano a cada segundo.
+	}
+
+	PoisonEffect: {
+		DisplayName: Veneno
+		Description: Envenena.
+	}
+
+	ChillEffect: {
+		DisplayName: Resfriamento
+		Description: Desacelera.
+	}
+
+	IlluminateEffect: {
+		DisplayName: Iluminar
+		Description: Destaca minerios e tesouros.
+	}
+
+	ExplosionEffect: {
+		DisplayName: Explosao
+		Description: Atinge todos ao redor, preserva blocos.
+	}
+
+	WaterEffect: {
+		DisplayName: Agua
+		Description: Derrama agua, o alvo fica molhado.
+	}
+
+	PiggyBankEffect: {
+		DisplayName: Cofrinho
+		Description: Abre um cofrinho voador.
+	}
+
+	DigIIEffect: {
+		DisplayName: Escavar II
+		Description: Quebra um bloco como uma picareta de magma.
+	}
+
+	HoneyEffect: {
+		DisplayName: Mel
+		Description: Cura voce, desacelera um inimigo.
+	}
+
+	LaserForm: {
+		DisplayName: Laser
+		Description: Um raio rapido com alcance muito longo.
+	}
+
+	SporesForm: {
+		DisplayName: Esporos
+		Description: Um anel de esporos ao seu redor.
+	}
+
+	SplitAugment: {
+		DisplayName: Dividir
+		Description: O dobro de raios, cada um mais fraco.
+	}
+
+	PierceAugment: {
+		DisplayName: Perfurar
+		Description: Perfura mais 2 alvos.
+	}
+
+	RadiusAugment: {
+		DisplayName: Raio
+		Description: Mais largo ou uma area maior, mas mais fraco.
+	}
+
+	ExtendAugment: {
+		DisplayName: Estender
+		Description: O glifo a esquerda dura mais.
+	}
+
+	LaunchEffect: {
+		DisplayName: Lancar
+		Description: Lanca para cima. Em voce: um salto.
+	}
+
+	FellEffect: {
+		DisplayName: Derrubar
+		Description: Corta uma arvore.
+	}
+
+	FrostIgniteEffect: {
+		DisplayName: Fogelo
+		Description: Queimadura de gelo.
+	}
+
+	FeatherfallEffect: {
+		DisplayName: Queda de Pena
+		Description: Queda lenta.
+	}
+
+	WispForm: {
+		DisplayName: Fogo-Fatuo Errante
+		Description: Segue o cursor enquanto voce segura o botao.
+	}
+
+	ProjectileForm: {
+		DisplayName: Projetil
+		Description: Voa ate o cursor, ativa no impacto.
+	}
+
+	TouchForm: {
+		DisplayName: Toque
+		Description: Ativa no cursor, perto de voce.
+	}
+
+	SelfForm: {
+		DisplayName: Proprio
+		Description: Ativa em voce.
+	}
+
+	HarmEffect: {
+		DisplayName: Dano
+		Description: Dano magico.
+	}
+
+	IgniteEffect: {
+		DisplayName: Incendiar
+		Description: Poe fogo. Amplificar: fogo infernal.
+	}
+
+	DigEffect: {
+		DisplayName: Escavar I
+		Description: Quebra um bloco como uma picareta de platina.
+	}
+
+	LightEffect: {
+		DisplayName: Luz
+		Description: Um orbe de luz. Em voce: segue voce.
+	}
+
+	PushEffect: {
+		DisplayName: Empurrar
+		Description: Empurra para longe. Em voce: um avanco ate o cursor.
+	}
+
+	AmplifyAugment: {
+		DisplayName: Amplificar
+		Description: O glifo a esquerda fica 50% mais forte.
+	}
+
+	StreamForm: {
+		DisplayName: Fluxo
+		Description: Cai em arco, cada um perfura um alvo.
+	}
+
+	ShardsForm: {
+		DisplayName: Estilhacos
+		Description: Um leque de 5 estilhacos fracos.
+	}
+
+	BoomerangForm: {
+		DisplayName: Boomerangue
+		Description: Voa ate o cursor e volta.
+	}
+
+	MeteorForm: {
+		DisplayName: Meteoro
+		Description: Cai do ceu sobre o cursor atraves dos blocos.
+	}
+
+	BlightEffect: {
+		DisplayName: Praga
+		Description: Chamas amaldicoadas e icor.
+	}
+
+	SnareEffect: {
+		DisplayName: Armadilha
+		Description: Prende o alvo no lugar por um segundo.
+	}
+
+	BlinkEffect: {
+		DisplayName: Piscar
+		Description: Teleporta voce para onde acertar.
+	}
+
+	HealIIEffect: {
+		DisplayName: Cura II
+		Description: Cura 10 de vida.
+	}
+
+	DigIIIEffect: {
+		DisplayName: Escavar III
+		Description: Quebra um bloco como uma picareta de mitril.
+	}
+
+	VenomEffect: {
+		DisplayName: Peconha
+		Description: Peconha forte.
+	}
+
+	StarfallEffect: {
+		DisplayName: Queda Estelar
+		Description: Uma estrela cai do ceu.
+	}
+
+	EvaporateEffect: {
+		DisplayName: Evaporar
+		Description: Remove agua e lava.
+	}
+
+	CrushEffect: {
+		DisplayName: Esmagar
+		Description: Um golpe que atravessa 20 de defesa, empurra com forca.
+	}
+
+	RetributionEffect: {
+		DisplayName: Retribuicao
+		Description: Mais forte para cada penalidade no alvo.
+	}
+
+	VampirismEffect: {
+		DisplayName: Vampirismo
+		Description: Marca: dano ao alvo cura voce.
+	}
+
+	IceEffect: {
+		DisplayName: Gelo
+		Description: Coloca um bloco de gelo temporario.
+	}
+
+	ShadowflameEffect: {
+		DisplayName: Chama Sombria
+		Description: Queima com chama sombria.
+	}
+
+	RageEffect: {
+		DisplayName: Raiva
+		Description: O efeito da pocao de raiva.
+	}
+
+	WrathEffect: {
+		DisplayName: Ira
+		Description: O efeito da pocao de ira.
+	}
+
+	MagicPowerEffect: {
+		DisplayName: Poder Magico
+		Description: O efeito da pocao de poder magico.
+	}
+
+	EnduranceEffect: {
+		DisplayName: Resistencia
+		Description: O efeito da pocao de resistencia.
+	}
+
+	LifeforceEffect: {
+		DisplayName: Forca Vital
+		Description: O efeito da pocao de forca vital.
+	}
+
+	ThornsEffect: {
+		DisplayName: Espinhos
+		Description: O efeito da pocao de espinhos.
+	}
+
+	InvisibilityEffect: {
+		DisplayName: Invisibilidade
+		Description: O efeito da pocao de invisibilidade.
+	}
+
+	LightningAugment: {
+		DisplayName: Raio
+		Description: Salta para um inimigo proximo.
+	}
+
+	RadiusIIAugment: {
+		DisplayName: Raio II
+		Description: Dois Raios em um espaco.
+	}
+
+	HomingAugment: {
+		DisplayName: Perseguicao
+		Description: O raio persegue um inimigo.
+	}
+
+	AccelerateAugment: {
+		DisplayName: Acelerar
+		Description: O raio voa mais rapido e mais longe.
+	}
+
+	PhaseAugment: {
+		DisplayName: Fase
+		Description: O raio passa atraves de blocos.
+	}
+
+	GreedEffect: {
+		DisplayName: Ganancia
+		Description: Marca: pode dropar loot em dobro.
+	}
+
+	LavaEffect: {
+		DisplayName: Lava
+		Description: Derrama lava.
+	}
+
+	PlummetEffect: {
+		DisplayName: Queda
+		Description: Arremessa para baixo. Em voce: um mergulho.
+	}
+
+	BoulderForm: {
+		DisplayName: Rocha
+		Description: Rola e quica, acerta por 250%. Lento.
+	}
+
+	FlamethrowerForm: {
+		DisplayName: Lanca-Chamas
+		Description: Chama de curto alcance, ignora 15 de defesa.
+	}
+
+	NeedleForm: {
+		DisplayName: Agulhas
+		Description: 2-4 agulhas voam retas, depois caem.
+	}
+
+	StarsongForm: {
+		DisplayName: Cancao Estelar
+		Description: Duas estrelas fazem arco ate o cursor atraves dos blocos.
+	}
+
+	SpearForm: {
+		DisplayName: Lanca
+		Description: Crava e explode um segundo depois.
+	}
+
+	SlashForm: {
+		DisplayName: Corte
+		Description: Uma lamina magica corta todos ao longo do seu arco.
+	}
+
+	OrbitalForm: {
+		DisplayName: Golpe Orbital
+		Description: Enquanto voce segura o botao, uma larga coluna de luz queima do ceu e segue o cursor. Consome muita mana.
+	}
+
+	SingularityForm: {
+		DisplayName: Singularidade
+		Description: Uma esfera negra cresce na frente do livro e voa ate o cursor, entao incha, puxa inimigos e explode.
+	}
+
+	StarShowerForm: {
+		DisplayName: Chuva de Estrelas
+		Description: Uma salva de estrelas cai de cima em leque, cada estrela atraves do cursor.
+	}
+
+	GreatCursorForm: {
+		DisplayName: Grande Cursor
+		Description: Clique para golpear exatamente no cursor, a qualquer alcance. Cliques rapidos geram calor: quanto mais rapido voce clica, mais forte acerta.
+	}
+
+	NebulaForm: {
+		DisplayName: Nebulosa
+		Description: Um grande orbe que voa ate um inimigo sozinho.
+	}
+
+	SpiritForm: {
+		DisplayName: Espirito
+		Description: Encontra inimigos sozinho e salta entre eles.
+	}
+
+	HealIIIEffect: {
+		DisplayName: Cura III
+		Description: Cura 15 de vida.
+	}
+
+	DigIVEffect: {
+		DisplayName: Escavar IV
+		Description: Quebra ate tijolos de Lihzahrd.
+	}
+
+	SiphonEffect: {
+		DisplayName: Sifao
+		Description: Marca: dano cura o mais ferido por perto.
+	}
+
+	BetsysCurseEffect: {
+		DisplayName: Maldicao de Betsy
+		Description: Remove 40 de defesa.
+	}
+
+	BloodPriceEffect: {
+		DisplayName: Preco de Sangue
+		Description: Dano triplo por 15 da sua vida.
+	}
+
+	EchoEffect: {
+		DisplayName: Eco
+		Description: Tudo a direita dispara de novo, mais fraco.
+	}
+
+	ShatterAugment: {
+		DisplayName: Estilhacar
+		Description: O raio explode em estilhacos que carregam a corrente.
+	}
+
+	PierceIIAugment: {
+		DisplayName: Perfurar II
+		Description: Perfura mais 4 alvos.
+	}
+
+	DelayIIEffect: {
+		DisplayName: Atraso II
+		Description: Tudo a direita dispara meio segundo depois.
+	}
+
+	AccelerateIIAugment: {
+		DisplayName: Acelerar II
+		Description: Dois Acelerar em um espaco.
+	}
+
+	DigVEffect: {
+		DisplayName: Escavar V
+		Description: Quebra luminita.
+	}
+
+	SupernovaEffect: {
+		DisplayName: Supernova
+		Description: Uma estrela colapsa no ponto e explode sobre uma area enorme.
+	}
+
+	DaybreakEffect: {
+		DisplayName: Amanhecer
+		Description: O alvo pega fogo: o dano ao longo do tempo cresce em direcao ao fim.
+	}
+
+	PullEffect: {
+		DisplayName: Puxar
+		Description: Puxa uma criatura ate voce. Em um bloco ou em voce mesmo puxa voce, como um gancho.
+	}
+
+	StasisEffect: {
+		DisplayName: Estase
+		Description: A criatura congela por 2 segundos. Chefes apenas ficam mais lentos.
+	}
+
+	AmplifyIIAugment: {
+		DisplayName: Amplificar II
+		Description: Como dois Amplificar em um espaco.
+	}
+
+	SplitIIAugment: {
+		DisplayName: Dividir II
+		Description: Quatro vezes os raios, dano cortado como um Dividir.
+	}
+
+	RewindEffect: {
+		DisplayName: Retorno
+		Description: Leva voce de volta pelo seu caminho ate 3 segundos atras, com aquela vida. Depois 30 segundos de descanso.
+	}
+
+	BarrierEffect: {
+		DisplayName: Barreira
+		Description: Um escudo de 50 de vida. Conjurar de novo apenas o recarrega.
+	}
+
+	SentenceEffect: {
+		DisplayName: Sentenca
+		Description: Depois de 3 segundos uma lamina se forma acima de voce e voa ate o alvo por 30% do dano que ele recebeu.
+	}
+
+	LevitationEffect: {
+		DisplayName: Levitacao
+		Description: Levanta uma criatura, segura no ar e a arremessa para baixo.
+	}
+
+	SwapEffect: {
+		DisplayName: Troca
+		Description: Voce e a criatura trocam de lugar. Nao chefes ou vermes.
+	}
+
+	RicochetAugment: {
+		DisplayName: Ricochete
+		Description: Depois de um acerto o raio voa ate o proximo inimigo. Duas vezes por glifo.
+	}
+
+	FuseAugment: {
+		DisplayName: Fusivel
+		Description: Aprimoramentos de forma entram em acao mais tarde, em voo.
+	}
+}
+
+Keybinds: {
+	OpenEditor.DisplayName: Editor de Feiticos
+	SpellWheel.DisplayName: Roda de Feiticos
+}
+
+Book: {
+	Limits: Nivel {0} · espacos de corrente: {1} · feiticos: {2} · poder ×{3}
+	Current: Feitico: {0}
+	Unnamed: Pagina {0}
+	Mana: Mana: {0}
+	Controls: Clique com o botao direito aqui ou [X] para o editor, segure [V] para a roda de feiticos
+	Sealed: Selo: +1 espaco, poder ×1.25
+}
+
+Editor: {
+	ScrollUnnamed: Pergaminho sem nome
+	Inscribe: Inscrever x{0}
+	ScrollCount: Pergaminhos
+	ScrollCountTip: Roda ou botoes, com Shift por 10, botao direito +10 e +100 para subtrair. Suficiente para {0}
+	ScrollBroken: O pergaminho tem um erro
+	KindForm: Formas
+	KindEffect: Efeitos
+	KindAugment: Aprimoramentos
+	KindFormOne: Forma
+	KindEffectOne: Efeito
+	KindAugmentOne: Aprimoramento
+	Meta: "{0} · nivel {1}"
+	MetaMana: mana {0}
+	MetaWeight: peso {0}
+	Unnamed: Pagina {0}
+	Chain: Corrente
+	ManaTip: Mana do feitico: {0} (voce tem {1}). O livro da um desconto.
+	WeightTip: Peso {0}: a conjuracao fica {1}% mais lenta.
+	ScrollManaTip: Mana de um pergaminho: {0}.
+	Clear: Limpar
+	Active: Ativo
+	MakeActive: Selecionar
+	UnknownGlyph: Glifo ainda nao aprendido
+	DelayIdle: Este Atraso nao atrasa nada e nao acelera a conjuracao.
+	GlyphIdle: Nao faz nada aqui: fica no feitico, gasta sua mana e nao faz nada.
+}
+
+Wheel: {
+	Unnamed: Pagina {0}
+	Mana: mana {0}
+	Empty: vazio
+}
+
+Errors: {
+	None: ""
+	Empty: A corrente esta vazia.
+	Missing: A corrente contem um glifo que nao existe mais. Remova-o.
+	FormFirst: Uma forma deve vir primeiro.
+	OneForm: "{0}: so pode haver uma forma, e ela vem primeiro."
+	NeedEffect: Pelo menos um efeito e necessario.
+	TooManyAugments: "{1} ja tem o maximo de {0} que pode receber."
+	TierLocked: "{0} precisa de um livro de nivel maior."
+	OnlyOnce: "{0} so pode ser usado uma vez por feitico."
+	TooManyRepeats: "{0} pode ser usado no maximo tres vezes por feitico."
+	NotLearned: "{0} ainda nao foi aprendido."
+	TooLong: A corrente e mais longa do que o livro permite.
+}
+
+Starter: {
+	Spark: Faisca
+	Pick: Picareta
+}
+
+GlyphItem: {
+	Name: Glifo: {0}
+	Meta: "{0} · nivel {1}"
+	Use: Use para aprender permanentemente
+	Known: Ja aprendido
+	Learned: Glifo aprendido: {0}
+	AnyCopperAxe: Machado de Cobre ou Estanho
+}
+
+Tiles.GlyphForgeTile.MapEntry: Mesa do Escriba
+
+RecipeGroups: {
+	CopperWatch: Relogio de Cobre ou Estanho
+	IronOre: Minerio de Ferro ou Chumbo
+	EvilOre: Minerio de Demonita ou Crimtana
+	EvilScale: Escama Sombria ou Amostra de Tecido
+	CobaltBar: Barra de Cobalto ou Paladio
+	LunarFragment: Qualquer Fragmento Lunar
+	IchorOrCursedFlame: Icor ou Chama Amaldicoada
+	MythrilBar: Barra de Mitril ou Oricalco
+}
+
+BookSeal: {
+	Applied: Livro de feiticos fortalecido!
+	Use: Use para fortalecer permanentemente o livro de feiticos deste nivel
+	Known: O livro de feiticos deste nivel ja foi fortalecido
+	LastMechCondition: Quando todos os tres chefes mecanicos forem derrotados
+}
+
+Scroll: {
+	Tier: Pergaminho {0} · poder ×{1:0.##}
+	Empty: Pergaminho vazio
+	Mana: "{0} de mana"
+	Broken: O feitico neste pergaminho nao funciona
+	Use: Use para ler o feitico. O pergaminho e consumido.
+	NeedDesk: Voce precisa de uma Mesa do Escriba por perto
+	NeedBook: Voce precisa de um livro de feiticos
+	NoMaterials: Papel ou ingrediente de nivel insuficiente
+	Inscribed: Pergaminhos escritos: {0}
+}
+
+BloodPrice.Death: "{0} pagou o preco de sangue por completo."
+SelfHarm.Death: "{0} foi desfeito pelo proprio feitico."
+
+Reactions: {
+	Freeze: Congelar!
+	Shatter: Estilhacar!
+	Steam: Vapor!
+	Conduct: Conduzir!
+	ToxicBlood: Sangue toxico!
+}
+
+Lab.Off: Comandos de laboratorio desativados. Ative-os em Configuracao de Mods → Arcane Syntax → Desenvolvedor.
+
+Configs: {
+	LabConfig: {
+		DisplayName: Desenvolvedor
+
+		LabCommands: {
+			Label: Comandos de laboratorio (/as)
+			Tooltip: Comandos de desenvolvedor e teste: modo deus, glifos, livros, invocacao. Desativado para jogo normal. No multijogador o anfitriao decide.
+		}
+	}
+
+	VisualsConfig: {
+		DisplayName: Visuais
+
+		Preset: {
+			Label: Predefinicao visual
+			Tooltip:
+				'''
+				Arcane Syntax - tudo como planejado, particulas sem limites.
+				Fraco - as particulas tem um limite; com feiticos em massa algumas somem.
+				Mais Fraco - um limite menor, sem pixels de tinta.
+				'''
+		}
+
+		VanillaBookFont: {
+			Label: Fonte do Terraria no livro
+			Tooltip: Texto do livro e do manual na fonte do Terraria em vez da fonte de pixels.
+		}
+	}
+
+	VisualPreset: {
+		ArcaneSyntax: {
+			Label: Arcane Syntax
+			Tooltip: ""
+		}
+
+		Weak: {
+			Label: Fraco
+			Tooltip: ""
+		}
+
+		Weakest: {
+			Label: Mais Fraco
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
