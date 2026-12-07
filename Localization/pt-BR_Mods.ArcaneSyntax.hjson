@@ -111,6 +111,27 @@ Items: {
 }
 
 Buffs: {
+	WeakenedBuff: {
+		DisplayName: Enfraquecido
+		Description: Causa menos dano.
+	}
+
+	ChitinBuff: {
+		DisplayName: Quitina
+		Description: Sofre menos dano.
+		Layers: Dano recebido −{0}%
+	}
+
+	ShadowDodgeBuff: {
+		DisplayName: Esquiva Sombria
+		Description: O próximo golpe não acerta.
+	}
+
+	ShadowSpentBuff: {
+		DisplayName: Esquiva Sombria gasta
+		Description: A sombra ainda não está pronta.
+	}
+
 	RewindSpent: {
 		DisplayName: Retorno gasto
 		Description: O tempo ainda não está pronto para voltar atrás.
@@ -118,9 +139,20 @@ Buffs: {
 }
 
 Projectiles: {
+	TrapRune.DisplayName: Runa-armadilha
+	WaveBeam.DisplayName: Onda Mágica
+	RingWave.DisplayName: Anel de Luz
+	VineTip.DisplayName: Cipó Mágico
+	BouncerBall.DisplayName: Bola Mágica
+	RainCloud.DisplayName: Nuvem Mágica
+	RainDrop.DisplayName: Gota de Chuva Mágica
+	Tentacle.DisplayName: Tentáculo Sombrio
+	ChargeOrb.DisplayName: Carga
+	Fireball.DisplayName: Bola de Fogo
+	Dagger.DisplayName: Adaga Mágica
 	LaserBeam.DisplayName: Raio Mágico
 	SporeBolt.DisplayName: Esporo Mágico
-	WispOrb.DisplayName: Fogo-Fatuo Errante
+	WispOrb.DisplayName: Fogo-Fátuo Errante
 	SpellBolt.DisplayName: Raio de Feitiço
 	LightOrb.DisplayName: Luz de Feitiço
 	StreamDrop.DisplayName: Gota Mágica
@@ -145,6 +177,7 @@ Projectiles: {
 	SingularityOrb.DisplayName: Singularidade
 	ShowerStar.DisplayName: Estrela da Chuva
 	CursorStrike.DisplayName: Golpe do Cursor
+	FireSmear.DisplayName: Rastro de Fogo
 }
 
 Glyphs: {
@@ -254,8 +287,8 @@ Glyphs: {
 	}
 
 	FrostIgniteEffect: {
-		DisplayName: Fogelo
-		Description: Queimadura de gelo.
+		DisplayName: Fogo Gélido
+		Description: Queimadura gélida.
 	}
 
 	FeatherfallEffect: {
@@ -264,12 +297,12 @@ Glyphs: {
 	}
 
 	WispForm: {
-		DisplayName: Fogo-Fatuo Errante
+		DisplayName: Fogo-Fátuo Errante
 		Description: Segue o cursor enquanto você segura o botão.
 	}
 
 	ProjectileForm: {
-		DisplayName: Projetil
+		DisplayName: Projétil
 		Description: Voa até o cursor, ativa no impacto.
 	}
 
@@ -319,7 +352,7 @@ Glyphs: {
 	}
 
 	ShardsForm: {
-		DisplayName: Estilhacos
+		DisplayName: Estilhaços
 		Description: Um leque de 5 estilhaços fracos.
 	}
 
@@ -414,7 +447,7 @@ Glyphs: {
 	}
 
 	EnduranceEffect: {
-		DisplayName: Resistencia
+		DisplayName: Resistência
 		Description: O efeito da poção de resistência.
 	}
 
@@ -440,7 +473,7 @@ Glyphs: {
 
 	RadiusIIAugment: {
 		DisplayName: Raio II
-		Description: Dois Raios em um espaço.
+		Description: Dois raios em um espaço.
 	}
 
 	HomingAugment: {
@@ -459,8 +492,8 @@ Glyphs: {
 	}
 
 	GreedEffect: {
-		DisplayName: Ganancia
-		Description: Marca: pode dropar loot em dobro.
+		DisplayName: Ganância
+		Description: Marca: pode deixar o dobro de itens.
 	}
 
 	LavaEffect: {
@@ -475,11 +508,11 @@ Glyphs: {
 
 	BoulderForm: {
 		DisplayName: Rocha
-		Description: Rola e qui ca, acerta por 250%. Lento.
+		Description: Rola e quica, acerta por 250%. Lento.
 	}
 
 	FlamethrowerForm: {
-		DisplayName: Lanca-Chamas
+		DisplayName: Lança-Chamas
 		Description: Chama de curto alcance, ignora 15 de defesa.
 	}
 
@@ -494,7 +527,7 @@ Glyphs: {
 	}
 
 	SpearForm: {
-		DisplayName: Lanca
+		DisplayName: Lança
 		Description: Crava e explode um segundo depois.
 	}
 
@@ -529,7 +562,7 @@ Glyphs: {
 	}
 
 	SpiritForm: {
-		DisplayName: Espirito
+		DisplayName: Espírito
 		Description: Encontra inimigos sozinho e salta entre eles.
 	}
 
@@ -545,7 +578,7 @@ Glyphs: {
 
 	SiphonEffect: {
 		DisplayName: Sifão
-		Description: Marca: dano cura o mais ferido por perto.
+		Description: Marca: o dano cura o aliado próximo com menos vida.
 	}
 
 	BetsysCurseEffect: {
@@ -554,7 +587,7 @@ Glyphs: {
 	}
 
 	BloodPriceEffect: {
-		DisplayName: Preco de Sangue
+		DisplayName: Preço de Sangue
 		Description: Dano triplo por 15 da sua vida.
 	}
 
@@ -564,8 +597,8 @@ Glyphs: {
 	}
 
 	ShatterAugment: {
-		DisplayName: Estilhacar
-		Description: O raio explode em estilhacos que carregam a corrente.
+		DisplayName: Estilhaçar
+		Description: O raio explode em estilhaços que carregam a corrente.
 	}
 
 	PierceIIAugment: {
@@ -600,7 +633,7 @@ Glyphs: {
 
 	PullEffect: {
 		DisplayName: Puxar
-		Description: Puxa uma criatura até você. Em um bloco ou em você mesmo puxa você, como um gancho.
+		Description: Puxa uma criatura até você. Quando usado em um bloco ou em você mesmo, puxa você como um gancho.
 	}
 
 	StasisEffect: {
@@ -620,7 +653,7 @@ Glyphs: {
 
 	RewindEffect: {
 		DisplayName: Retorno
-		Description: Leva você de volta pelo seu caminho até 3 segundos atrás, com aquela vida. Depois 30 segundos de descanso.
+		Description: Leva você de volta pelo caminho percorrido, até 3 segundos atrás, restaurando a vida daquele momento. Depois, 30 segundos de descanso.
 	}
 
 	BarrierEffect: {
@@ -648,10 +681,346 @@ Glyphs: {
 		Description: Depois de um acerto o raio voa até o próximo inimigo. Duas vezes por glifo.
 	}
 
-	FuseAugment: {
-		DisplayName: Fusível
-		Description: Aprimoramentos de forma entram em ação mais tarde, em voo.
+	ArmorBreakAugment: {
+		DisplayName: Quebra-Armadura I
+		Description: Ignora 5 de defesa.
 	}
+
+	ArmorBreakIIAugment: {
+		DisplayName: Quebra-Armadura II
+		Description: Ignora 12 de defesa.
+	}
+
+	ArmorBreakIIIAugment: {
+		DisplayName: Quebra-Armadura III
+		Description: Ignora 20 de defesa.
+	}
+
+	ArmorBreakIVAugment: {
+		DisplayName: Quebra-Armadura IV
+		Description: Ignora 30 de defesa.
+	}
+
+	ArmorBreakVAugment: {
+		DisplayName: Quebra-Armadura V
+		Description: Ignora 45 de defesa.
+	}
+
+	PrecisionAugment: {
+		DisplayName: Precisão
+		Description: +15% de chance de crítico, peso 0.
+	}
+
+	EconomyAugment: {
+		DisplayName: Economia
+		Description: Metade do custo de mana, 25% menos dano.
+	}
+
+	OilEffect: {
+		DisplayName: Óleo
+		Description: O fogo causa mais dano ao alvo.
+	}
+
+	TorchEffect: {
+		DisplayName: Tocha
+		Description: Coloca uma tocha de verdade.
+	}
+
+	RopeEffect: {
+		DisplayName: Corda
+		Description: Cria uma corda até o chão por um minuto.
+	}
+
+	MagicPlatformEffect: {
+		DisplayName: Plataforma Mágica
+		Description: Uma plataforma temporária para ficar em pé.
+	}
+
+	GatherEffect: {
+		DisplayName: Atrair
+		Description: Atrai itens até você.
+	}
+
+	ObsidianSkinEffect: {
+		DisplayName: Pele de Obsidiana
+		Description: Imunidade à lava.
+	}
+
+	MiningEffect: {
+		DisplayName: Mineração
+		Description: Escava mais rápido.
+	}
+
+	GillsEffect: {
+		DisplayName: Brânquias
+		Description: Respire debaixo d'água.
+	}
+
+	WaterWalkingEffect: {
+		DisplayName: Caminhada sobre a Água
+		Description: Caminhe sobre líquidos.
+	}
+
+	LoveEffect: {
+		DisplayName: Amor
+		Description: Corações flutuam ao seu redor.
+	}
+
+	StinkEffect: {
+		DisplayName: Fedor
+		Description: Você fede: outras pessoas sentem seu cheiro de longe.
+	}
+
+	GenderChangeEffect: {
+		DisplayName: Mudança de Gênero
+		Description: Muda o gênero do seu personagem.
+	}
+
+	ShineEffect: {
+		DisplayName: Brilho
+		Description: Você emite luz.
+	}
+
+	NightOwlEffect: {
+		DisplayName: Visão Noturna
+		Description: Enxerga melhor no escuro.
+	}
+
+	BuilderEffect: {
+		DisplayName: Construtor
+		Description: Coloca blocos mais rápido e aumenta o alcance.
+	}
+
+	FlipperEffect: {
+		DisplayName: Nadadeiras
+		Description: Nade em líquidos.
+	}
+
+	HunterEffect: {
+		DisplayName: Caçador
+		Description: Mostra os inimigos ao redor.
+	}
+
+	DangersenseEffect: {
+		DisplayName: Percepção de Perigo
+		Description: Mostra armadilhas e perigos.
+	}
+
+	CalmEffect: {
+		DisplayName: Calmaria
+		Description: Menos inimigos aparecem.
+	}
+
+	FishingEffect: {
+		DisplayName: Pesca
+		Description: +15 de poder de pesca.
+	}
+
+	SonarEffect: {
+		DisplayName: Sonar
+		Description: Mostra o que está fisgado.
+	}
+
+	CrateEffect: {
+		DisplayName: Caixote
+		Description: Mais caixotes pescando.
+	}
+
+	WarmthEffect: {
+		DisplayName: Aquecimento
+		Description: Sofre menos dano de frio.
+	}
+
+	BiomeSightEffect: {
+		DisplayName: Visão de Bioma
+		Description: Mostra blocos malignos e consagrados.
+	}
+
+	HeartreachEffect: {
+		DisplayName: Alcance de Corações
+		Description: Atrai corações de mais longe.
+	}
+
+	ManaRegenerationEffect: {
+		DisplayName: Regeneração de Mana
+		Description: Regenera mana mais rápido.
+	}
+
+	InfernoEffect: {
+		DisplayName: Inferno
+		Description: Incendeia inimigos próximos.
+	}
+
+	TitanEffect: {
+		DisplayName: Titã
+		Description: Empurrão mais forte.
+	}
+
+	BattleEffect: {
+		DisplayName: Batalha
+		Description: Mais inimigos aparecem.
+	}
+
+	ArcheryEffect: {
+		DisplayName: Arquearia
+		Description: +10% de dano e velocidade de flechas.
+	}
+
+	SummoningEffect: {
+		DisplayName: Invocação
+		Description: +1 lacaio.
+	}
+
+	IronskinEffect: {
+		DisplayName: Pele de Ferro
+		Description: +8 de defesa.
+	}
+
+	SwiftnessEffect: {
+		DisplayName: Rapidez
+		Description: Corra mais rápido.
+	}
+
+	RegenerationEffect: {
+		DisplayName: Regeneração
+		Description: Regenera vida.
+	}
+
+	GravityEffect: {
+		DisplayName: Gravidade
+		Description: Inverte a gravidade.
+	}
+
+	WormholeEffect: {
+		DisplayName: Buraco de Minhoca
+		Description: Teletransporta você até um aliado.
+	}
+
+	WeaknessEffect: {
+		DisplayName: Fraqueza
+		Description: O alvo causa menos dano.
+	}
+
+	GrowthEffect: {
+		DisplayName: Crescimento
+		Description: Faz árvores, grama e ervas crescerem.
+	}
+
+	BeesEffect: {
+		DisplayName: Abelhas
+		Description: Libera abelhas.
+	}
+
+	BeaconEffect: {
+		DisplayName: Sinalizador
+		Description: Define um ponto de renascimento temporário para uma morte.
+	}
+
+	PylonEffect: {
+		DisplayName: Pilar
+		Description: Coloca um pilar seu.
+	}
+
+	ContagionEffect: {
+		DisplayName: Contágio
+		Description: As penalidades do alvo se espalham para os inimigos próximos.
+	}
+
+	MidasEffect: {
+		DisplayName: Midas
+		Description: O alvo deixa mais moedas.
+	}
+
+	SundialEffect: {
+		DisplayName: Relógio de Sol
+		Description: Acelera o tempo até o amanhecer.
+	}
+
+	CorruptionEffect: {
+		DisplayName: Corrupção
+		Description: Transforma blocos em Corrupção.
+	}
+
+	CrimsonEffect: {
+		DisplayName: Carmim
+		Description: Transforma blocos em Carmim.
+	}
+
+	HallowEffect: {
+		DisplayName: Sagrado
+		Description: Transforma blocos em Consagrado.
+	}
+
+	PurificationEffect: {
+		DisplayName: Purificação
+		Description: Purifica blocos.
+	}
+
+	MushroomEffect: {
+		DisplayName: Cogumelo
+		Description: Transforma blocos em um bioma de cogumelos.
+	}
+
+	ShimmerEffect: {
+		DisplayName: Brilho Etéreo
+		Description: Coloca Brilho Etéreo como se fosse com um balde.
+	}
+
+	BeetleEffect: {
+		DisplayName: Quitina
+		Description: Uma carapaça: sofre menos dano, até 3 camadas.
+	}
+
+	ShadowDodgeEffect: {
+		DisplayName: Esquiva Sombria
+		Description: Esquiva do próximo golpe.
+	}
+
+	TrapForm: {
+		DisplayName: Armadilha
+		Description: Uma runa no chão dispara contra um inimigo.
+	}
+
+	WaveForm: {
+		DisplayName: Onda
+		Description: Um feixe lento em forma de meia-lua.
+	}
+
+	RingForm: {
+		DisplayName: Anel
+		Description: Um anel de luz se expande a partir de você.
+	}
+
+	VineForm: {
+		DisplayName: Cipó
+		Description: Um espinho cresce até o cursor atravessando blocos.
+	}
+
+	BouncerForm: {
+		DisplayName: Saltitante
+		Description: Uma bola quica no chão e nas paredes.
+	}
+
+	RainForm: {
+		DisplayName: Chuva
+		Description: Uma nuvem acima do cursor faz chover.
+	}
+
+	TentaclesForm: {
+		DisplayName: Tentáculos
+		Description: Tentáculos sombrios rastejam até o cursor.
+	}
+
+	ChargeForm: {
+		DisplayName: Carregar
+		Description: Segure para carregar uma bola de fogo.
+	}
+
+	DaggersForm: {
+		DisplayName: Adagas
+		Description: Adagas surgem atrás de você e voam até o cursor.
+	}
+
 }
 
 Keybinds: {
@@ -662,13 +1031,18 @@ Keybinds: {
 Book: {
 	Limits: Nível {0} · espaços de corrente: {1} · feitiços: {2} · poder ×{3}
 	Current: Feitiço: {0}
-	Unnamed: Pagina {0}
+	Unnamed: Página {0}
 	Mana: Mana: {0}
 	Controls: Clique com o botão direito aqui ou [X] para o editor, segure [V] para a roda de feitiços
 	Sealed: Selo: +1 espaço, poder ×1.25
 }
 
 Editor: {
+	FilterAll: Todos os efeitos
+	FilterDamage: Dano
+	FilterStates: Estados
+	FilterBuffs: Benefícios
+	FilterWorld: Mundo
 	ScrollUnnamed: Pergaminho sem nome
 	Inscribe: Inscrever x{0}
 	ScrollCount: Pergaminhos
@@ -683,7 +1057,7 @@ Editor: {
 	Meta: "{0} · nível {1}"
 	MetaMana: mana {0}
 	MetaWeight: peso {0}
-	Unnamed: Pagina {0}
+	Unnamed: Página {0}
 	Chain: Corrente
 	ManaTip: Mana do feitiço: {0} (você tem {1}). O livro dá um desconto.
 	WeightTip: Peso {0}: a conjuração fica {1}% mais lenta.
@@ -691,13 +1065,13 @@ Editor: {
 	Clear: Limpar
 	Active: Ativo
 	MakeActive: Selecionar
-	UnknownGlyph: Glifo ainda não aprendido
+	UnknownGlyph: Glifo ainda não aprendido (clique com o botão direito: página correspondente no manual)
 	DelayIdle: Este Atraso não atrasa nada e não acelera a conjuração.
 	GlyphIdle: Não faz nada aqui: fica no feitiço, gasta sua mana e não faz nada.
 }
 
 Wheel: {
-	Unnamed: Pagina {0}
+	Unnamed: Página {0}
 	Mana: mana {0}
 	Empty: vazio
 }
@@ -718,7 +1092,7 @@ Errors: {
 }
 
 Starter: {
-	Spark: Faisca
+	Spark: Faísca
 	Pick: Picareta
 }
 
@@ -738,7 +1112,7 @@ RecipeGroups: {
 	IronOre: Minério de Ferro ou Chumbo
 	EvilOre: Minério de Demonita ou Crimtana
 	EvilScale: Escama Sombria ou Amostra de Tecido
-	CobaltBar: Barra de Cobalto ou Paladio
+	CobaltBar: Barra de Cobalto ou Paládio
 	LunarFragment: Qualquer Fragmento Lunar
 	IchorOrCursedFlame: Icor ou Chama Amaldiçoada
 	MythrilBar: Barra de Mitril ou Oricalco
@@ -763,12 +1137,12 @@ Scroll: {
 	Inscribed: Pergaminhos escritos: {0}
 }
 
-BloodPrice.Death: "{0} pagou o preco de sangue por completo."
+BloodPrice.Death: "{0} pagou o preço de sangue por completo."
 SelfHarm.Death: "{0} foi desfeito pelo próprio feitiço."
 
 Reactions: {
 	Freeze: Congelar!
-	Shatter: Estilhacar!
+	Shatter: Estilhaçar!
 	Steam: Vapor!
 	Conduct: Conduzir!
 	ToxicBlood: Sangue tóxico!
