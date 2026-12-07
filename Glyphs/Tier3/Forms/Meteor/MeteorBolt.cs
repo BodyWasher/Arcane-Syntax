@@ -26,6 +26,15 @@ namespace ArcaneSyntax.Glyphs.Tier3.Forms.Meteor
 		/// <summary>Narrow Split fan: meteors land almost at one point, otherwise they would miss.</summary>
 		protected override float FanSpread => 0.05f;
 
+		/// <summary>
+		/// Blocks are met by a 16 px box at the centre: the wide body (40 px, +50% per Radius) touched the ground with its bottom
+		/// edge and burst several tiles up in the air.
+		/// </summary>
+		public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac) {
+			width = height = 16;
+			return true;
+		}
+
 		protected override void Steer() {
 			if (!PhaseAugment)
 				Projectile.tileCollide = Projectile.ai[2] <= 0f || Projectile.Center.Y >= Projectile.ai[2] - 16f;

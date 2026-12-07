@@ -21,7 +21,7 @@ namespace ArcaneSyntax.Glyphs.Tier1.Effects
 		public override Color InkColor => new(255, 150, 50);
 		public override InkStyle InkStyle => InkStyle.Fire;
 
-		public const int BaseDamage = 5;
+		public const int BaseDamage = 6;
 
 		public override void Essence(Recipe recipe) => recipe.AddIngredient(ItemID.Bomb, 5);
 
@@ -50,7 +50,7 @@ namespace ArcaneSyntax.Glyphs.Tier1.Effects
 					continue;
 				int dir = npc.Center.X >= at.X ? 1 : -1;
 				var by = npc == direct ? cast : cast.Edge();   // edge: 70%
-				by.Strike(npc, by.MagicDamage(BaseDamage, stats), 5f, dir);
+				by.Strike(npc, by.MagicDamage(BaseDamage, stats), 5f, dir, effectStats: stats);
 			}
 			SoundEngine.PlaySound(SoundID.Item14, at);
 			// burst of ink pixels in the spell's material plus ink dust sparks

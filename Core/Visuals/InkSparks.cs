@@ -103,7 +103,8 @@ namespace ArcaneSyntax.Core.Visuals
 						shrink = 0.007f;
 						break;
 				}
-				s.Rot += s.Vel.X * 0.06f + 0.02f;
+				// Rise sways with sin(Rot): spun by the signed speed, Rot stalls where Vel.X = -1/3 and every long-lived spark drifts left
+				s.Rot += (s.Motion == Motion.Rise ? System.MathF.Abs(s.Vel.X) : s.Vel.X) * 0.06f + 0.02f;
 				s.Scale -= shrink;
 				if (s.Scale < Vanish) {
 					all[i] = all[--count];

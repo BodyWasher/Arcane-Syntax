@@ -26,8 +26,8 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Needle
 		/// <summary>Vanilla speed per update (2 updates per tick: 24 px/tick).</summary>
 		public const float Speed = 12f;
 
-		/// <summary>Damage of each needle (about 3 needles per shot: ~105% per 8 ticks).</summary>
-		public const float NeedleDamage = 0.35f;
+		/// <summary>Damage of each needle (about 3 needles per shot: ~165% per 8 ticks).</summary>
+		public const float NeedleDamage = 0.55f;
 
 		public override void Essence(Recipe recipe) => recipe.AddIngredient(ItemID.Razorpine);
 
@@ -36,6 +36,7 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Needle
 			var dir = (cast.Aim - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
 			var stats = SpellBolt.Prepare(cast);
 			cast.DamageScale *= NeedleDamage;
+			cast.DigChance *= NeedleDamage;   // a rapid form digs by area: one pickaxe hit per block with its per-hit share
 			var baseVelocity = dir * Speed;
 			int count = 2 + Main.rand.Next(3);
 			int perNeedle = GlyphStats.SplitParts(stats.Split);

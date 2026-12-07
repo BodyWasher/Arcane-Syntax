@@ -12,7 +12,7 @@ namespace ArcaneSyntax.Glyphs.Tier2.Effects
 	/// </summary>
 	public class IlluminateEffect : PotionBuffEffect
 	{
-		public override int Tier => 2;
+		public override int Tier => 1;
 		public override int ManaCost => 2;
 		public override string OncePerSpell => null;
 		protected override int Buff => BuffID.Spelunker;
@@ -20,6 +20,5 @@ namespace ArcaneSyntax.Glyphs.Tier2.Effects
 		public override Color InkColor => new(255, 215, 90);
 		public override InkStyle InkStyle => InkStyle.Holy;
 
-		public override void Essence(Recipe recipe) => recipe.AddIngredient(ItemID.SpelunkerPotion);
 	}
 }

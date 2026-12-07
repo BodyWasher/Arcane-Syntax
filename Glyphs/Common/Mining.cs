@@ -7,13 +7,13 @@ using Terraria;
 namespace ArcaneSyntax.Glyphs.Common
 {
 	/// <summary>
-	/// Shared by the digging effects. A single hit breaks a block at once; a spell that hits an area (Radius, Split, see <see cref="SpellCast.DamageScale"/>)
-	/// gives each block one normal pickaxe hit per cast, so hard blocks need several casts and damage accumulates like with a vanilla pickaxe.
+	/// Shared by the digging effects. A single precise hit breaks a block at once; a spell that hits an area (Radius, Split, a rapid
+	/// or sweeping form, see <see cref="SpellCast.DigChance"/>) gives each block one normal pickaxe hit per cast, so hard blocks need several casts and damage accumulates like with a vanilla pickaxe.
 	/// </summary>
 	public static class Mining
 	{
-		/// <summary>Whether the cast breaks blocks at once: a single target without Radius or Split.</summary>
-		public static bool Instant(SpellCast cast, int effectRadius) => effectRadius == 0 && cast.DamageScale >= 1f;
+		/// <summary>Whether the cast breaks blocks at once: full dig strength (<see cref="SpellCast.DigChance"/>) and no effect Radius.</summary>
+		public static bool Instant(SpellCast cast, int effectRadius) => effectRadius == 0 && cast.DigChance >= 1f;
 
 		/// <summary>
 		/// Hit a block with a pickaxe of power <paramref name="pickPower"/> through vanilla PickTile (power rules, sounds, drops, sync). The first hit is a probe:
@@ -96,10 +96,11 @@ namespace ArcaneSyntax.Glyphs.Common
 		}
 
 		/// <summary>
-		/// Area digging is weaker: a block gets a pickaxe hit with chance = form price (Split x0.7, form Radius x0.75) x 0.75 per effect Radius.
+		/// Area digging is weaker: a block gets a pickaxe hit with chance = the cast's dig strength (Split x0.7, form Radius x0.75,
+		/// rapid forms their per-hit share, sweeping forms x0.75) x 0.75 per effect Radius.
 		/// Pick power is never cut because it decides which blocks can be dug at all (dungeon, temple), so weaker means rarer.
 		/// </summary>
 		public static float AreaHitChance(SpellCast cast, int effectRadius) =>
-			MathHelper.Clamp(cast.DamageScale * MathF.Pow(GlyphStats.RadiusDamage, effectRadius), 0.05f, 1f);
+			MathHelper.Clamp(cast.DigChance * MathF.Pow(GlyphStats.RadiusDamage, effectRadius), 0.05f, 1f);
 	}
 }

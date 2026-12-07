@@ -174,7 +174,7 @@ namespace ArcaneSyntax.Dev
 						: args.Length > 1 && Find(args[1]) is { } one ? new List<Glyph> { one } : new List<Glyph>();
 					foreach (var g in list) {
 						if (sub == "learn")
-							know.Learn(g);
+							know.Learn(g, markFresh: false);
 						else
 							know.Forget(g);
 					}

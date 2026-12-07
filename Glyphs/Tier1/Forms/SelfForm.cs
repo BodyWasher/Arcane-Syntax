@@ -33,6 +33,7 @@ namespace ArcaneSyntax.Glyphs.Tier1.Forms
 			int radius = cast.Spell.FormStats.Radius;
 			if (radius > 0) {
 				cast.DamageScale *= cast.Spell.FormStats.SpreadPenalty;
+				cast.DigChance *= cast.Spell.FormStats.SpreadPenalty;
 				float r = AreaRadius(radius);
 				foreach (var npc in Main.ActiveNPCs)
 					if (SpellCast.CanTarget(npc) && SpellCast.Reach(npc, player.Center) <= r)

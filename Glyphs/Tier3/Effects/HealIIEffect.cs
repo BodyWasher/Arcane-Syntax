@@ -14,6 +14,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Effects
 		public override int Tier => 3;
 		public override int ManaCost => 4;
 		public override int PlaceholderIcon => ItemID.GreaterHealingPotion;
+		public override bool IsPotion => true;   // a vanilla potion icon: listed with the potions
 		public override Color InkColor => new(255, 100, 140);
 		public override InkStyle InkStyle => InkStyle.Holy;
 		public override int CastWeight => 4;

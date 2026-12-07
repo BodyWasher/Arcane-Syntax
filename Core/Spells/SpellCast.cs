@@ -71,7 +71,17 @@ namespace ArcaneSyntax.Core.Spells
 		/// <summary>Dig strength of the shape: 1 breaks every block at once; less is area digging, a pickaxe hit with this chance.</summary>
 		public float DigShapeChance { get; set; } = 1f;
 
-		/// <summary>Strike with digging effects only (Orbital Strike between full hits: the shaft goes faster).</summary>
+		/// <summary>
+		/// Digging strength of the cast, apart from its damage: 1 breaks a block at once; less is area digging, one pickaxe hit
+		/// per block with this chance (<see cref="Glyphs.Common.Mining"/>). Lowered by the spread (Split, Radius, Homing, Economy),
+		/// by rapid forms (their per-hit share) and by sweeping forms (Ring, Slash: <see cref="Glyphs.Common.TerrainSweep.Chance"/>).
+		/// </summary>
+		public float DigChance { get; set; } = 1f;
+
+		/// <summary>Hits skip terrain effects: the form runs them itself over the area it swept (Slash).</summary>
+		public bool SkipTerrain { get; set; }
+
+		/// <summary>Strike with terrain effects only (<see cref="EffectGlyph.ShapesTerrain"/>): Orbital Strike between full hits, the Ring's circle.</summary>
 		public bool DigOnly { get; set; }
 
 		/// <summary>Lightning branch: a cast that jumped to a neighbour. Branches do not jump further (a discharge would sweep the whole crowd).</summary>
@@ -127,7 +137,7 @@ namespace ArcaneSyntax.Core.Spells
 		/// Copy of the cast with its own damage multiplier: each bolt of a form has its own (a late stage of one bolt
 		/// must not cut the damage of the others).
 		/// </summary>
-		public SpellCast Fork() => new(Caster, Spell, Book, Source, Aim) { InFlight = InFlight, DamageScale = DamageScale, ArmorPenetration = ArmorPenetration, RapidOnly = RapidOnly, SkipSlowEffects = SkipSlowEffects, DigShape = DigShape, DigShapeChance = DigShapeChance, DigOnly = DigOnly, IsBranch = IsBranch, splashed = splashed, onceKeys = onceKeys, budgets = budgets };
+		public SpellCast Fork() => new(Caster, Spell, Book, Source, Aim) { InFlight = InFlight, DamageScale = DamageScale, ArmorPenetration = ArmorPenetration, RapidOnly = RapidOnly, SkipSlowEffects = SkipSlowEffects, DigShape = DigShape, DigShapeChance = DigShapeChance, DigOnly = DigOnly, DigChance = DigChance, SkipTerrain = SkipTerrain, IsBranch = IsBranch, splashed = splashed, onceKeys = onceKeys, budgets = budgets };
 
 		/// <summary>Whether any effect catches this non-solid tile (see <see cref="Glyphs.EffectGlyph.CatchesTile"/>).</summary>
 		public bool CatchesTile(Tile tile) {
@@ -165,10 +175,12 @@ namespace ArcaneSyntax.Core.Spells
 				var e = effects[i];
 				if (Spell.Form.Ignores(e.Glyph) || SkipSlowEffects && e.Glyph is Glyphs.Families.ControlEffect or Glyphs.Families.HealingEffect)
 					continue;
+				if (SkipTerrain && e.Glyph is EffectGlyph { ShapesTerrain: true })
+					continue;
 				if (DigOnly) {
 					if (e.Glyph is FlowEffect)
 						return;
-					if (e.Glyph is not EffectGlyph { Digs: true })
+					if (e.Glyph is not EffectGlyph { ShapesTerrain: true })
 						continue;
 				}
 				else if (RapidOnly && e.Glyph is EffectGlyph { Rapid: false }) {
@@ -214,6 +226,7 @@ namespace ArcaneSyntax.Core.Spells
 			var branch = Fork();
 			branch.IsBranch = true;
 			branch.DamageScale *= ChainDamage;
+			branch.DigChance *= ChainDamage;   // a weaker copy digs like an area, not at once
 			foreach (var npc in targets) {
 				LightningArc.Spawn(Source, Caster.whoAmI, origin, npc.Center);
 				if (Reactions.IsWet(npc)) {
@@ -234,14 +247,19 @@ namespace ArcaneSyntax.Core.Spells
 		/// Deals spell damage: knockback away from the caster (or along <paramref name="direction"/>), crit by magic crit chance.
 		/// <paramref name="armorPenetration"/> is the defense ignored (Crush). Vampirism heals from here. Returns damage before defense.
 		/// </summary>
-		public int Strike(NPC npc, int damage, float knockback, int direction = 0, int armorPenetration = 0) {
-			armorPenetration += ArmorPenetration;
+		public int Strike(NPC npc, int damage, float knockback, int direction = 0, int armorPenetration = 0, GlyphStats effectStats = default) {
+			// Armor Break augments stack on that with diminishing weight: the biggest source in full, each next at half (Crush 20 + Armor Break III = 30)
+			// the effect's and the form's own penetration add up as always (Flamethrower + Crush = 35)
+			var sources = new System.Collections.Generic.List<int> { armorPenetration + ArmorPenetration };
+			sources.AddRange(Spell.FormStats.ArmorBreakValues);
+			sources.AddRange(effectStats.ArmorBreakValues);
+			armorPenetration = GlyphStats.CombineArmor(sources);
 			if (armorPenetration > 0)
 				damage += Math.Min(armorPenetration, npc.defense) / 2;   // defense cuts damage by half its value
 			if (direction == 0)
 				direction = npc.Center.X >= Caster.Center.X ? 1 : -1;
 			using (Net.FxMirror.Pause())   // vanilla syncs the hit itself (number, sound, blood)
-				Caster.ApplyDamageToNPC(npc, damage, knockback, direction, RollCrit(), DamageClass.Magic, true);
+				Caster.ApplyDamageToNPC(npc, damage, knockback, direction, RollCrit(GlyphStats.CritPerPrecision * (Spell.FormStats.Precision + effectStats.Precision)), DamageClass.Magic, true);
 			DrainedNPC.OnSpellDamage(Caster, npc, damage);
 			SiphonNPC.OnSpellDamage(Caster, npc, damage);
 			return damage;
@@ -254,7 +272,7 @@ namespace ArcaneSyntax.Core.Spells
 		public int MagicDamage(float baseDamage, GlyphStats stats = default) =>
 			(int)MathF.Round(Caster.GetTotalDamage(DamageClass.Magic).ApplyTo(baseDamage * Book.Power * stats.PowerMultiplier * stats.SpreadPenalty * stats.RepeatScale * DamageScale), MidpointRounding.AwayFromZero);
 
-		public bool RollCrit() => Main.rand.NextFloat(100f) < Caster.GetTotalCritChance(DamageClass.Magic) + Book.Crit;   // + book prefix
+		public bool RollCrit(float bonus = 0f) => Main.rand.NextFloat(100f) < Caster.GetTotalCritChance(DamageClass.Magic) + Book.Crit + bonus;   // + book prefix, Precision
 
 		/// <summary>
 		/// "Around me": Self with Radius. Harmful effects then hit creatures around and spare the caster;

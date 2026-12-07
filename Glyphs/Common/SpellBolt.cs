@@ -13,7 +13,7 @@ namespace ArcaneSyntax.Glyphs.Common
 {
 	/// <summary>
 	/// Shared bolt of the flying forms (Projectile, Wisp, Laser, Spores). Hits are computed on the owner only (other clients just see it fly);
-	/// effects deal the damage, the bolt has none. Each bolt holds its own copy of the cast (<see cref="SpellCast.Fork"/>), so its late (Fuse) stage changes damage for that bolt only.
+	/// effects deal the damage, the bolt has none. Each bolt holds its own copy of the cast (<see cref="SpellCast.Fork"/>), so changes to one bolt's damage stay with it.
 	/// </summary>
 	public class SpellBolt : ModProjectile
 	{
@@ -44,14 +44,11 @@ namespace ArcaneSyntax.Glyphs.Common
 		/// <summary>All augments of flying forms (for the forms' AcceptedAugments).</summary>
 		public const AugmentStat FlyingAugments = AugmentStat.Split | AugmentStat.Pierce | AugmentStat.Radius | AugmentStat.Bounce
 			| AugmentStat.Homing | AugmentStat.Speed | AugmentStat.Phase | AugmentStat.Shatter
-			| AugmentStat.Ricochet | AugmentStat.Fuse;
+			| AugmentStat.Ricochet;
 
 		/// <summary>Ricochet: after a hit the bolt flies to the next enemy this many times per bolt (within <see cref="RicochetRangeTiles"/>).</summary>
 		public const int RicochetEach = 2;
 		public const float RicochetRangeTiles = 30f;
-
-		/// <summary>Fuse: after this many ticks of flight the form augments placed after it take effect.</summary>
-		public const int LateStageTicks = 40;
 
 		/// <summary>
 		/// Shatter: a shard hits for 55% and carries the whole chain. Each further Shatter adds 2 shards (3 / 5 / 7) and shards weaken by x0.6 per extra: 55% / 33% / 20%.
@@ -79,11 +76,10 @@ namespace ArcaneSyntax.Glyphs.Common
 		int speed;   // Accelerate count on the bolt
 		int shatter;   // Shatter: bursts into shards on impact
 		int ricochetLeft;
-		GlyphStats lateStats;   // augments after Fuse
-		int fuseLeft;   // ticks until the late stage (0: none or already done)
 		bool phase;
 		// Phase + a block effect with the cursor on a block: the bolt pops on that block
-		float phaseStopLeft;
+		bool phaseStopArmed;
+		float phaseBest = float.MaxValue, phaseStart;   // closest the bolt has come to the stop point; its distance at launch
 		Vector2 phaseStopAt;
 		bool phaseStopped;
 		int sinceBounce = int.MaxValue;   // updates since the last bounce: the tail is no longer than the path travelled
@@ -139,7 +135,6 @@ namespace ArcaneSyntax.Glyphs.Common
 			var bolts = Fan(cast, from, velocity, GlyphStats.SplitParts(stats.Split), ModContent.ProjectileType<T>());
 			foreach (var bolt in bolts) {
 				bolt.Begin(cast, stats);
-				bolt.ArmFuse(cast.Spell.FormLateStats);
 			}
 			return bolts;
 		}
@@ -152,6 +147,7 @@ namespace ArcaneSyntax.Glyphs.Common
 			var stats = cast.Spell.FormStats;
 			cast.InFlight = true;
 			cast.DamageScale *= stats.SpreadPenalty;
+			cast.DigChance *= stats.SpreadPenalty;
 			return stats;
 		}
 
@@ -160,7 +156,6 @@ namespace ArcaneSyntax.Glyphs.Common
 			T result = null;
 			foreach (var bolt in Fan(cast, from, velocity, 1, ModContent.ProjectileType<T>())) {
 				bolt.Begin(cast, stats);
-				bolt.ArmFuse(cast.Spell.FormLateStats);
 				result = bolt as T;
 			}
 			return result;
@@ -192,8 +187,10 @@ namespace ArcaneSyntax.Glyphs.Common
 		}
 
 		/// <summary>
-		/// A Phase bolt in a spell with a block effect (Dig etc.), cursor on a solid block: the bolt flies through walls exactly the distance to the cursor and pops there,
-		/// digging the block under it (like Starsong). Without a block under the cursor it flies normally. The Split fan pops at the same distance.
+		/// A Phase bolt in a spell with a block effect (Dig, biome conversion etc.): the bolt flies through walls to the cursor and pops
+		/// where it comes closest to it (an arcing Stream drop too, which used to burst short of it after the straight-line distance),
+		/// on the cursor's block if it is near (like Starsong); with the cursor in the air it pops there. A Split part pops where its
+		/// own path comes closest.
 		/// </summary>
 		void AimPhaseStop(SpellCast spellCast) {
 			if (!phase || !TriggersAtEnd)
@@ -202,11 +199,11 @@ namespace ArcaneSyntax.Glyphs.Common
 			foreach (var e in spellCast.Spell.Effects)
 				if ((e.Glyph.Targets & SpellTarget.Tile) != 0)
 					digs = true;
-			var tile = spellCast.Aim.ToTileCoordinates();
-			if (!digs || !WorldGen.InWorld(tile.X, tile.Y) || !Main.tile[tile].HasTile || !Main.tileSolid[Main.tile[tile].TileType])
+			if (!digs || !WorldGen.InWorld(spellCast.Aim.ToTileCoordinates().X, spellCast.Aim.ToTileCoordinates().Y))
 				return;
 			phaseStopAt = spellCast.Aim;
-			phaseStopLeft = System.Math.Max(1f, Vector2.Distance(Projectile.Center, spellCast.Aim));
+			phaseStart = Vector2.Distance(Projectile.Center, phaseStopAt);
+			phaseStopArmed = true;
 		}
 
 		/// <summary>Pierce, Bounce, Radius (size), Homing, Accelerate, Phase; Split is done by <see cref="Fan"/>.</summary>
@@ -234,78 +231,6 @@ namespace ArcaneSyntax.Glyphs.Common
 				Projectile.width = Projectile.height = (int)(BaseSize * width);
 				Projectile.Center = center;
 			}
-		}
-
-		/// <summary>Arm the Fuse: the augments <paramref name="late"/> take effect after <see cref="LateStageTicks"/> ticks of flight.</summary>
-		void ArmFuse(GlyphStats late) {
-			if (late.IsEmpty)
-				return;
-			lateStats = late;
-			fuseLeft = LateStageTicks;
-		}
-
-		/// <summary>
-		/// Fuse burned down: the late form augments apply. Split fans the bolt out at once (each part with its own cast copy and damage price); the others (Radius, Accelerate, Homing,
-		/// Pierce, Bounce, Shatter, Phase, Ricochet, Extend) apply to this bolt and all its parts. Damage prices are as usual: Split 70% (25% with Homing), Radius -25%, Homing -10%. No visuals of its own.
-		/// </summary>
-		void Ignite() {
-			var late = lateStats;
-			lateStats = default;
-			bool homes = homing > 0 || late.Homing > 0 || cast.Spell.FormStats.SelfHoming;
-			float split = late.Split <= 0 ? 1f : homes ? GlyphStats.SplitDamageHoming : System.MathF.Pow(GlyphStats.SplitDamage, late.Split - late.SplitII);
-			float scale = split * System.MathF.Pow(GlyphStats.RadiusDamage, late.Radius - late.RadiusII) * System.MathF.Pow(GlyphStats.HomingDamage, late.Homing);
-			var rest = late;
-			rest.Split = rest.SplitII = 0;
-			int parts = GlyphStats.SplitParts(late.Split);
-			cast.DamageScale *= scale;
-			var spawned = new List<SpellBolt>();
-			if (parts > 1) {
-				float spread = FanSpread;
-				var v = Projectile.velocity;
-				for (int i = 0; i < parts; i++) {
-					float angle = (i - (parts - 1) / 2f) * spread;
-					if (i == 0) {
-						Projectile.velocity = v.RotatedBy(angle);
-						continue;
-					}
-					foreach (var bolt in Fan(cast, Projectile.Center, v.RotatedBy(angle), 1, Projectile.type)) {
-						bolt.CopyFrom(this);
-						spawned.Add(bolt);
-					}
-				}
-			}
-			Apply(rest);
-			foreach (var bolt in spawned) {
-				bolt.Apply(rest);
-				Core.Net.SpellNet.SyncProjectile(bolt.Projectile);
-			}
-			Core.Net.SpellNet.SyncProjectile(Projectile);
-		}
-
-		/// <summary>A Fuse part: same flight state as the parent, own cast copy and hit list.</summary>
-		void CopyFrom(SpellBolt src) {
-			cast = src.cast.Fork();
-			hit = new Dictionary<int, uint>(src.hit);
-			caughtColumns = new HashSet<int>();
-			pierceLeft = src.pierceLeft;
-			bouncesLeft = src.bouncesLeft;
-			radius = src.radius;
-			homing = src.homing;
-			speed = src.speed;
-			style = src.style;
-			shatter = src.shatter;
-			ricochetLeft = src.ricochetLeft;
-			phase = src.phase;
-			Projectile.tileCollide = src.Projectile.tileCollide;
-			Projectile.ai[0] = src.Projectile.ai[0];
-			Projectile.ai[1] = src.Projectile.ai[1];
-			Projectile.ai[2] = src.Projectile.ai[2];
-			Projectile.timeLeft = src.Projectile.timeLeft;
-			var center = Projectile.Center;
-			Projectile.width = src.Projectile.width;
-			Projectile.height = src.Projectile.height;
-			Projectile.Center = center;
-			Projectile.netUpdate = true;
 		}
 
 		/// <summary>
@@ -396,6 +321,10 @@ namespace ArcaneSyntax.Glyphs.Common
 			Projectile.DamageType = DamageClass.Magic;
 		}
 
+		/// <summary>Cuts grass, vines and cobwebs on the way, like vanilla attack projectiles (owner only, every update).</summary>
+		protected virtual void CutPlants() =>
+			PlantCutter.Line(Projectile, Projectile.Center, Projectile.Center + Projectile.velocity, Projectile.width);
+
 		/// <summary>Flight control (subclasses: Wisp steers to the cursor). Called at the start of every tick.</summary>
 		protected virtual void Steer() { }
 
@@ -419,9 +348,15 @@ namespace ArcaneSyntax.Glyphs.Common
 
 			if (Projectile.owner != Main.myPlayer || cast == null || hit == null)
 				return;
-			if (phaseStopLeft > 0f) {
-				phaseStopLeft -= Projectile.velocity.Length();
-				if (phaseStopLeft <= 0f) {
+			CutPlants();
+			if (phaseStopArmed) {
+				// stop at the closest approach: right on the point, or once the distance starts to grow again after the bolt
+				// has come nearer (a Spore launched away from the cursor never does and flies on as a normal Phase bolt)
+				float d = Vector2.Distance(Projectile.Center, phaseStopAt);
+				bool passed = d > phaseBest + 0.5f && phaseBest < phaseStart - 16f;
+				phaseBest = System.Math.Min(phaseBest, d);
+				if (d <= 8f || passed) {
+					phaseStopArmed = false;
 					phaseStopped = true;
 					EndFlight();
 					Projectile.Kill();
@@ -434,8 +369,6 @@ namespace ArcaneSyntax.Glyphs.Common
 				parentDelay--;
 			if (tick && homing > 0)
 				Home();
-			if (tick && fuseLeft > 0 && --fuseLeft == 0)
-				Ignite();
 			if (cast.Spell.HitsAllies && HitAlly())
 				return;
 			uint now = Main.GameUpdateCount;
@@ -484,7 +417,7 @@ namespace ArcaneSyntax.Glyphs.Common
 				return;
 			spent = true;
 			// burst at the Phase cursor: exactly on the block under it (a bolt step may have skipped its edge)
-			var at = phaseStopped && Vector2.Distance(Projectile.Center, phaseStopAt) < 24f ? phaseStopAt : EndPoint;
+			var at = phaseStopped && Vector2.Distance(Projectile.Center, phaseStopAt) < 48f ? phaseStopAt : EndPoint;
 			var tile = at.ToTileCoordinates();
 			if (WorldGen.InWorld(tile.X, tile.Y) && Main.tile[tile].HasTile && Main.tileSolid[Main.tile[tile].TileType])
 				cast.HitTile(tile);
@@ -627,6 +560,7 @@ namespace ArcaneSyntax.Glyphs.Common
 			int count = ShardsFor(shatter);
 			var split = cast.Fork();
 			split.DamageScale *= ShardDamageFor(shatter);
+			split.DigChance *= ShardDamageFor(shatter);
 			shatter = 0;
 			float speed = System.Math.Max(6f, Projectile.velocity.Length());
 			var dir = direction.SafeNormalize(Vector2.UnitX);
@@ -666,6 +600,7 @@ namespace ArcaneSyntax.Glyphs.Common
 			int count = ShardsFor(shatter);
 			var split = cast.Fork();
 			split.DamageScale *= ShardDamageFor(shatter);
+			split.DigChance *= ShardDamageFor(shatter);
 			split.InFlight = true;
 			var dir = direction.SafeNormalize(Vector2.UnitX);
 			float step = ShatterSpread * 2f / (count - 1);

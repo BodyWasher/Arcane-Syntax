@@ -108,7 +108,9 @@ namespace ArcaneSyntax.Spellbooks
 			var limits = LimitsFor(player);
 			Item.mana = ManaFor(spell, limits);
 			int time = spell?.UseTimeFor(limits.FreeWeight) ?? 20;   // long chains are slower, higher books ignore part of the weight
-			time = System.Math.Max(2, (int)System.Math.Round(time * Prefix.Speed));
+			// forms with their own fixed rhythm (Great Cursor's click cap, Orbital's pulses) skip the book's hidden speed
+			float bookSpeed = spell != null && spell.Form.IgnoresWeight ? 1f : limits.CastSpeed;
+			time = System.Math.Max(2, (int)System.Math.Round(time * Prefix.Speed / bookSpeed));
 			Item.useTime = time;
 			Item.useAnimation = time;
 			Item.autoReuse = spell == null || !spell.Form.ClickOnly;
@@ -130,6 +132,9 @@ namespace ArcaneSyntax.Spellbooks
 			if (player.GetModPlayer<SpellbookPlayer>().EditorOpen)
 				return false;
 			var spell = Current(player, out _);
+			// vanilla pays Item.mana right after this hook; HoldItem runs later in the frame, so a book that was just
+			// picked, reforged or loaded would still carry the nominal 100 here
+			Item.mana = ManaFor(spell, LimitsFor(player));
 			if (spell == null)
 				return false;
 			return spell.Form.CanCast(new SpellCast(player, spell, LimitsFor(player), player.GetSource_ItemUse(Item), Main.MouseWorld));

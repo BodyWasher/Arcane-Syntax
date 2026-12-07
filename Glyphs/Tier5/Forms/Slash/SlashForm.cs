@@ -36,6 +36,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.Slash
 			var player = cast.Caster;
 			var stats = cast.Spell.FormStats;
 			cast.DamageScale *= HitDamage * stats.SpreadPenalty;
+			cast.DigChance *= stats.SpreadPenalty * Common.TerrainSweep.Chance;
 			var toAim = cast.Aim - player.MountedCenter;
 			int dir = toAim.X >= 0f ? 1 : -1;
 			// cycle by attack count: the index is packed into two digits (PackDir), and an unbounded counter would spill into the Radius digits after ~100 swings

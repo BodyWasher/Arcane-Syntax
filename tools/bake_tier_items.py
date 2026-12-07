@@ -5,6 +5,7 @@
     python tools/bake_tier_items.py scrolls    # scrolls only
     python tools/bake_tier_items.py spreads    # book spreads only
     python tools/bake_tier_items.py wheel      # spell wheel only
+    python tools/bake_tier_items.py tabs       # editor tabs only (spell pages, effect filters)
     python tools/bake_tier_items.py tier5      # tier V only: seal, scroll, spread, wheel, blank glyphs
     python tools/bake_tier_items.py blanks     # blank glyphs only (tier background + grey rim)
 
@@ -318,6 +319,30 @@ def wheel():
         print(dst.relative_to(ROOT), img.size)
 
 
+def tabs():
+    """Editor tabs (spell pages 1-10, effect filters) in Assets/UI/Book: leather recolored like the wheel -> <name>_Tier<N>.png."""
+    bdir = ROOT / "Assets" / "UI" / "Book"
+    grades = [] if ONLY_V else spread_grade()
+    is_leather = lambda c: hsv(c)[0] < 0.1 and hsv(c)[2] < 0.6
+    for name in ("Tab", "Tab_Hover", "Tab_Current", "Tab_Locked", "FilterTab", "FilterTab_Current"):
+        src_path = bdir / f"{name}.png"
+        if not src_path.exists():
+            continue
+        src = Image.open(src_path).convert("RGBA")
+        for tier, hue, ks, kv in grades:
+            img = src.copy()
+            px = img.load()
+            for y in range(img.height):
+                for x in range(img.width):
+                    c = px[x, y]
+                    if c[3] and is_leather(c):
+                        h, s, v = hsv(c)
+                        px[x, y] = rgb(hue, s * ks, v * kv) + (c[3],)
+            img.save(bdir / f"{name}_Tier{tier}.png")
+        pearl_recolor(src.copy(), is_leather, scale=12.0, low=0.25, by_value=True, top=0.75).save(bdir / f"{name}_Tier5.png")
+        print(name, "tiers 2-5")
+
+
 ROMANS = ["I", "II", "III", "IV", "V"]
 
 
@@ -347,3 +372,5 @@ if __name__ == "__main__":
         wheel()
     if what in ("all", "blanks"):
         blanks()
+    if what in ("all", "tabs"):
+        tabs()

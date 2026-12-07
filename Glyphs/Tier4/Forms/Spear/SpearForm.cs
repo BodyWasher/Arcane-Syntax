@@ -23,10 +23,10 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Spear
 		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments;
 
 		/// <summary>Damage of the spear hit.</summary>
-		public const float HitDamage = 0.9f;
+		public const float HitDamage = 1.55f;
 
 		/// <summary>Damage of the stuck spear's blast (of full damage, not of the hit).</summary>
-		public const float BlastDamage = 0.6f;
+		public const float BlastDamage = 1.2f;
 
 		/// <summary>Speed per update: 4 updates per tick, 40 px/tick, twice Daybreak.</summary>
 		public const float Speed = 10f;

@@ -39,7 +39,7 @@ namespace ArcaneSyntax.Core.Glyphs.Families
 				bonus = Status.Reactions.ShatterBonus;
 				Status.Reactions.Show(npc, "Shatter", new Color(200, 235, 255), SoundID.Item27);
 			}
-			cast.Strike(npc, (int)(cast.MagicDamage(BaseAgainst(npc), stats) * bonus), Knockback, armorPenetration: IgnoresDefense);
+			cast.Strike(npc, (int)(cast.MagicDamage(BaseAgainst(npc), stats) * bonus), Knockback, armorPenetration: IgnoresDefense, effectStats: stats);
 		}
 
 		/// <summary>
@@ -50,7 +50,7 @@ namespace ArcaneSyntax.Core.Glyphs.Families
 
 		/// <summary>Plain strike: the effect's damage on one creature, no splash, explosions or summons.</summary>
 		public void PlainHit(SpellCast cast, NPC npc, GlyphStats stats) =>
-			cast.Strike(npc, cast.MagicDamage(BaseAgainst(npc), stats), Knockback, armorPenetration: IgnoresDefense);
+			cast.Strike(npc, cast.MagicDamage(BaseAgainst(npc), stats), Knockback, armorPenetration: IgnoresDefense, effectStats: stats);
 
 		public override void OnNPC(SpellCast cast, NPC npc, GlyphStats stats) {
 			StrikeCreature(cast, npc, stats);

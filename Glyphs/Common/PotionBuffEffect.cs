@@ -8,20 +8,27 @@ using Terraria.ID;
 namespace ArcaneSyntax.Glyphs.Common
 {
 	/// <summary>
-	/// Base for potion glyphs (tier 3 by default): the vanilla potion buff on self for 60 s (+30 s per Extend). Mana 6 makes it a pre-fight setup;
+	/// Base for potion glyphs (tier 2 by default): the vanilla potion buff on self for 60 s (+30 s per Extend). Mana 3 on tier I, 5 on tier II makes it a pre-fight setup;
 	/// a spell may stack several. Essence is 3 of the potion, the icon is the potion. A subclass only sets the buff and the potion.
 	/// </summary>
 	public abstract class PotionBuffEffect : EffectGlyph
 	{
-		public override int Tier => 3;
+		public override int Tier => 2;
+		public override bool IsPotion => true;
 		public override bool Shared => true;   // applies to the caster and to allies nearby
-		public override int ManaCost => 6;
+		public override int ManaCost => Tier <= 1 ? 3 : 5;
 		public override SpellTarget Targets => SpellTarget.Self | SpellTarget.Ally;
 		public override AugmentStat AcceptedAugments => AugmentStat.Duration | AugmentStat.Radius;
 		public override int PlaceholderIcon => Potion;
 
-		/// <summary>One potion buff per spell (any of them); Extend lengthens it.</summary>
-		public override string OncePerSpell => "PotionBuff";
+		/// <summary>
+		/// Any number of different potions in one spell. The same potion at most three times: each copy costs twice the mana
+		/// of the previous one (x1, x2, x4) and makes the buff last 50% longer (user, 2026-12-04).
+		/// </summary>
+		public override int MaxRepeats => 3;
+		public override bool RepeatDoublesMana => true;
+
+		public const float DurationPerRepeat = 0.5f;
 
 		/// <summary>Vanilla buff (BuffID).</summary>
 		protected abstract int Buff { get; }
@@ -53,7 +60,7 @@ namespace ArcaneSyntax.Glyphs.Common
 		}
 
 		public override void OnPlayer(SpellCast cast, Player target, GlyphStats stats) {
-			int ticks = 60 * (BaseSeconds + SecondsPerExtend * stats.Duration);
+			int ticks = (int)(60 * (BaseSeconds + SecondsPerExtend * stats.Duration) * (1f + DurationPerRepeat * stats.Repeat));
 			GiveBuff(target, Buff, ticks);
 			ToPlayersAround(target, stats, p => GiveBuff(p, Buff, ticks));
 			for (int i = 0; i < 10; i++) {

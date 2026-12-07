@@ -20,12 +20,18 @@ namespace ArcaneSyntax.Core.Spells
 		public static float ManaDiscountFor(int tier) => tier switch { <= 1 => 0f, 2 => 0.1f, 3 => 0.2f, 4 => 0.3f, _ => 0.4f };
 
 		/// <summary>
-		/// Chain weight the book does not count for cast speed: Novice 0, Apprentice 1, Mage 3, Archmage 5, Greatest Wizard 7;
+		/// Chain weight the book does not count for cast speed: Novice 1, Apprentice 1, Mage 3, Archmage 5, Greatest Wizard 7;
 		/// higher books cast long chains as fast as vanilla staves of their stage.
 		/// </summary>
 		public int FreeWeight => FreeWeightFor(Tier);
 
-		public static int FreeWeightFor(int tier) => tier switch { <= 1 => 0, 2 => 1, 3 => 3, 4 => 5, _ => 7 };
+		public static int FreeWeightFor(int tier) => tier switch { <= 1 => 1, 2 => 1, 3 => 3, 4 => 5, _ => 7 };
+
+		/// <summary>
+		/// Hidden cast speed of the book: Novice and Apprentice cast 25% faster, the higher books 10%, so the early tiers keep
+		/// up with the staves of their stage without raising power (the even x1-x2-x4-x7-x11 ladder stays). Not shown as a stat.
+		/// </summary>
+		public float CastSpeed => Tier <= 2 ? 1.25f : 1.1f;
 
 		/// <summary>A scroll is longer than the book it was written with.</summary>
 		public const int ScrollExtraSlots = 4;
@@ -78,7 +84,7 @@ namespace ArcaneSyntax.Core.Spells
 				return new SpellCheck(SpellError.TooLong, book.Slots);
 
 			bool hasEffect = false;
-			var once = new System.Collections.Generic.HashSet<string>();
+			var once = new System.Collections.Generic.Dictionary<string, int>();
 			var repeats = new Dictionary<Glyph, int>();
 			int amplifies = 0;             // Amplify count in the whole spell
 			Glyph target = null;           // last non-augment: augments attach to it
@@ -92,8 +98,12 @@ namespace ArcaneSyntax.Core.Spells
 					return new SpellCheck(SpellError.TierLocked, i, g);
 				if (isKnown != null && !isKnown(g))
 					return new SpellCheck(SpellError.NotLearned, i, g);
-				if (g.OncePerSpell != null && !once.Add(g.OncePerSpell))
-					return new SpellCheck(SpellError.OnlyOnce, i, g);
+				if (g.OncePerSpell != null) {
+					int n = once.GetValueOrDefault(g.OncePerSpell) + 1;
+					once[g.OncePerSpell] = n;
+					if (n > g.MaxPerSpell)
+						return new SpellCheck(g.MaxPerSpell <= 1 ? SpellError.OnlyOnce : SpellError.TooManyRepeats, i, g);
+				}
 
 				switch (g.Kind) {
 					case GlyphKind.Form:
@@ -122,6 +132,7 @@ namespace ArcaneSyntax.Core.Spells
 							AugmentStat.Speed or AugmentStat.SpeedII => targetStats.Speed + (stat == AugmentStat.SpeedII ? 2 : 1) > target.MaxAugmentsPerStat,
 							AugmentStat.Power or AugmentStat.PowerII => targetStats.Power + (stat == AugmentStat.PowerII ? 2 : 1) > target.MaxAugmentsPerStat,
 							AugmentStat.Split or AugmentStat.SplitII => targetStats.Split + (stat == AugmentStat.SplitII ? 2 : 1) > target.MaxAugmentsPerStat,
+							AugmentStat.Economy => targetStats.Economy >= 1,   // halves the price once
 							_ => targetStats.Get(stat) >= target.MaxAugmentsPerStat,
 						};
 						if (tooMany)
@@ -150,15 +161,11 @@ namespace ArcaneSyntax.Core.Spells
 			if (index <= 0 || index >= chain.Count || chain[index] == null || chain[0] is not FormGlyph form)
 				return false;
 			GlyphStats formStats = default;
-			bool formLate = false;
 			Glyph owner = form;
 			for (int i = 1; i < index; i++) {
 				if (chain[i] is AugmentGlyph a) {
 					if (owner == form && form.Accepts(a.Stat)) {
-						if (a.Stat == AugmentStat.Fuse)
-							formLate = true;
-						else if (!formLate)
-							formStats.Add(a.Stat);
+						formStats.Add(a.Stat);
 					}
 				}
 				else if (chain[i] != null)
@@ -187,10 +194,17 @@ namespace ArcaneSyntax.Core.Spells
 		public static int ManaCost(IReadOnlyList<Glyph> chain) {
 			int sum = 0;
 			int amplifies = 0;
+			int ownerCost = 0;   // mana of the glyph the augments attach to (Economy halves it)
 			var counts = new Dictionary<AugmentStat, int>();
+			var repeats = new Dictionary<Glyph, int>();
 			foreach (var g in chain) {
 				if (g == null)
 					continue;
+				if (g is AugmentGlyph { Stat: AugmentStat.Economy } && !counts.ContainsKey(AugmentStat.Economy)) {
+					counts[AugmentStat.Economy] = 1;
+					sum += g.ManaCost - ownerCost / 2;
+					continue;
+				}
 				if (g is AugmentGlyph a) {
 					int n;
 					if (a.Stat == AugmentStat.Power || a.Stat == AugmentStat.PowerII) {
@@ -211,7 +225,14 @@ namespace ArcaneSyntax.Core.Spells
 				}
 				else {
 					counts.Clear();   // a new glyph starts its own augment counts
-					sum += g.ManaCost;
+					int cost = g.ManaCost;
+					if (g.RepeatDoublesMana) {
+						repeats.TryGetValue(g, out int seen);
+						repeats[g] = seen + 1;
+						cost <<= System.Math.Min(seen, 8);   // the same potion again: 2x, then 4x
+					}
+					sum += cost;
+					ownerCost = cost;
 				}
 			}
 			return sum;

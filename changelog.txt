@@ -1,0 +1,21 @@
+[h1]▸ 1.1[/h1]
+[list]
+[*] 68 new glyphs in every tier: new forms (Trap, Wave, Ring, Vine, Bouncer, Tentacles, Rain, Charge, Daggers), Armor Break I-V, Precision, Economy, a personal Pylon, biome conversion, and every pre-hardmode potion as a glyph.
+[*] Effect filter tabs in the spellbook.
+[*] Split reworked: more parts now deal more damage in total (110% / 120% / 130%).
+[*] Balance changes for tier I and tier IV forms.
+[*] Fuse removed. Spells and scrolls with it still work without it.
+[*] Lots of small fixes.
+[/list]
+
+[hr][/hr]
+
+[h1]▸ 1.1[/h1]
+[list]
+[*] 68 новых глифов во всех тирах: новые формы (Ловушка, Волна, Кольцо, Лоза, Попрыгунчик, Щупальца, Ливень, Заряд, Кинжалы), Бронебой I-V, Меткость, Экономия, свой Пилон, смена биомов, и все зелья до хардмода как глифы.
+[*] Вкладки-фильтры эффектов в книге.
+[*] Переделано Разделение: больше частей теперь в сумме бьют сильнее (110% / 120% / 130%).
+[*] Баланс форм тира I и тира IV.
+[*] Фитиль удалён. Заклинания и свитки с ним работают без него.
+[*] Куча мелких фиксов.
+[/list]

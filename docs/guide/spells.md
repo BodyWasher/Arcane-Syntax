@@ -83,6 +83,7 @@ that actually delays something makes the cast faster, because the spell already 
 - **Lightning** on a form runs the whole chain again on nearby creatures; on an effect, only that effect jumps. A jump
   runs in a branch, a forked cast with lower damage that never jumps again.
 - **Split, Shatter, Echo and Lightning** rely on the same tool underneath: a forked cast with its own damage scale.
+  A weaker copy also cuts its dig strength (`SpellCast.DigChance`), so it digs like an area hit, not at once.
 
 ## Effect families
 Many effects behave the same way and differ only in numbers. Their shared behaviour lives in family base classes in

@@ -22,10 +22,14 @@ namespace ArcaneSyntax.Glyphs.Tier1.Forms.Wisp
 		public override Color InkColor => new(150, 220, 255);
 		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments | AugmentStat.Duration;   // Extend lengthens its life
 
-		public const float Speed = 4.5f;
+		public const float Speed = 6f;
+
+		/// <summary>Slow and steered, so each hit is worth more.</summary>
+		public const float WispDamage = 1.3f;
 
 
 		public override void Cast(SpellCast cast) {
+			cast.DamageScale *= WispDamage;
 			var player = cast.Caster;
 			var dir = (cast.Aim - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
 			SpellBolt.Fire<WispOrb>(cast, player.Center, dir * Speed);

@@ -119,7 +119,7 @@ Radius, Pierce and Bounce already applied, and a subclass changes the flight thr
 | `OnStrike` | Extra work after each creature hit. |
 | `Touches` | A hit area larger than the hitbox. |
 
-Homing, Accelerate, Phase, Ricochet, Shatter and Fuse are handled by `SpellBolt` itself, so a new flying form gets
+Homing, Accelerate, Phase, Ricochet and Shatter are handled by `SpellBolt` itself, so a new flying form gets
 them for free.
 
 A projectile that is set up after it spawns (colour, size, a curve) must send that setup to other players. See
@@ -134,6 +134,8 @@ expressed as one.
 - **Rename:** keep the old class name in `LegacyNames`. Learned glyphs, saved spells and glyph items are mapped to the
   new class on load.
 - **Remove:** delete the class. Saved spells that used it load with that slot empty, and its glyph item disappears.
+  If it shipped in a release, add its name to `Spell.Removed`: it is then dropped from saved spells and scrolls, so an old
+  scroll still casts the rest of its chain.
 
 ## New glyph checklist
 1. **Tier, kind, mana.** Compare with glyphs of the same tier. Forms cost 0 to 2 mana, effects 1 to 3, augments 0 to 2;

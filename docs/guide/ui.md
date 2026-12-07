@@ -46,3 +46,6 @@ over a medallion selects that spell. The medallion shows the icon of the spell's
 `UI/SpellbookUISystem.cs` registers the keys (editor `X`, wheel `V`), adds the interface layers and holds the shared
 UI state. When a player's control profile has no key assigned to a mod key, it reads the default key from the keyboard
 directly, so the book still opens.
+Vanilla UI (inventory, hotbar, chests) handles clicks while it draws, before the book's layer. So two extra layers wrap
+everything under the book: the first hides the mouse buttons and wheel while the cursor is over the book, the second gives
+them back right before the book draws.

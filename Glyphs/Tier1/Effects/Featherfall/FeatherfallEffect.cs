@@ -20,6 +20,7 @@ namespace ArcaneSyntax.Glyphs.Tier1.Effects.Featherfall
 		public override GlyphLoot Loot => new() { ChestStyle = 0, Depth = LootDepth.Surface, ChestChance = 0.2f };
 		public override SpellTarget Targets => base.Targets | SpellTarget.Ally;   // a feather for a friend is always fine
 		public override int PlaceholderIcon => ItemID.FeatherfallPotion;   // icon is the vanilla potion, like potion glyphs
+		public override bool IsPotion => true;   // a vanilla potion icon: listed with the potions
 		public override Color InkColor => new(245, 245, 230);
 		public override InkStyle InkStyle => InkStyle.Wind;
 		public override AugmentStat AcceptedAugments => AugmentStat.Duration | AugmentStat.Radius;

@@ -17,12 +17,6 @@ namespace ArcaneSyntax.Core.Spells
 		public GlyphStats FormStats { get; private init; }
 
 		/// <summary>
-		/// Form augments after Fuse: they apply later, in flight (the bolt splits, grows, speeds up after <c>SpellBolt.LateStageTicks</c>).
-		/// Empty if there is no Fuse or nothing follows it.
-		/// </summary>
-		public GlyphStats FormLateStats { get; private init; }
-
-		/// <summary>
 		/// Homing placed after Shatter (in the form's augments): the shards home in too. Homing before Shatter steers only the bolt.
 		/// </summary>
 		public bool ShardsHome { get; private init; }
@@ -118,8 +112,6 @@ namespace ArcaneSyntax.Core.Spells
 			var currentStats = new GlyphStats();
 			formStats.SelfHoming = form.HomesBySelf;
 			bool shatterSeen = false, shardsHome = false;   // Homing after Shatter: the shards home in
-			GlyphStats lateStats = default;
-			bool fused = false;   // after Fuse, form augments go to the late stage
 
 			for (int i = 1; i < chain.Count; i++) {
 				switch (chain[i]) {
@@ -137,14 +129,8 @@ namespace ArcaneSyntax.Core.Spells
 								currentStats.Add(a.Stat);
 						}
 						else if (form.Accepts(a.Stat)) {
-							if (fused && a.Stat != AugmentStat.Fuse) {
-								lateStats.Add(a.Stat);   // later, in flight (Fuse)
-								break;
-							}
 							formStats.Add(a.Stat);
-							if (a.Stat == AugmentStat.Fuse)
-								fused = true;
-							else if (a.Stat == AugmentStat.Shatter)
+							if (a.Stat == AugmentStat.Shatter)
 								shatterSeen = true;
 							else if (a.Stat == AugmentStat.Homing && shatterSeen)
 								shardsHome = true;
@@ -158,11 +144,12 @@ namespace ArcaneSyntax.Core.Spells
 			return new CompiledSpell {
 				Form = form,
 				FormStats = formStats,
-				FormLateStats = lateStats,
 				ShardsHome = shardsHome,
 				Effects = effects,
 				ManaCost = SpellRules.ManaCost(chain),
-				GlyphCount = chain.Sum(g => g.CastWeight),
+				GlyphCount = chain.Sum(g => g.CastWeight)
+					+ chain.Where(g => g.OncePerSpell != null && g.WeightPerExtra > 0).GroupBy(g => g.OncePerSpell)
+						.Sum(grp => grp.Skip(1).Sum(g => g.WeightPerExtra)),
 				BookProofWeight = chain.Where(g => g.WeightIgnoresBook).Sum(g => g.CastWeight),
 				ExtraDamageWeight = chain.OfType<EffectGlyph>().Where(g => g.DealsDamage).Skip(1).Sum(g => g.CastWeight),
 				DelayCount = Enumerable.Range(0, chain.Count).Count(i => DelayMatters(chain, i)),

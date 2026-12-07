@@ -3,7 +3,7 @@ Build your own spells from chains of glyphs: damage, mining, mobility, buffs, co
 
 [h1]▸ Features[/h1]
 [list]
-[*] 101 glyphs across 5 progression tiers: 22 Forms, 61 Effects, and 18 Augments.
+[*] 168 glyphs across 5 progression tiers: 31 Forms, 113 Effects, and 24 Augments.
 [*] 5 Spellbooks: each tier has more slots, more power and cheaper mana.
 [*] Spell Scrolls: write any spell onto a scroll or find ready ones in chests.
 [*] Built-in Handbook (the "?" tab in the book): every glyph, rule and recipe.
@@ -61,7 +61,7 @@ Arcane Syntax — мод на конструктор заклинаний, вд�
 
 [h1]▸ Что в моде[/h1]
 [list]
-[*] 101 глиф на 5 тиров прогрессии: 22 формы, 61 эффект и 18 аугментов.
+[*] 168 глифов на 5 тиров прогрессии: 31 форма, 113 эффектов и 24 аугмента.
 [*] 5 книг заклинаний: с каждым тиром больше слотов, сильнее урон и дешевле мана.
 [*] Свитки: запиши любое заклинание в свиток или найди готовые в сундуках.
 [*] Справочник прямо в книге (вкладка «?»): все глифы, правила и рецепты.

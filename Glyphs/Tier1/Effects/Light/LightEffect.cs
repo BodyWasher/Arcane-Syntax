@@ -11,6 +11,7 @@ namespace ArcaneSyntax.Glyphs.Tier1.Effects.Light
 	/// <summary>Light: a wisp at the hit point; on self, a wisp that follows the player.</summary>
 	public class LightEffect : EffectGlyph
 	{
+		public override EffectCategory Category => EffectCategory.World;
 		public override bool Shared => true;   // applies to the caster and to allies nearby
 		public override int ManaCost => 1;
 		public override GlyphSource Source => GlyphSource.Starter;

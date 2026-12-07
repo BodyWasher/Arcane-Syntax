@@ -46,6 +46,15 @@ namespace ArcaneSyntax.Core.Glyphs
 		/// </summary>
 		public virtual string OncePerSpell => null;
 
+		/// <summary>The same glyph again in one spell costs twice the mana of the previous copy (potions).</summary>
+		public virtual bool RepeatDoublesMana => false;
+
+		/// <summary>How many glyphs with the same <see cref="OncePerSpell"/> key a chain may hold (1 = once).</summary>
+		public virtual int MaxPerSpell => 1;
+
+		/// <summary>Extra cast weight of every glyph with this key after the first (potion buffs: +1 each).</summary>
+		public virtual int WeightPerExtra => 0;
+
 		/// <summary>
 		/// Former class names (without the mod prefix) of a glyph that was renamed or changed kind; saves still hold them
 		/// (learned glyphs, spells, glyph items).
@@ -102,6 +111,10 @@ namespace ArcaneSyntax.Core.Glyphs
 			AugmentStat.RadiusII => (AcceptedAugments & AugmentStat.Radius) != 0,
 			AugmentStat.PowerII => (AcceptedAugments & AugmentStat.Power) != 0,
 			AugmentStat.SplitII => (AcceptedAugments & AugmentStat.Split) != 0,
+			// Economy: anything that costs mana; Precision and Armor Break: forms and damage effects
+			AugmentStat.Economy => ManaCost > 0,
+			AugmentStat.Precision or AugmentStat.ArmorBreak or AugmentStat.ArmorBreakII or AugmentStat.ArmorBreakIII
+				or AugmentStat.ArmorBreakIV or AugmentStat.ArmorBreakV => Kind == GlyphKind.Form || this is EffectGlyph { DealsDamage: true },
 			_ => (AcceptedAugments & stat) != 0,
 		};
 	}

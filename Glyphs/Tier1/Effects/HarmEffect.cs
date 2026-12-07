@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace ArcaneSyntax.Glyphs.Tier1.Effects
 {
-	/// <summary>Harm: magic damage to a creature, 10 x book power, +50% per Amplify.</summary>
+	/// <summary>Harm: magic damage to a creature, 10 x book power, +50% per Amplify; ignores 5 defense.</summary>
 	public class HarmEffect : StrikeEffect
 	{
 		public override bool Rapid => true;
@@ -20,5 +20,6 @@ namespace ArcaneSyntax.Glyphs.Tier1.Effects
 		public const int BaseDamage = 10;
 
 		protected override float Base => BaseDamage;
+		protected override int IgnoresDefense => 5;
 	}
 }

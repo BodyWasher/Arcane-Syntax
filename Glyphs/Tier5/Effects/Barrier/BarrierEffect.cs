@@ -11,6 +11,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Effects.Barrier
 	/// Self only (the shield lives on its owner's client); one per spell, shares the Heal key.</summary>
 	public class BarrierEffect : EffectGlyph
 	{
+		public override EffectCategory Category => EffectCategory.Buffs;
 		public override int Tier => 5;
 		public override int ManaCost => 12;
 		public override int CastWeight => 4;

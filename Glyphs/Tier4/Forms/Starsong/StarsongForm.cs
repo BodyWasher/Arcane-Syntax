@@ -15,15 +15,15 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Starsong
 	public class StarsongForm : FormGlyph
 	{
 		public override int Tier => 4;
-		public override int ManaCost => 7;   // two stars per cast
+		public override int ManaCost => 6;   // two stars per cast
 		public override SpellTarget Produces => SpellTarget.Creature | SpellTarget.Tile | SpellTarget.Point;   // popping in a block, it hits it (digs)
 		public override int UseTime => 10;
 		public override int PlaceholderIcon => ItemID.SparkleGuitar;
 		public override Color InkColor => new(255, 120, 200);
-		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments & ~(AugmentStat.Bounce | AugmentStat.Phase | AugmentStat.Homing | AugmentStat.Ricochet | AugmentStat.Fuse);   // the star follows a fixed arc through blocks and lives at most 30 ticks
+		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments & ~(AugmentStat.Bounce | AugmentStat.Phase | AugmentStat.Homing | AugmentStat.Ricochet);   // the star follows a fixed arc through blocks and lives at most 30 ticks
 
 		/// <summary>Star damage: it flies through walls and crowds, so it pays in damage.</summary>
-		public const float StarDamage = 0.7f;
+		public const float StarDamage = 0.8f;
 
 		public const float MaxReach = 700f;
 

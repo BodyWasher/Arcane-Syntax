@@ -275,8 +275,11 @@ namespace ArcaneSyntax.UI.Common
 				int inset = IsFullSlotIcon(glyph) ? 0 : r.Width * 3 / 22;
 				Icon(sb, glyph, new Rectangle(r.X + inset, r.Y + inset, r.Width - inset * 2, r.Height - inset * 2), Color.White * alpha);
 			}
-			if (look == SlotLook.Unknown)
-				TextIn(sb, "?", r, InkFaint, 1f);
+			if (look == SlotLook.Unknown && glyph != null) {
+				// not learned: a dark silhouette of the icon on the blank slot
+				int inset = IsFullSlotIcon(glyph) ? 0 : r.Width * 3 / 22;
+				Icon(sb, glyph, new Rectangle(r.X + inset, r.Y + inset, r.Width - inset * 2, r.Height - inset * 2), new Color(60, 45, 30) * 0.45f);
+			}
 			if (look == SlotLook.Locked) {
 				// Not of the book's tier: the whole glyph is darkened, the needed tier is a Roman numeral on top, with
 				// a margin.

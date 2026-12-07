@@ -29,15 +29,15 @@ OUT_MD = ROOT / "docs" / "GLYPH_MATRIX.md"
 OUT_JSON = ROOT / "tools" / "out" / "glyphs.json"
 
 AUG = ["Power", "Split", "Pierce", "Radius", "Duration", "Bounce", "Chain", "Homing", "Speed", "Phase",
-       "RadiusII", "Shatter", "PierceII", "SpeedII", "PowerII", "SplitII", "Ricochet", "Fuse"]
+       "RadiusII", "Shatter", "PierceII", "SpeedII", "PowerII", "SplitII", "Ricochet"]
 AUG_BIT = {"Power": 0, "Split": 1, "Pierce": 2, "Radius": 3, "Duration": 4, "Bounce": 5, "Chain": 7, "Homing": 8,
-           "Speed": 9, "Phase": 10, "RadiusII": 12, "Shatter": 14, "PierceII": 16, "SpeedII": 17, "PowerII": 18, "SplitII": 19, "Ricochet": 21, "Fuse": 22}
+           "Speed": 9, "Phase": 10, "RadiusII": 12, "Shatter": 14, "PierceII": 16, "SpeedII": 17, "PowerII": 18, "SplitII": 19, "Ricochet": 21}
 AUG_RU = {"Power": "Усиление", "Split": "Разделение", "Pierce": "Пробивание", "Radius": "Радиус", "Duration": "Продление",
           "Bounce": "Отскок", "Chain": "Молния", "Homing": "Преследование", "Speed": "Ускорение", "Phase": "Сквозь стены",
           "Shatter": "Осколочность"}
 TARGET_BIT = {"Creature": 0, "Tile": 1, "Point": 2, "Self": 3, "Ally": 4}
 HANDLER_FOR = {"Creature": "OnNPC", "Tile": "OnTile", "Point": "OnPoint", "Self": "OnPlayer", "Ally": "OnPlayer"}
-FLYING = ["Split", "Pierce", "Radius", "Bounce", "Homing", "Speed", "Phase", "Shatter", "Ricochet", "Fuse"]
+FLYING = ["Split", "Pierce", "Radius", "Bounce", "Homing", "Speed", "Phase", "Shatter", "Ricochet"]
 
 # Effect families. The engine does not know them yet: this is the design under review.
 FAMILIES = {
@@ -45,12 +45,16 @@ FAMILIES = {
     "affliction": ["IgniteEffect", "FrostIgniteEffect", "PoisonEffect", "VenomEffect", "BleedEffect", "BlightEffect",
                    "ShadowflameEffect", "BetsysCurseEffect"],
     "control": ["PlummetEffect", "PushEffect", "LaunchEffect", "ChillEffect", "SnareEffect", "HoneyEffect", "FeatherfallEffect"],
-    "blessing": ["BarrierEffect", "HealEffect", "HealIIEffect", "HealIIIEffect", "LightEffect", "IlluminateEffect", "EnduranceEffect",
+    "blessing": ["BeetleEffect", "ShadowDodgeEffect", "BarrierEffect", "HealEffect", "HealIIEffect", "HealIIIEffect", "LightEffect", "IlluminateEffect", "EnduranceEffect",
                  "RageEffect", "WrathEffect", "MagicPowerEffect", "LifeforceEffect", "ThornsEffect", "InvisibilityEffect"],
     "mark": ["VampirismEffect", "SiphonEffect", "GreedEffect"],
     "terrain": ["DigEffect", "DigIIEffect", "DigIIIEffect", "DigIVEffect", "FellEffect", "WaterEffect", "LavaEffect",
-                "EvaporateEffect", "IceEffect"],
-    "travel": ["BlinkEffect", "RecallEffect", "PiggyBankEffect", "RewindEffect", "SwapEffect"],
+                "EvaporateEffect", "IceEffect", "TorchEffect", "RopeEffect", "MagicPlatformEffect", "GrowthEffect",
+                "CorruptionEffect", "CrimsonEffect", "HallowEffect", "PurificationEffect", "MushroomEffect"],
+    "travel": ["BlinkEffect", "RecallEffect", "PiggyBankEffect", "GenderChangeEffect", "RewindEffect", "SwapEffect", "BeaconEffect", "PylonEffect",
+               "WormholeEffect", "GatherEffect", "SundialEffect"],
+    "summon": ["BeesEffect"],
+    "spread": ["ContagionEffect"],
     "flow": ["DelayEffect", "DelayIIEffect", "EchoEffect"],
 }
 FAMILY_OF = {c: f for f, cs in FAMILIES.items() for c in cs}
