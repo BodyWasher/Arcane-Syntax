@@ -131,7 +131,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Effects.Starfall
 					continue;
 				struck.Add(npc.whoAmI);
 				var by = npc == direct ? cast : cast.Edge();   // edge target: reduced damage
-				by.Strike(npc, by.MagicDamage(StarfallEffect.BaseDamage, stats), 4f, npc.Center.X >= at.X ? 1 : -1);
+				by.Strike(npc, by.MagicDamage(StarfallEffect.BaseDamage, stats), 4f, npc.Center.X >= at.X ? 1 : -1, effectStats: stats);
 			}
 		}
 
@@ -146,6 +146,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Effects.Starfall
 		/// <summary>Ribbon trail in the spell color; drops sparks and ink pixels along the way.</summary>
 		public override void AI() {
 			Projectile.rotation += 0.35f * (Projectile.velocity.X >= 0f ? 1f : -1f);
+			Common.PlantCutter.Line(Projectile, Projectile.Center, Projectile.Center + Projectile.velocity, Projectile.width);
 			var ink = Ink;
 			Lighting.AddLight(Projectile.Center, ink.ToVector3() * 0.9f);
 			trail ??= new System.Collections.Generic.List<Vector2>();
@@ -183,7 +184,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Effects.Starfall
 					continue;
 				if (npc != direct && !cast.FirstSplash(effect, npc))
 					continue;
-				cast.Strike(npc, npc == direct ? damage : (int)(damage * SpellCast.EdgeDamage), 4f, npc.Center.X >= at.X ? 1 : -1);   // edge target: reduced damage
+				cast.Strike(npc, npc == direct ? damage : (int)(damage * SpellCast.EdgeDamage), 4f, npc.Center.X >= at.X ? 1 : -1, effectStats: stats);   // edge target: reduced damage
 			}
 		}
 
@@ -191,8 +192,16 @@ namespace ArcaneSyntax.Glyphs.Tier3.Effects.Starfall
 		public override bool PreDraw(ref Color lightColor) {
 			var ink = Ink;
 			var c = Projectile.Center;
-			if (trail is { Count: >= 2 })
+			// the ribbon head sits where the star is drawn: trail points are written in AI before the 40 px step, so the ribbon
+			// lagged a whole step behind the star
+			if (trail is { Count: >= 1 }) {
+				bool head = trail[0] != c;
+				if (head)
+					trail.Insert(0, c);
 				Ribbons.Draw(trail, t => 22f * System.MathF.Pow(1f - t, 2.2f), ink, 1f, Main.GlobalTimeWrappedHourly * 6f, 3.6f);
+				if (head)
+					trail.RemoveAt(0);
+			}
 			SoftGlow.Draw(c, ink * 0.6f, 44f);
 			SoftGlow.Draw(c, Color.White * 0.8f, 20f);
 			white ??= ModContent.Request<Effect>("ArcaneSyntax/Assets/FX/Shaders/WhiteFlash", ReLogic.Content.AssetRequestMode.ImmediateLoad);

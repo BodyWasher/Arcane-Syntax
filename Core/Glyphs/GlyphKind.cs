@@ -54,12 +54,20 @@ namespace ArcaneSyntax.Core.Glyphs
 		SpeedII = 1 << 17,
 		/// <summary>Amplify II: +100% in one slot (two Amplify), counted as one for the 3-per-spell limit.</summary>
 		PowerII = 1 << 18,
-		/// <summary>Split II: parts of two Splits (x4), damage per part cut like one (70%).</summary>
+		/// <summary>Split II: parts of two Splits (x4), damage like two Splits; it only saves a slot.</summary>
 		SplitII = 1 << 19,
 		/// <summary>Ricochet: after a hit the bolt flies to the next enemy (2 times per Ricochet).</summary>
 		Ricochet = 1 << 21,
-		/// <summary>Fuse: form augments after it apply later, in flight.</summary>
-		Fuse = 1 << 22,
+		/// <summary>Precision: +15% crit chance on the glyph to its left.</summary>
+		Precision = 1 << 23,
+		/// <summary>Economy: the glyph to its left costs half its mana and is 25% weaker.</summary>
+		Economy = 1 << 24,
+		/// <summary>Armor Break I-V: the glyph to its left ignores 5 / 12 / 20 / 30 / 45 defense (see <see cref="GlyphStats.ArmorBreakValues"/>).</summary>
+		ArmorBreak = 1 << 25,
+		ArmorBreakII = 1 << 26,
+		ArmorBreakIII = 1 << 27,
+		ArmorBreakIV = 1 << 28,
+		ArmorBreakV = 1 << 29,
 	}
 
 	/// <summary>
@@ -104,7 +112,45 @@ namespace ArcaneSyntax.Core.Glyphs
 		/// <summary>Split II count (each already added 2 to <see cref="Split"/>, but is paid as one).</summary>
 		public int SplitII;
 		public int Ricochet;
-		public int Fuse;
+		public int Precision;
+		public int Economy;
+		/// <summary>Armor Break counts by level (I..V).</summary>
+		public int ArmorBreak, ArmorBreakII, ArmorBreakIII, ArmorBreakIV, ArmorBreakV;
+
+		/// <summary>Defense ignored by one Armor Break of each level.</summary>
+		public static readonly int[] ArmorBreakLevels = { 5, 12, 20, 30, 45 };
+
+		/// <summary>Crit chance added per Precision.</summary>
+		public const float CritPerPrecision = 15f;
+
+		/// <summary>Economy: damage of the glyph it makes cheaper.</summary>
+		public const float EconomyDamage = 0.75f;
+
+		/// <summary>Defense values of the Armor Breaks on this glyph, one per augment.</summary>
+		public readonly System.Collections.Generic.IEnumerable<int> ArmorBreakValues {
+			get {
+				for (int i = 0; i < ArmorBreak; i++) yield return ArmorBreakLevels[0];
+				for (int i = 0; i < ArmorBreakII; i++) yield return ArmorBreakLevels[1];
+				for (int i = 0; i < ArmorBreakIII; i++) yield return ArmorBreakLevels[2];
+				for (int i = 0; i < ArmorBreakIV; i++) yield return ArmorBreakLevels[3];
+				for (int i = 0; i < ArmorBreakV; i++) yield return ArmorBreakLevels[4];
+			}
+		}
+
+		/// <summary>
+		/// Defense ignored from several sources (Crush, a form, Armor Breaks): the biggest counts in full, each next one at
+		/// half the previous weight (Crush 20 + Armor Break III 20 = 30).
+		/// </summary>
+		public static int CombineArmor(System.Collections.Generic.IEnumerable<int> sources) {
+			float total = 0f, weight = 1f;
+			foreach (int v in System.Linq.Enumerable.OrderByDescending(sources, x => x)) {
+				if (v <= 0)
+					break;
+				total += v * weight;
+				weight *= 0.5f;
+			}
+			return (int)total;
+		}
 
 		/// <summary>
 		/// Not an augment: the index of this effect among identical effects in the chain (0 is the first).
@@ -127,8 +173,11 @@ namespace ArcaneSyntax.Core.Glyphs
 		/// <summary>Amplify: +50% damage each (and strength where an effect computes strength as a number).</summary>
 		public const float PowerPerAmplify = 0.5f;
 
-		/// <summary>Split costs damage: each part hits for 70% (per Split).</summary>
-		public const float SplitDamage = 0.7f;
+		/// <summary>
+		/// Split shares the damage among its parts with a small bonus: all parts together deal 110% / 120% / 130% for 1 / 2 / 3
+		/// Splits (each part 55% / 30% / 16%). The bonus pays only if every part lands, so it rewards aim, not just a big target.
+		/// </summary>
+		public const float SplitBonus = 0.1f;
 
 		/// <summary>Parts per Split: doubles with each (1, 2, 4, 8).</summary>
 		public static int SplitParts(int split) => 1 << System.Math.Clamp(split, 0, 3);
@@ -144,19 +193,21 @@ namespace ArcaneSyntax.Core.Glyphs
 		/// </summary>
 		public const float SplitDamageHoming = 0.25f;
 
-		/// <summary>Damage of each Split part: 70% per Split, or a flat 25% with Homing.</summary>
-		public readonly float SplitPenalty => Split <= 0 ? 1f : Homing > 0 || SelfHoming ? SplitDamageHoming : MathF.Pow(SplitDamage, Split - SplitII);
+		/// <summary>Damage of each Split part: (1 + 10% per Split) shared among the parts (Split II counts as two: it only saves a slot), or a flat 25% with Homing.</summary>
+		public readonly float SplitPenalty => Split <= 0 ? 1f : Homing > 0 || SelfHoming ? SplitDamageHoming
+			: (1f + SplitBonus * System.Math.Min(Split, 3)) / SplitParts(Split);
 
 
 		/// <summary>Multiplier from Amplify: 1 + 50% each.</summary>
 		public readonly float PowerMultiplier => 1f + PowerPerAmplify * Power;
 
 		/// <summary>Damage price of Split, Radius and Homing (on a form it covers all its parts; on an effect, that effect).</summary>
-		public readonly float SpreadPenalty => SplitPenalty * MathF.Pow(RadiusDamage, Radius - RadiusII) * MathF.Pow(HomingDamage, Homing);
+		public readonly float SpreadPenalty => SplitPenalty * MathF.Pow(RadiusDamage, Radius - RadiusII) * MathF.Pow(HomingDamage, Homing) * (Economy > 0 ? EconomyDamage : 1f);
 
 		public readonly bool IsEmpty => Power == 0 && Split == 0 && Pierce == 0 && Radius == 0 && Duration == 0 && Bounce == 0
 			&& Chain == 0 && Homing == 0 && Speed == 0 && Phase == 0 && RadiusII == 0 
-			&& Shatter == 0 && PierceII == 0 && SpeedII == 0 && PowerII == 0 && SplitII == 0 && Ricochet == 0 && Fuse == 0;
+			&& Shatter == 0 && PierceII == 0 && SpeedII == 0 && PowerII == 0 && SplitII == 0 && Ricochet == 0
+			&& Precision == 0 && Economy == 0 && ArmorBreak == 0 && ArmorBreakII == 0 && ArmorBreakIII == 0 && ArmorBreakIV == 0 && ArmorBreakV == 0;
 
 		public int Get(AugmentStat stat) => stat switch {
 			AugmentStat.Power => Power,
@@ -176,7 +227,13 @@ namespace ArcaneSyntax.Core.Glyphs
 			AugmentStat.PowerII => PowerII,
 			AugmentStat.SplitII => SplitII,
 			AugmentStat.Ricochet => Ricochet,
-			AugmentStat.Fuse => Fuse,
+			AugmentStat.Precision => Precision,
+			AugmentStat.Economy => Economy,
+			AugmentStat.ArmorBreak => ArmorBreak,
+			AugmentStat.ArmorBreakII => ArmorBreakII,
+			AugmentStat.ArmorBreakIII => ArmorBreakIII,
+			AugmentStat.ArmorBreakIV => ArmorBreakIV,
+			AugmentStat.ArmorBreakV => ArmorBreakV,
 			_ => 0,
 		};
 
@@ -199,7 +256,13 @@ namespace ArcaneSyntax.Core.Glyphs
 				case AugmentStat.PowerII: PowerII++; Power += 2; break;
 				case AugmentStat.SplitII: SplitII++; Split += 2; break;
 				case AugmentStat.Ricochet: Ricochet++; break;
-				case AugmentStat.Fuse: Fuse++; break;
+				case AugmentStat.Precision: Precision++; break;
+				case AugmentStat.Economy: Economy++; break;
+				case AugmentStat.ArmorBreak: ArmorBreak++; break;
+				case AugmentStat.ArmorBreakII: ArmorBreakII++; break;
+				case AugmentStat.ArmorBreakIII: ArmorBreakIII++; break;
+				case AugmentStat.ArmorBreakIV: ArmorBreakIV++; break;
+				case AugmentStat.ArmorBreakV: ArmorBreakV++; break;
 			}
 		}
 	}

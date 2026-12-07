@@ -11,7 +11,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Forms.Stream
 {
 	/// <summary>
 	/// Continuous stream of drops (like Golden Shower / Cursed Flames): they arc under gravity and pierce one target by themselves.
-	/// Casts very fast and pays in damage: each drop deals half.
+	/// Casts very fast and pays in damage: each drop deals 55%.
 	/// </summary>
 	public class StreamForm : FormGlyph
 	{
@@ -28,7 +28,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Forms.Stream
 		public const float Speed = 10f;
 
 		/// <summary>Damage of each drop (the price of speed).</summary>
-		public const float DropDamage = 0.5f;
+		public const float DropDamage = 0.55f;
 
 		public const string EssenceGroup = "ArcaneSyntax:StreamEssence";
 
@@ -42,6 +42,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Forms.Stream
 			var player = cast.Caster;
 			var dir = (cast.Aim - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
 			cast.DamageScale *= DropDamage;
+			cast.DigChance *= DropDamage;   // a rapid form digs by area: one pickaxe hit per block with its per-hit share
 			SpellBolt.Fire<StreamDrop>(cast, player.Center, dir.RotatedByRandom(0.04f) * Speed);
 			SoundEngine.PlaySound(SoundID.Item13 with { Volume = 0.4f, MaxInstances = 3 }, player.Center);
 		}

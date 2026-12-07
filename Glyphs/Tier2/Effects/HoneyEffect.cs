@@ -21,6 +21,7 @@ namespace ArcaneSyntax.Glyphs.Tier2.Effects
 		public override GlyphLoot Loot => new() { ChestStyle = 10, ChestChance = 0.3f };
 		public override SpellTarget Targets => base.Targets | SpellTarget.Ally;   // honey for a friend is always fine (beneficial)
 		public override int PlaceholderIcon => ItemID.BottledHoney;   // icon is the vanilla honey jar
+		public override bool IsPotion => true;   // a vanilla potion icon: listed with the potions
 		public override Color InkColor => new(255, 190, 40);
 		public override InkStyle InkStyle => InkStyle.Nature;
 		public override AugmentStat AcceptedAugments => AugmentStat.Duration | AugmentStat.Radius | AugmentStat.Speed;

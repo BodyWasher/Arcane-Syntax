@@ -60,6 +60,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.Orbital
 			var stats = cast.Spell.FormStats;
 			cast.InFlight = true;
 			cast.DamageScale *= PulseDamage * stats.SpreadPenalty;
+			cast.DigChance *= stats.SpreadPenalty;
 			cast.ArmorPenetration += ArmorBurn;
 			float width = Width * (1f + WidthPerRadius * stats.Radius);
 			int parts = GlyphStats.SplitParts(stats.Split);

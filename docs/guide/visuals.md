@@ -37,6 +37,7 @@ turns ink pixels off. A new particle system should respect the same preset.
 | `GlowStrip` | A seamless additive strip along points with variable width (the Laser beam). |
 | `InkSprite` | Tints a greyscale sprite with the spell colour, keeping light and dark parts apart. |
 | `LightningArc` | The jagged arc of Lightning. It is a projectile, so every player sees it. |
+| `FlameClouds` | Hot density clouds: puffs add into a half-size float buffer per colour, a composite shader shows the material's ink pattern through the surface. The Charge fireball's body. |
 | `PearlInk` | The shifting pearl colour used by tier V. |
 | `Easing` | Easing curves with the same names as the animation tools used to design them. |
 

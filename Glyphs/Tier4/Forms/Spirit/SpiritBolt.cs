@@ -15,8 +15,8 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Spirit
 	/// </summary>
 	public class SpiritBolt : SpellBolt
 	{
-		const float Acceleration = 0.35f;
-		const float MaxSpeed = 16f;
+		const float Acceleration = 0.5f;
+		const float MaxSpeed = 22f;
 		const int ReturnDelay = 30;
 
 		int firstTarget = -1;

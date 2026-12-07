@@ -20,14 +20,18 @@ namespace ArcaneSyntax.Glyphs.Tier2.Forms.Laser
 		public override int UseTime => 14;
 		public override int PlaceholderIcon => ItemID.SpaceGun;
 		public override Color InkColor => new(255, 90, 110);
-		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments & ~AugmentStat.Fuse;   // the beam lives 21 ticks: Fuse has no time
+		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments;
 
 		public const float Speed = 14f;
+
+		/// <summary>The beam hits at 95% (user, 2026-12-04: it outclassed the other tier-II forms).</summary>
+		public const float Damage = 0.95f;
 
 		public override void Essence(Recipe recipe) => recipe.AddIngredient(ItemID.MeteoriteBar, 10);
 
 		public override void Cast(SpellCast cast) {
 			var player = cast.Caster;
+			cast.DamageScale *= Damage;
 			var dir = (cast.Aim - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
 			SpellBolt.Fire<LaserBeam>(cast, player.Center, dir * Speed);
 			SoundEngine.PlaySound(SoundID.Item12, player.Center);

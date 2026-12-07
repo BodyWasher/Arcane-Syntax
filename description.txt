@@ -1,5 +1,5 @@
 Arcane Syntax — modular spellcrafting mod inspired by Ars Nouveau, built for Terraria.
-Build spells from chains of 101 glyphs across 5 book tiers, Boss Seals, and Spell Scrolls.
+Build spells from chains of 168 glyphs across 5 book tiers, Boss Seals, and Spell Scrolls.
 
 Controls:
 - LMB: Cast selected spell

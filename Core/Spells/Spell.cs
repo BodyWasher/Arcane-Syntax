@@ -68,8 +68,16 @@ namespace ArcaneSyntax.Core.Spells
 		public static Spell Load(TagCompound tag) {
 			var spell = new Spell();
 			spell.name = tag.GetString("name") ?? "";
-			spell.glyphs.AddRange(tag.GetList<string>("glyphs"));
+			foreach (var g in tag.GetList<string>("glyphs"))
+				if (!Removed.Contains(g))
+					spell.glyphs.Add(g);
 			return spell;
 		}
+
+		/// <summary>
+		/// Glyphs taken out of the mod after a release: dropped from saved spells and scrolls on load, so an old scroll still casts the
+		/// rest of its chain (a scroll cannot be edited). Fuse only changed when the form's later augments applied.
+		/// </summary>
+		static readonly HashSet<string> Removed = new() { "ArcaneSyntax/FuseAugment" };
 	}
 }

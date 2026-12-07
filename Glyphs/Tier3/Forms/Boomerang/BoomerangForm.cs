@@ -18,7 +18,7 @@ namespace ArcaneSyntax.Glyphs.Tier3.Forms.Boomerang
 		public override int ManaCost => 1;
 		public override bool CarriesToAllies => true;   // buff on a friend
 		public override SpellTarget Produces => SpellTarget.Creature | SpellTarget.Tile | SpellTarget.Point;
-		public override int UseTime => 24;
+		public override int UseTime => 18;
 		public override int PlaceholderIcon => ItemID.Bananarang;
 		public override Color InkColor => new(255, 220, 90);
 		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments;   // Homing works, so it is allowed

@@ -35,6 +35,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.GreatCursor
 			var stats = cast.Spell.FormStats;
 			int heat = cast.Caster.GetModPlayer<GreatCursorPlayer>().Click(GreatCursorPlayer.Window + 12 * stats.Duration);
 			cast.DamageScale *= MathHelper.Lerp(MinDamage, MaxDamage, heat / (float)GreatCursorPlayer.MaxHeat) * stats.SpreadPenalty;
+			cast.DigChance *= stats.SpreadPenalty;
 			int parts = GlyphStats.SplitParts(stats.Split);
 			for (int i = 0; i < parts; i++) {
 				// Split: the extra strikes go in a ring around the cursor

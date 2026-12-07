@@ -37,6 +37,7 @@ namespace ArcaneSyntax.Glyphs.Tier4.Effects
 			for (int k = 1; k <= repeats; k++) {
 				var echo = cast.Fork();
 				echo.DamageScale *= System.MathF.Pow(Damage, k);
+				echo.DigChance *= System.MathF.Pow(Damage, k);   // a weaker copy digs like an area, not at once
 				SpellScheduler.After(Ticks * k, () => {
 					if (echo.Caster.active && !echo.Caster.dead)
 						echo.RunFrom(next, later.Refresh());

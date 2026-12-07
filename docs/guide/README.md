@@ -27,7 +27,9 @@ The mod targets tModLoader 1.4.4.
    TML003. Look for `error CS` lines to know whether the code itself compiles.
 
 Shaders are committed twice: the `.fx` source and the compiled `.xnb` that the game loads. A normal build needs no
-shader compiler. After editing a shader, run `python tools/fx2xnb.py <Name>`, which needs `fxc.exe` from the Windows SDK.
+shader compiler. After editing a shader, run `python tools/fx2xnb.py <Name>`. On Windows it needs `fxc.exe` from the Windows SDK. On Linux it runs
+`tools/d3dcompile.py` under Wine with a Windows Python and Microsoft's `d3dcompiler_47.dll` (the compiler inside fxc, same
+output); the script's docstring lists where they go.
 
 ## Tools
 Python scripts in `tools/` (they need Pillow where they write images):
@@ -35,6 +37,7 @@ Python scripts in `tools/` (they need Pillow where they write images):
 | Script | What it does |
 |---|---|
 | `fx2xnb.py` | Compiles shaders in `Assets/FX/Shaders` into `.xnb`. |
+| `d3dcompile.py` | Used by `fx2xnb.py` on Linux: compiles one shader with `d3dcompiler_47.dll` under Wine. |
 | `glyph_matrix.py` | Reads every glyph class and prints an audit of inconsistent glyphs. It also writes a full table of what each glyph accepts and does to `docs/GLYPH_MATRIX.md`. Run it after changing glyphs. |
 | `bake_glyph_items.py` | Builds the inventory icon of every glyph item (tier background, frame, glyph art). Run it after new or redrawn glyph art. |
 | `bake_tier_items.py` | Recolours art that differs only by book tier (book seals, scrolls, the editor spread). |

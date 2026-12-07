@@ -15,13 +15,13 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Flamethrower
 	public class FlamethrowerForm : FormGlyph
 	{
 		public override int Tier => 4;
-		public override int ManaCost => 3;
+		public override int ManaCost => 2;
 		public override SpellTarget Produces => SpellTarget.Creature | SpellTarget.Tile | SpellTarget.Point;   // at a wall it hits the block (digs)
 		public override int UseTime => 6;
 		public override int ScrollBurst => 60;   // a scroll fires a second of flame
 		public override int PlaceholderIcon => ItemID.ElfMelter;
 		public override Color InkColor => new(255, 130, 60);
-		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments & ~(AugmentStat.Pierce | AugmentStat.Fuse);   // the flame hits everything on its path and lives 24 ticks, so Fuse would not fit
+		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments & ~AugmentStat.Pierce;   // the flame hits everything on its path and lives 24 ticks
 
 		/// <summary>Speed per update: vanilla 7 (shootSpeed) x 1.4 for +40% range; the flame makes 3 updates per tick.</summary>
 		public const float Speed = 9.8f;
@@ -39,6 +39,7 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Flamethrower
 			var player = cast.Caster;
 			var dir = (cast.Aim - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
 			cast.DamageScale *= FlameDamage;
+			cast.DigChance *= FlameDamage;   // a rapid form digs by area: one pickaxe hit per block with its per-hit share
 			cast.ArmorPenetration += ArmorPenetration;
 			SpellBolt.Fire<FlameBolt>(cast, player.Center + dir * 16f, dir.RotatedByRandom(0.07f) * Speed * Main.rand.NextFloat(0.9f, 1.1f));
 			if (Main.GameUpdateCount % 18 == 0)

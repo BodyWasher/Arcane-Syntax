@@ -97,6 +97,36 @@ namespace ArcaneSyntax.UI
 					Editor.Draw(Main.spriteBatch);
 				return true;
 			}, InterfaceScaleType.None));
+			// Vanilla UI (inventory, hotbar, chests) handles clicks while it draws, before the book: under the book it
+			// gets no mouse buttons or wheel, the book gets them back right before it draws.
+			layers.Insert(index, new LegacyGameInterfaceLayer("ArcaneSyntax: Unmute Mouse", () => {
+				UnmuteMouse();
+				return true;
+			}, InterfaceScaleType.None));
+			layers.Insert(0, new LegacyGameInterfaceLayer("ArcaneSyntax: Mute Mouse", () => {
+				MuteMouse();
+				return true;
+			}, InterfaceScaleType.None));
+		}
+
+		bool muted, left, right, leftRelease, rightRelease;
+		int wheel;
+
+		void MuteMouse() {
+			muted = Editor != null && Editor.MouseOverBook;
+			if (!muted)
+				return;
+			(left, right, leftRelease, rightRelease, wheel) = (Main.mouseLeft, Main.mouseRight, Main.mouseLeftRelease, Main.mouseRightRelease, PlayerInput.ScrollWheelDelta);
+			Main.mouseLeft = Main.mouseRight = false;
+			Main.mouseLeftRelease = Main.mouseRightRelease = false;
+			PlayerInput.ScrollWheelDelta = 0;
+		}
+
+		void UnmuteMouse() {
+			if (!muted)
+				return;
+			muted = false;
+			(Main.mouseLeft, Main.mouseRight, Main.mouseLeftRelease, Main.mouseRightRelease, PlayerInput.ScrollWheelDelta) = (left, right, leftRelease, rightRelease, wheel);
 		}
 	}
 

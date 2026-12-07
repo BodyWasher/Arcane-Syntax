@@ -126,6 +126,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.StarShower
 			var step = Dir * StepSpeed * speedMul;
 			Projectile.Center += step;
 			traveled += step.Length();
+			Common.PlantCutter.Line(Projectile, from, Projectile.Center, HitWidth * widthMul);
 			Projectile.rotation += 0.35f;
 			trail.Insert(0, Projectile.Center);
 			if (trail.Count > TrailLength)

@@ -56,6 +56,8 @@ namespace ArcaneSyntax.UI.Common
 		public const string TabHover = "Tab_Hover";
 		public const string TabCurrent = "Tab_Current";
 		public const string TabLocked = "Tab_Locked";
+		public const string FilterTab = "FilterTab";
+		public const string FilterTabCurrent = "FilterTab_Current";
 		public const string Button = "Button";
 		public const string ButtonHover = "Button_Hover";
 		public const string ButtonDisabled = "Button_Disabled";
@@ -70,6 +72,9 @@ namespace ArcaneSyntax.UI.Common
 		static readonly Dictionary<string, Asset<Texture2D>> cache = new();
 
 		public static Texture2D Get(string name) => GetAt("ArcaneSyntax/Assets/UI/Book/" + name);
+
+		/// <summary>Book art in the leather of a tier (<c>&lt;name&gt;_Tier&lt;N&gt;.png</c>, tools/bake_tier_items.py), else the Novice one.</summary>
+		public static Texture2D ForTier(string name, int tier) => (tier > 1 ? Get(name + "_Tier" + tier) : null) ?? Get(name);
 
 		/// <summary>Any mod texture by full path (cached; null if the file is missing).</summary>
 		public static Texture2D GetAt(string path) {

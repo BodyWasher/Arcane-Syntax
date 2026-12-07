@@ -64,6 +64,7 @@ namespace ArcaneSyntax.Glyphs.Tier1.Forms
 		/// <summary>Touch with Radius: all creatures in the circle, plus the block or point at the center. Damage -25% per Radius.</summary>
 		static void Area(SpellCast cast, Vector2 aim, int radius) {
 			cast.DamageScale *= cast.Spell.FormStats.SpreadPenalty;
+			cast.DigChance *= cast.Spell.FormStats.SpreadPenalty;
 			float r = AreaTilesPerRadius * radius * 16f;
 			foreach (var npc in Main.ActiveNPCs)
 				if (SpellCast.CanTarget(npc) && SpellCast.Reach(npc, aim) <= r)

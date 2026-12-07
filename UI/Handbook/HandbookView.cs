@@ -54,6 +54,26 @@ namespace ArcaneSyntax.UI.Handbook
 			}
 		}
 
+		/// <summary>
+		/// Opens the spread with this glyph's own page (its picture on a page, not inside an example chain). False if the
+		/// handbook has no page for it.
+		/// </summary>
+		public bool ShowGlyph(Glyph glyph) {
+			Ensure();
+			foreach (var sp in data.Spreads.Values) {
+				if (sp.IsTop)
+					continue;
+				foreach (var page in sp.Pages)
+					foreach (var block in page.Blocks)
+						if (block.Type == "img" && GlyphOf(block.Src) == glyph) {
+							topKey = data.Group("b")?[0].Key ?? "b1";
+							current = sp.Key;
+							return true;
+						}
+			}
+			return false;
+		}
+
 		public void Back() {
 			Ensure();
 			current = data.Spreads.ContainsKey(topKey) ? topKey : "b1";

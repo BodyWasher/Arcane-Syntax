@@ -34,6 +34,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.Singularity
 			var stats = cast.Spell.FormStats;
 			cast.InFlight = true;
 			cast.DamageScale *= stats.SpreadPenalty;
+			cast.DigChance *= stats.SpreadPenalty;
 			int parts = GlyphStats.SplitParts(stats.Split);
 			for (int i = 0; i < parts; i++) {
 				// Split: the first sphere goes to the cursor, the rest in a ring around it

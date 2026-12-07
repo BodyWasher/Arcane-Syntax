@@ -7,7 +7,7 @@ using Terraria.ID;
 
 namespace ArcaneSyntax.Glyphs.Tier1.Forms
 {
-	/// <summary>Projectile: flies to the cursor, triggers on the first creature or block.</summary>
+	/// <summary>Projectile: flies to the cursor, triggers on the first creature or block; 125% damage.</summary>
 	public class ProjectileForm : FormGlyph
 	{
 		public override int ManaCost => 1;
@@ -21,8 +21,11 @@ namespace ArcaneSyntax.Glyphs.Tier1.Forms
 
 		public const float Speed = 9f;
 
+		/// <summary>The starter form keeps up with early staffs through armor.</summary>
+		public const float ProjectileDamage = 1.25f;
 
 		public override void Cast(SpellCast cast) {
+			cast.DamageScale *= ProjectileDamage;
 			var player = cast.Caster;
 			var dir = (cast.Aim - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
 			SpellBolt.Fire<SpellBolt>(cast, player.Center, dir * Speed);

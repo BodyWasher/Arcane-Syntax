@@ -25,6 +25,9 @@ namespace ArcaneSyntax.Glyphs.Tier3.Effects
 		public override void Essence(Recipe recipe) {
 			recipe.AddIngredient(ItemID.CrystalShard, 10);
 			recipe.AddIngredient(ItemID.TeleportationPotion);
+			recipe.AddIngredient(ItemID.SoulofMight, 3);
+			recipe.AddIngredient(ItemID.SoulofSight, 3);
+			recipe.AddIngredient(ItemID.SoulofFright, 3);
 		}
 
 		// Once per cast: with Split, Lightning or area only the first hit teleports.

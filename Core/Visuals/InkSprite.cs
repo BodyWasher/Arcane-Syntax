@@ -31,12 +31,13 @@ namespace ArcaneSyntax.Core.Visuals
 				var c = data[i];
 				if (c.A == 0)
 					continue;
-				float lum = (c.R + c.G + c.B) / (3f * 255f);
+				float lum = (c.R + c.G + c.B) / (3f * 255f);   // mod images load with straight alpha (RawImgReader)
 				float t = MathHelper.Clamp((lum - 0.5f) / 0.4f, 0f, 1f);
 				byte g = (byte)(lum * 255);
 				byte v = (byte)((DarkFloor + (1f - DarkFloor) * lum) * 255);
-				dark[i] = new Color(v, v, v) * (1f - t);
-				light[i] = new Color(g, g, g) * t;
+				float a = c.A / 255f;   // half-transparent art pixels stay half-transparent
+				dark[i] = new Color(v, v, v) * ((1f - t) * a);
+				light[i] = new Color(g, g, g) * (t * a);
 			}
 			var d = new Texture2D(Main.graphics.GraphicsDevice, src.Width, src.Height);
 			d.SetData(dark);

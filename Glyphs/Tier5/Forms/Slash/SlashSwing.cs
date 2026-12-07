@@ -148,20 +148,25 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.Slash
 		/// <summary>Gives the blade the cast it carries (owner only). Without it the swing is a test swing without damage.</summary>
 		public void Begin(SpellCast spellCast) {
 			cast = spellCast.Fork();
+			tileCast = cast.Fork();
+			tileCast.SkipTerrain = true;   // terrain is swept over the whole arc instead (see Strike)
 			struck = new HashSet<int>();
 			tilesHit = new HashSet<Point>();
+			swept = new HashSet<Point>();
 			shatter = spellCast.Spell.FormStats.Shatter;
 			foreach (var e in spellCast.Spell.Effects) {
 				hitsTiles |= (e.Glyph.Targets & SpellTarget.Tile) != 0;
 				hitsPoint |= (e.Glyph.Targets & SpellTarget.Point) != 0;
+				shapesTerrain |= e.Glyph.ShapesTerrain && !spellCast.Spell.Form.Ignores(e.Glyph);
 			}
 		}
 
-		HashSet<Point> tilesHit;
+		HashSet<Point> tilesHit, swept;
+		SpellCast tileCast;
 		int shatter;
-		bool hitsTiles, hitsPoint, pointDone;
+		bool hitsTiles, hitsPoint, pointDone, shapesTerrain;
 
-		/// <summary>Max blocks one swing may hit (Dig, Fell...): the blade hits only the first block on the line from the player to the tip and no more than this per swing, or a 30-tile arc would dig faster than any pickaxe.</summary>
+		/// <summary>Max blocks one swing may hit with block effects (Fell...): the blade hits only the first block on the line from the player to the tip and no more than this per swing. Terrain effects (Dig, conversion) sweep the whole arc instead, by area digging.</summary>
 		public const int MaxTilesPerSwing = 6;
 
 		public override void SetDefaults() {
@@ -258,6 +263,10 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.Slash
 				var a = owner.MountedCenter;   // also hits up close: everything between the player and the tip
 				var b = Smooth(t, 1f);
 				float width = HitThickness * System.Math.Abs(Posed(t).Sy);
+				Common.PlantCutter.Line(Projectile, a, b, width);
+				// Dig and biome conversion over the whole arc the blade sweeps, weaker, like an effect Radius
+				if (shapesTerrain)
+					Common.TerrainSweep.Run(cast, Common.TerrainSweep.Line(a, b, width, swept));
 				foreach (var npc in Main.ActiveNPCs) {
 					if (struck.Contains(npc.whoAmI) || !SpellCast.CanTarget(npc))
 						continue;
@@ -308,7 +317,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.Slash
 				if (!solid && !cast.CatchesTile(tile))
 					continue;
 				if (tilesHit.Add(at))
-					cast.HitTile(at);
+					tileCast.HitTile(at);
 				return;   // the blade does not cut past the first block
 			}
 		}

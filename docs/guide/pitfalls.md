@@ -37,6 +37,12 @@ Traps in tModLoader and Terraria that this project has already fallen into. Each
 - **Unassigned mod keys.** A player with an old control profile can have no key bound to a mod key.
   `GetAssignedKeys()` is then empty and `JustPressed` never fires. Read the default key yourself as a fallback.
 - **Key conflicts.** `C` opens the Journey mode menu, which is why the editor uses `X`.
+- **Non-friendly projectiles cut nothing.** Vanilla cuts grass, vines and cobwebs only for friendly projectiles. Spell
+  projectiles are not friendly (they deal damage themselves), so each form calls `PlantCutter` on its path.
+- **Timers on tiles.** A timer that removes a temporary tile must check it is still its own placement: the player can
+  break it and place a real tile of the same type there. `TemporaryTiles` keeps a placement id per cell.
+- **Shaders in someone else's batch.** A dye or shader needs a batch the mod begins itself. The pylon crystal is drawn
+  after the tiles in its own batch; the map draws in a vanilla batch, so the map icon is coloured on the CPU instead.
 
 ## Multiplayer
 - **Client changes to NPCs are overwritten.** The server owns NPCs. See the [multiplayer page](multiplayer.md).

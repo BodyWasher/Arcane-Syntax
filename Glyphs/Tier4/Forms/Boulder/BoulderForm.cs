@@ -21,7 +21,7 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Boulder
 		public override int PlaceholderIcon => ItemID.Boulder;
 		public override Color InkColor => new(190, 170, 140);
 		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments;   // Homing works, so it is allowed
-		public override int CastWeight => 3;
+		public override int CastWeight => 4;
 
 		public const float BoulderDamage = 2.5f;
 

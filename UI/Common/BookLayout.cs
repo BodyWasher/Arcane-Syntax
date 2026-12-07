@@ -102,6 +102,9 @@ namespace ArcaneSyntax.UI.Common
 
 		// --- Bookmarks 1-10 on the right (go under the cover) ---
 		public static Rectangle Tab(int i) => new(264, 12 + i * 15, 24, 13);
+		/// <summary>Effect filter tab <paramref name="i"/> sticking out above the right page.</summary>
+		public static Rectangle FilterTab(int i) => new(152 + i * 20, -10, 19, 10);
+
 		public static Rectangle TabLabel(int i) => new(268, 12 + i * 15, 18, 13);   // visible part of the bookmark
 
 		// --- Mode tabs on the left (go under the cover): 0 spells, 1 handbook ---

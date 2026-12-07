@@ -111,6 +111,27 @@ Items: {
 }
 
 Buffs: {
+	WeakenedBuff: {
+		DisplayName: Слабость
+		Description: Бьёт слабее.
+	}
+
+	ChitinBuff: {
+		DisplayName: Хитин
+		Description: Меньше получаемого урона.
+		Layers: Получаемый урон −{0}%
+	}
+
+	ShadowDodgeBuff: {
+		DisplayName: Теневое уклонение
+		Description: Следующий удар пройдёт мимо.
+	}
+
+	ShadowSpentBuff: {
+		DisplayName: Тень потрачена
+		Description: Тень ещё не готова.
+	}
+
 	RewindSpent: {
 		DisplayName: Откат потрачен
 		Description: Время ещё не готово повернуться вспять.
@@ -118,6 +139,17 @@ Buffs: {
 }
 
 Projectiles: {
+	TrapRune.DisplayName: Руна-ловушка
+	WaveBeam.DisplayName: Магическая волна
+	RingWave.DisplayName: Кольцо света
+	VineTip.DisplayName: Магическая лоза
+	BouncerBall.DisplayName: Магический шарик
+	RainCloud.DisplayName: Магическое облако
+	RainDrop.DisplayName: Магическая капля дождя
+	Tentacle.DisplayName: Теневое щупальце
+	ChargeOrb.DisplayName: Заряд
+	Fireball.DisplayName: Огненный шар
+	Dagger.DisplayName: Магический кинжал
 	LaserBeam.DisplayName: Магический луч
 	SporeBolt.DisplayName: Магическая спора
 	WispOrb.DisplayName: Блуждающий огонёк
@@ -145,6 +177,7 @@ Projectiles: {
 	SingularityOrb.DisplayName: Сингулярность
 	ShowerStar.DisplayName: Звезда ливня
 	CursorStrike.DisplayName: Удар курсора
+	// FireSmear.DisplayName: Fire Smear
 }
 
 Glyphs: {
@@ -160,7 +193,7 @@ Glyphs: {
 
 	RecallEffect: {
 		DisplayName: Возвращение
-		Description: Домой, как волшебное зеркало.
+		Description: Домой, как волшебное зеркало. Из дома — к твоему маяку.
 	}
 
 	HealEffect: {
@@ -615,7 +648,7 @@ Glyphs: {
 
 	SplitIIAugment: {
 		DisplayName: Разделение II
-		Description: Вчетверо больше снарядов, урон режется как от одного Разделения.
+		Description: Вчетверо больше снарядов, урон режется как от двух Разделений.
 	}
 
 	RewindEffect: {
@@ -648,9 +681,344 @@ Glyphs: {
 		Description: После попадания снаряд летит к следующему врагу. Два раза за глиф.
 	}
 
-	FuseAugment: {
-		DisplayName: Фитиль
-		Description: Аугменты формы после него срабатывают позже, прямо в полёте.
+	ArmorBreakAugment: {
+		DisplayName: Бронебой I
+		Description: Игнорирует 5 защиты.
+	}
+
+	ArmorBreakIIAugment: {
+		DisplayName: Бронебой II
+		Description: Игнорирует 12 защиты.
+	}
+
+	ArmorBreakIIIAugment: {
+		DisplayName: Бронебой III
+		Description: Игнорирует 20 защиты.
+	}
+
+	ArmorBreakIVAugment: {
+		DisplayName: Бронебой IV
+		Description: Игнорирует 30 защиты.
+	}
+
+	ArmorBreakVAugment: {
+		DisplayName: Бронебой V
+		Description: Игнорирует 45 защиты.
+	}
+
+	PrecisionAugment: {
+		DisplayName: Меткость
+		Description: +15% к шансу крита, вес 0.
+	}
+
+	EconomyAugment: {
+		DisplayName: Экономия
+		Description: Вдвое дешевле, на 25% слабее.
+	}
+
+	OilEffect: {
+		DisplayName: Масло
+		Description: Цель горит сильнее.
+	}
+
+	TorchEffect: {
+		DisplayName: Факел
+		Description: Ставит настоящий факел.
+	}
+
+	RopeEffect: {
+		DisplayName: Верёвка
+		Description: Верёвка до земли на минуту.
+	}
+
+	MagicPlatformEffect: {
+		DisplayName: Магическая платформа
+		Description: Временная платформа под ногами.
+	}
+
+	GatherEffect: {
+		DisplayName: Сбор
+		Description: Притягивает предметы к тебе.
+	}
+
+	ObsidianSkinEffect: {
+		DisplayName: Обсидиановая кожа
+		Description: Иммунитет к лаве.
+	}
+
+	MiningEffect: {
+		DisplayName: Шахтёр
+		Description: Копаешь быстрее.
+	}
+
+	GillsEffect: {
+		DisplayName: Жабры
+		Description: Дышишь под водой.
+	}
+
+	WaterWalkingEffect: {
+		DisplayName: Хождение по воде
+		Description: Ходишь по жидкостям.
+	}
+
+	LoveEffect: {
+		DisplayName: Любовь
+		Description: Вокруг вас летают сердечки.
+	}
+
+	StinkEffect: {
+		DisplayName: Вонючка
+		Description: От вас воняет: вас видно издалека.
+	}
+
+	GenderChangeEffect: {
+		DisplayName: Смена пола
+		Description: Меняет пол персонажа.
+	}
+
+	ShineEffect: {
+		DisplayName: Сияние
+		Description: Вы излучаете свет.
+	}
+
+	NightOwlEffect: {
+		DisplayName: Ночная сова
+		Description: Лучше видно в темноте.
+	}
+
+	BuilderEffect: {
+		DisplayName: Строитель
+		Description: Быстрее ставите блоки, дальше дотягиваетесь.
+	}
+
+	FlipperEffect: {
+		DisplayName: Ласты
+		Description: Плавание в воде.
+	}
+
+	HunterEffect: {
+		DisplayName: Охотник
+		Description: Видны враги вокруг.
+	}
+
+	DangersenseEffect: {
+		DisplayName: Чувство опасности
+		Description: Видны ловушки и опасности.
+	}
+
+	CalmEffect: {
+		DisplayName: Спокойствие
+		Description: Меньше врагов появляется.
+	}
+
+	FishingEffect: {
+		DisplayName: Рыбак
+		Description: +15 к силе рыбалки.
+	}
+
+	SonarEffect: {
+		DisplayName: Сонар
+		Description: Видно, что на крючке.
+	}
+
+	CrateEffect: {
+		DisplayName: Ящики
+		Description: Чаще ловятся ящики.
+	}
+
+	WarmthEffect: {
+		DisplayName: Тепло
+		Description: Меньше урона от холода.
+	}
+
+	BiomeSightEffect: {
+		DisplayName: Зрение биомов
+		Description: Видны блоки зла и святыни.
+	}
+
+	HeartreachEffect: {
+		DisplayName: Сердечное притяжение
+		Description: Сердца притягиваются издалека.
+	}
+
+	ManaRegenerationEffect: {
+		DisplayName: Регенерация маны
+		Description: Быстрее восстанавливается мана.
+	}
+
+	InfernoEffect: {
+		DisplayName: Инферно
+		Description: Поджигает врагов рядом.
+	}
+
+	TitanEffect: {
+		DisplayName: Титан
+		Description: Сильнее отбрасывание.
+	}
+
+	BattleEffect: {
+		DisplayName: Битва
+		Description: Больше врагов появляется.
+	}
+
+	ArcheryEffect: {
+		DisplayName: Лучник
+		Description: +10% урона и скорости стрел.
+	}
+
+	SummoningEffect: {
+		DisplayName: Призыв
+		Description: +1 миньон.
+	}
+
+	IronskinEffect: {
+		DisplayName: Железная кожа
+		Description: +8 к защите.
+	}
+
+	SwiftnessEffect: {
+		DisplayName: Проворство
+		Description: Бегаешь быстрее.
+	}
+
+	RegenerationEffect: {
+		DisplayName: Регенерация
+		Description: Восстанавливает здоровье.
+	}
+
+	GravityEffect: {
+		DisplayName: Гравитация
+		Description: Переворачивай гравитацию.
+	}
+
+	WormholeEffect: {
+		DisplayName: Червоточина
+		Description: Телепорт к союзнику.
+	}
+
+	WeaknessEffect: {
+		DisplayName: Слабость
+		Description: Цель бьёт слабее.
+	}
+
+	GrowthEffect: {
+		DisplayName: Рост
+		Description: Растит деревья, траву и травы.
+	}
+
+	BeesEffect: {
+		DisplayName: Пчёлы
+		Description: Выпускает пчёл.
+	}
+
+	BeaconEffect: {
+		DisplayName: Маяк
+		Description: Ставит временную точку возрождения на одну смерть.
+	}
+
+	PylonEffect: {
+		DisplayName: Пилон
+		Description: Ставит твой пилон.
+	}
+
+	ContagionEffect: {
+		DisplayName: Заражение
+		Description: Дебаффы цели перекидываются на соседей.
+	}
+
+	MidasEffect: {
+		DisplayName: Мидас
+		Description: Цель роняет больше монет.
+	}
+
+	SundialEffect: {
+		DisplayName: Солнечные часы
+		Description: Ускоряет время до рассвета.
+	}
+
+	CorruptionEffect: {
+		DisplayName: Порча
+		Description: Превращает блоки в Порчу.
+	}
+
+	CrimsonEffect: {
+		DisplayName: Багрянец
+		Description: Превращает блоки в Багрянец.
+	}
+
+	HallowEffect: {
+		DisplayName: Святыня
+		Description: Превращает блоки в Святыню.
+	}
+
+	PurificationEffect: {
+		DisplayName: Очищение
+		Description: Очищает блоки.
+	}
+
+	MushroomEffect: {
+		DisplayName: Грибница
+		Description: Превращает блоки в грибной биом.
+	}
+
+	ShimmerEffect: {
+		DisplayName: Мерцание
+		Description: Ставит мерцание, как ведро.
+	}
+
+	BeetleEffect: {
+		DisplayName: Хитин
+		Description: Панцирь: меньше урона, до 3 слоёв.
+	}
+
+	ShadowDodgeEffect: {
+		DisplayName: Теневое уклонение
+		Description: Уклоняешься от следующего удара.
+	}
+
+	TrapForm: {
+		DisplayName: Ловушка
+		Description: Руна на земле срабатывает на врага.
+	}
+
+	WaveForm: {
+		DisplayName: Волна
+		Description: Медленный луч-полумесяц.
+	}
+
+	RingForm: {
+		DisplayName: Кольцо
+		Description: Кольцо света расходится от тебя.
+	}
+
+	VineForm: {
+		DisplayName: Лоза
+		Description: Шип прорастает к курсору сквозь блоки.
+	}
+
+	BouncerForm: {
+		DisplayName: Попрыгунчик
+		Description: Шарик скачет по полу и стенам.
+	}
+
+	RainForm: {
+		DisplayName: Ливень
+		Description: Облако над курсором проливает дождь.
+	}
+
+	TentaclesForm: {
+		DisplayName: Щупальца
+		Description: Теневые щупальца ползут к курсору.
+	}
+
+	ChargeForm: {
+		DisplayName: Заряд
+		Description: Держи, чтобы зарядить огненный шар.
+	}
+
+	DaggersForm: {
+		DisplayName: Кинжалы
+		Description: Кинжалы из-за спины летят в курсор.
 	}
 }
 
@@ -669,6 +1037,11 @@ Book: {
 }
 
 Editor: {
+	FilterAll: Все эффекты
+	FilterDamage: Урон
+	FilterStates: Состояния
+	FilterBuffs: Баффы
+	FilterWorld: Мир
 	ScrollUnnamed: Свиток без имени
 	Inscribe: Вписать x{0}
 	ScrollCount: Свитков
@@ -691,7 +1064,7 @@ Editor: {
 	Clear: Очистить
 	Active: Активно
 	MakeActive: Выбрать
-	UnknownGlyph: Глиф ещё не изучен
+	UnknownGlyph: Глиф ещё не изучен (ПКМ — страница в справочнике)
 	DelayIdle: Эта Задержка ничего не откладывает и не ускоряет каст.
 	GlyphIdle: Здесь ничего не делает: стоит в заклинании, тратит ману и ничего не делает.
 }

@@ -66,6 +66,9 @@ namespace ArcaneSyntax.UI.Editor
 		/// <summary>The section whose slider is being dragged with the mouse.</summary>
 		GlyphKind? draggingBar;
 
+		/// <summary>Effect library filter (null: all).</summary>
+		EffectCategory? effectFilter;
+
 		public void Show(BookLimits limits, int startPage) {
 			book = limits;
 			page = System.Math.Clamp(startPage, 0, limits.Pages - 1);
@@ -117,6 +120,17 @@ namespace ArcaneSyntax.UI.Editor
 
 		bool Hover(Rectangle r) => r.Contains(mouse.ToPoint());
 
+		/// <summary>Whether a point in book pixels is over the book, its strip or any of its tabs.</summary>
+		bool OverBook(Vector2 m) {
+			bool In(Rectangle r) => r.Contains(m.ToPoint());
+			return In(BookLayout.Book) || In(new Rectangle(0, 180, 268, 24)) || !scribe && In(new Rectangle(264, 10, 24, 152))
+				|| In(scribe ? BookLayout.ModeTabsScribe : BookLayout.ModeTabs) || help && In(new Rectangle(264, 10, 44, 104))
+				|| !scribe && !help && In(new Rectangle(150, -10, 102, 10));   // effect filter tabs
+		}
+
+		/// <summary>The mouse is over the open book now (last frame's placement): the UI drawn under it must not take clicks.</summary>
+		public bool MouseOverBook => Open && bookScale > 0f && OverBook((Main.MouseScreen - bookOrigin.ToVector2()) / bookScale);
+
 		bool Clicked(Rectangle r) => click && Hover(r);
 
 		public void Draw(SpriteBatch sb) {
@@ -146,8 +160,7 @@ namespace ArcaneSyntax.UI.Editor
 			var spell = Current(books);
 			var chain = spell.Resolve();
 			var bookRect = BookLayout.Book;
-			bool overUi = Hover(bookRect) || Hover(new Rectangle(0, 180, 268, 24)) || !scribe && Hover(new Rectangle(264, 10, 24, 152))
-				|| Hover(scribe ? BookLayout.ModeTabsScribe : BookLayout.ModeTabs) || help && Hover(new Rectangle(264, 10, 44, 104));
+			bool overUi = OverBook(mouse);
 			if (overUi)
 				player.mouseInterface = true;
 			if (!Main.mouseLeft)
@@ -286,7 +299,7 @@ namespace ArcaneSyntax.UI.Editor
 				bool open = i < book.Pages;
 				bool current = i == page;
 				bool hover = open && !current && Hover(label);
-				var tabArt = BookArt.Get(!open ? BookArt.TabLocked : current ? BookArt.TabCurrent : hover ? BookArt.TabHover : BookArt.Tab);
+				var tabArt = BookArt.ForTier(!open ? BookArt.TabLocked : current ? BookArt.TabCurrent : hover ? BookArt.TabHover : BookArt.Tab, book.Tier);
 				if (tabArt != null) {
 					sb.Draw(tabArt, tab, Color.White);
 				}
@@ -389,8 +402,12 @@ namespace ArcaneSyntax.UI.Editor
 			var limits = ChainLimits;
 			foreach (var kind in new[] { GlyphKind.Form, GlyphKind.Augment, GlyphKind.Effect }) {
 				var sec = BookLayout.SectionOf(kind, scribe);
-				// favourites first, then the registry order (kind, tier, name)
-				var glyphs = GlyphRegistry.OfKind(kind).OrderBy(g => knowledge.IsFavorite(g) ? 0 : 1).ToList();
+				var glyphs = LibraryOrder(GlyphRegistry.OfKind(kind), books, knowledge);
+				if (kind == GlyphKind.Effect && !scribe) {
+					DrawEffectFilters(sb);
+					if (effectFilter is EffectCategory only)
+						glyphs = glyphs.Where(g => g is EffectGlyph e && e.Category == only).ToList();
+				}
 				int cols = sec.Columns, step = BookLayout.LibraryStepS;
 				int rows = (glyphs.Count + cols - 1) / cols;
 				int maxRow = System.Math.Max(0, rows - sec.Rows);
@@ -425,21 +442,22 @@ namespace ArcaneSyntax.UI.Editor
 						: swapForm ? SpellRules.Check(swapped, limits, books.Knows, complete: false)
 						: SpellRules.CheckAppend(built, g, limits, books.Knows);
 					bool hover = HoverS(r, sec.Scale);
-					bool favorite = knowledge.IsFavorite(g);
 
 					var look = !known ? SlotLook.Unknown : !tierOk ? SlotLook.Locked : !check.Ok ? SlotLook.Faded : hover ? SlotLook.Hover : SlotLook.Normal;
 					Slot(sb, r, g, look);
 					if (hover && look == SlotLook.Faded)
 						Border(sb, new Rectangle(r.X - 1, r.Y - 1, r.Width + 2, r.Height + 2), Gold * 0.6f, 1);
-					if (favorite)
-						Star(sb, r.Right - 6, r.Y + 1);
+					if (knowledge.IsFresh(g)) {
+						if (hover)
+							knowledge.Seen(g);
+						else
+							FreshMark(sb, r);
+					}
 
 					if (hover)
-						tooltip = known ? GlyphTooltip(g, !tierOk ? new SpellCheck(SpellError.TierLocked, -1, g) : check) : L("UnknownGlyph");
-					if (hover && rightClick) {
-						knowledge.ToggleFavorite(g);
-						SoundEngine.PlaySound(SoundID.MenuTick);
-					}
+						tooltip = known ? GlyphTooltip(g, !tierOk ? new SpellCheck(SpellError.TierLocked, -1, g) : check) : GlyphTooltip(g, SpellCheck.Fine, L("UnknownGlyph"));
+					if (hover && rightClick)
+						OpenInHandbook(g);
 					if (hover && click && known && tierOk && check.Ok) {
 						if (swapForm)
 							spell.SetGlyphs(swapped);
@@ -449,6 +467,52 @@ namespace ArcaneSyntax.UI.Editor
 					}
 				}
 				Space(sb, 1f);
+			}
+		}
+
+		static readonly (EffectCategory? Category, string Name, string[] Icon)[] Filters = {
+			(null, "All", new[] { "#####", "#...#", "#.#.#", "#...#", "#####" }),
+			(EffectCategory.Damage, "Damage", new[] { "#...#", ".#.#.", "..#..", ".#.#.", "#...#" }),
+			(EffectCategory.States, "States", new[] { "..#..", ".###.", "#####", ".###.", "..#.." }),
+			(EffectCategory.Buffs, "Buffs", new[] { "..#..", "..#..", "#####", "..#..", "..#.." }),
+			(EffectCategory.World, "World", new[] { ".###.", "#.#.#", "#####", "#.#.#", ".###." }),
+		};
+
+		/// <summary>
+		/// Filter tabs sticking out above the right page: all effects, or one category. Art: <c>FilterTab</c>,
+		/// <c>FilterTab_Current</c> and the icons <c>Filter_&lt;Name&gt;</c> in <c>Assets/UI/Book</c>; drawn in code until then.
+		/// </summary>
+		void DrawEffectFilters(SpriteBatch sb) {
+			for (int i = 0; i < Filters.Length; i++) {
+				var (cat, name, icon) = Filters[i];
+				var r = BookLayout.FilterTab(i);
+				bool current = effectFilter == cat;
+				bool hover = !current && Hover(r);
+				var art = BookArt.ForTier(current ? BookArt.FilterTabCurrent : BookArt.FilterTab, book.Tier);
+				if (art != null)
+					sb.Draw(art, new Vector2(r.X, r.Y), hover ? Color.Lerp(Color.White, Gold, 0.3f) : Color.White);
+				else {
+					var leather = TabLeatherFor(book.Tier);
+					Rect(sb, r, current ? leather.Light : hover ? Color.Lerp(leather.Main, leather.Light, 0.5f) : leather.Main);
+					Border(sb, r, LeatherDark);
+					if (current)
+						Rect(sb, new Rectangle(r.X + 2, r.Bottom - 2, r.Width - 4, 1), Gold);
+				}
+				var iconArt = BookArt.Get("Filter_" + name);
+				if (iconArt != null)
+					sb.Draw(iconArt, new Vector2(r.Center.X - iconArt.Width / 2, r.Y + (r.Height - iconArt.Height) / 2 - 1), Color.White);
+				else
+					for (int y = 0; y < 5; y++)
+						for (int x = 0; x < 5; x++)
+							if (icon[y][x] == '#')
+								Rect(sb, new Rectangle(r.Center.X - 2 + x, r.Y + 2 + y, 1, 1), current ? Gold : Paper);
+				if (Hover(r))
+					tooltip = L("Filter" + name);
+				if (Clicked(r) && !current) {
+					effectFilter = cat;
+					scroll[GlyphKind.Effect] = 0;
+					SoundEngine.PlaySound(SoundID.MenuTick);
+				}
 			}
 		}
 
@@ -510,23 +574,43 @@ namespace ArcaneSyntax.UI.Editor
 			}
 		}
 
-		static readonly string[] StarShape = { "..#..", "#####", ".###.", ".#.#.", "#...#" };
+		/// <summary>
+		/// Library order: learned glyphs first, tier by tier (I before II), inside a tier in the order they were learned
+		/// (starters first), potions after the other glyphs; then the unlearned ones, potions last too of the book's tier and below in the registry order. A learned glyph
+		/// above the book's tier is still listed (locked); an unlearned one above it is not.
+		/// </summary>
+		List<Glyph> LibraryOrder(IEnumerable<Glyph> all, SpellbookPlayer books, GlyphKnowledgePlayer knowledge) {
+			var list = all.Select((g, i) => (g, i)).ToList();
+			static int Potion(Glyph g) => g is EffectGlyph { IsPotion: true } ? 1 : 0;
+			var known = list.Where(x => books.Knows(x.g))
+				.OrderBy(x => Potion(x.g)).ThenBy(x => x.g.BookTier).ThenBy(x => knowledge.LearnIndex(x.g)).ThenBy(x => x.i).Select(x => x.g);
+			var unknown = list.Where(x => !books.Knows(x.g) && x.g.BookTier <= book.Tier)
+				.OrderBy(x => Potion(x.g)).ThenBy(x => x.g.BookTier).ThenBy(x => x.i).Select(x => x.g);
+			return known.Concat(unknown).ToList();
+		}
 
-		/// <summary>A 5x5 favourite star (small pixels) with a dark outline.</summary>
-		static void Star(SpriteBatch sb, int x, int y) {
+		/// <summary>Right click on a glyph: its page in the handbook.</summary>
+		void OpenInHandbook(Glyph g) {
+			if (scribe || !handbook.ShowGlyph(g))
+				return;
+			help = true;
+			SoundEngine.PlaySound(SoundID.MenuTick);
+		}
+
+		static readonly string[] FreshShape = { "#", "#", "#", ".", "#" };
+
+		/// <summary>A just learned glyph: a small gold "!" with a dark outline in the top right corner.</summary>
+		static void FreshMark(SpriteBatch sb, Rectangle r) {
+			int x = r.Right - 4, y = r.Y + 2;
 			for (int pass = 0; pass < 2; pass++)
-				for (int py = 0; py < 5; py++)
-					for (int px = 0; px < 5; px++) {
-						if (StarShape[py][px] != '#')
-							continue;
-						if (pass == 0) {
-							Rect(sb, new Rectangle(x + px - 1, y + py, 3, 1), LeatherDark);
-							Rect(sb, new Rectangle(x + px, y + py - 1, 1, 3), LeatherDark);
-						}
-						else {
-							Rect(sb, new Rectangle(x + px, y + py, 1, 1), new Color(255, 214, 90));
-						}
-					}
+				for (int py = 0; py < 5; py++) {
+					if (FreshShape[py][0] != '#')
+						continue;
+					if (pass == 0)
+						Rect(sb, new Rectangle(x - 1, y + py - 1, 3, 3), LeatherDark);
+					else
+						Rect(sb, new Rectangle(x, y + py, 1, 1), new Color(255, 214, 90));
+				}
 		}
 
 		// --- Chain at the bottom of the left page ---
@@ -562,6 +646,8 @@ namespace ArcaneSyntax.UI.Editor
 						Border(sb, new Rectangle(r.X - 1, r.Y - 1, r.Width + 2, r.Height + 2), InkRed * 0.7f, 1);
 					if (hover && g != null)
 						tooltip = GlyphTooltip(g, SpellCheck.Fine, idle ? L("GlyphIdle") : idleDelay ? L("DelayIdle") : null);
+					if (hover && rightClick && g != null)
+						OpenInHandbook(g);
 					if (hover && click && !removed) {
 						spell.RemoveAt(i);
 						removed = true;

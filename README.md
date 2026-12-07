@@ -11,7 +11,7 @@ two, widen an explosion, make a bolt pierce or bounce. Almost any combination is
 in mana, damage or casting speed.
 
 ## Features
-- 101 glyphs: forms, effects and augments that combine freely.
+- 168 glyphs: forms, effects and augments that combine freely.
 - Five spellbooks, from the start of the game to after the Moon Lord. Each one fits longer chains and hits harder.
 - Glyphs are learned by crafting them at the Scribe's Desk or found in chests and dropped by enemies.
 - Spell scrolls: write a spell onto paper and hand it to a friend. Anyone can cast a scroll.

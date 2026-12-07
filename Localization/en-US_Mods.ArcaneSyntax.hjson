@@ -111,6 +111,27 @@ Items: {
 }
 
 Buffs: {
+	WeakenedBuff: {
+		DisplayName: Weakened
+		Description: Hits softer.
+	}
+
+	ChitinBuff: {
+		DisplayName: Chitin
+		Description: Less damage taken.
+		Layers: Damage taken −{0}%
+	}
+
+	ShadowDodgeBuff: {
+		DisplayName: Shadow Dodge
+		Description: The next hit misses.
+	}
+
+	ShadowSpentBuff: {
+		DisplayName: Shadow spent
+		Description: The shadow is not ready yet.
+	}
+
 	RewindSpent: {
 		DisplayName: Rewind spent
 		Description: Time is not ready to turn back yet.
@@ -118,6 +139,17 @@ Buffs: {
 }
 
 Projectiles: {
+	TrapRune.DisplayName: Trap rune
+	WaveBeam.DisplayName: Magic wave
+	RingWave.DisplayName: Ring of light
+	VineTip.DisplayName: Magic vine
+	BouncerBall.DisplayName: Magic ball
+	RainCloud.DisplayName: Magic cloud
+	RainDrop.DisplayName: Magic raindrop
+	Tentacle.DisplayName: Shadow tentacle
+	ChargeOrb.DisplayName: Charge
+	Fireball.DisplayName: Fireball
+	Dagger.DisplayName: Magic dagger
 	LaserBeam.DisplayName: Magic Beam
 	SporeBolt.DisplayName: Magic Spore
 	WispOrb.DisplayName: Wandering Wisp
@@ -145,6 +177,7 @@ Projectiles: {
 	SingularityOrb.DisplayName: Singularity
 	ShowerStar.DisplayName: Shower Star
 	CursorStrike.DisplayName: Cursor Strike
+	FireSmear.DisplayName: Fire Smear
 }
 
 Glyphs: {
@@ -160,7 +193,7 @@ Glyphs: {
 
 	RecallEffect: {
 		DisplayName: Recall
-		Description: Home, like a magic mirror.
+		Description: Home, like a magic mirror. From home, to your beacon.
 	}
 
 	HealEffect: {
@@ -615,7 +648,7 @@ Glyphs: {
 
 	SplitIIAugment: {
 		DisplayName: Split II
-		Description: Four times the bolts, damage cut like one Split.
+		Description: Four times the bolts, damage cut like two Splits.
 	}
 
 	RewindEffect: {
@@ -648,9 +681,344 @@ Glyphs: {
 		Description: After a hit the bolt flies to the next enemy. Twice per glyph.
 	}
 
-	FuseAugment: {
-		DisplayName: Fuse
-		Description: Form augments after it kick in later, in flight.
+	ArmorBreakAugment: {
+		DisplayName: Armor Break I
+		Description: Ignores 5 defense.
+	}
+
+	ArmorBreakIIAugment: {
+		DisplayName: Armor Break II
+		Description: Ignores 12 defense.
+	}
+
+	ArmorBreakIIIAugment: {
+		DisplayName: Armor Break III
+		Description: Ignores 20 defense.
+	}
+
+	ArmorBreakIVAugment: {
+		DisplayName: Armor Break IV
+		Description: Ignores 30 defense.
+	}
+
+	ArmorBreakVAugment: {
+		DisplayName: Armor Break V
+		Description: Ignores 45 defense.
+	}
+
+	PrecisionAugment: {
+		DisplayName: Precision
+		Description: +15% crit chance, weight 0.
+	}
+
+	EconomyAugment: {
+		DisplayName: Economy
+		Description: Half the mana, 25% weaker.
+	}
+
+	OilEffect: {
+		DisplayName: Oil
+		Description: Fire hurts the target more.
+	}
+
+	TorchEffect: {
+		DisplayName: Torch
+		Description: Places a real torch.
+	}
+
+	RopeEffect: {
+		DisplayName: Rope
+		Description: A rope down to the ground for a minute.
+	}
+
+	MagicPlatformEffect: {
+		DisplayName: Magic Platform
+		Description: A temporary platform to stand on.
+	}
+
+	GatherEffect: {
+		DisplayName: Gather
+		Description: Pulls items to you.
+	}
+
+	ObsidianSkinEffect: {
+		DisplayName: Obsidian Skin
+		Description: Immunity to lava.
+	}
+
+	MiningEffect: {
+		DisplayName: Mining
+		Description: Faster digging.
+	}
+
+	GillsEffect: {
+		DisplayName: Gills
+		Description: Breathe underwater.
+	}
+
+	WaterWalkingEffect: {
+		DisplayName: Water Walking
+		Description: Walk on liquids.
+	}
+
+	LoveEffect: {
+		DisplayName: Love
+		Description: Hearts float around you.
+	}
+
+	StinkEffect: {
+		DisplayName: Stink
+		Description: You stink: others see you from afar.
+	}
+
+	GenderChangeEffect: {
+		DisplayName: Gender Change
+		Description: Changes your character's gender.
+	}
+
+	ShineEffect: {
+		DisplayName: Shine
+		Description: You emit light.
+	}
+
+	NightOwlEffect: {
+		DisplayName: Night Owl
+		Description: Better vision in the dark.
+	}
+
+	BuilderEffect: {
+		DisplayName: Builder
+		Description: Faster placement, longer reach.
+	}
+
+	FlipperEffect: {
+		DisplayName: Flipper
+		Description: Swim in liquids.
+	}
+
+	HunterEffect: {
+		DisplayName: Hunter
+		Description: Shows enemies around.
+	}
+
+	DangersenseEffect: {
+		DisplayName: Dangersense
+		Description: Shows traps and hazards.
+	}
+
+	CalmEffect: {
+		DisplayName: Calm
+		Description: Fewer enemies spawn.
+	}
+
+	FishingEffect: {
+		DisplayName: Fishing
+		Description: +15 fishing power.
+	}
+
+	SonarEffect: {
+		DisplayName: Sonar
+		Description: Shows what is on the hook.
+	}
+
+	CrateEffect: {
+		DisplayName: Crate
+		Description: More crates when fishing.
+	}
+
+	WarmthEffect: {
+		DisplayName: Warmth
+		Description: Less damage from cold.
+	}
+
+	BiomeSightEffect: {
+		DisplayName: Biome Sight
+		Description: Shows evil and hallowed blocks.
+	}
+
+	HeartreachEffect: {
+		DisplayName: Heartreach
+		Description: Hearts are picked up from afar.
+	}
+
+	ManaRegenerationEffect: {
+		DisplayName: Mana Regeneration
+		Description: Faster mana regeneration.
+	}
+
+	InfernoEffect: {
+		DisplayName: Inferno
+		Description: Ignites nearby enemies.
+	}
+
+	TitanEffect: {
+		DisplayName: Titan
+		Description: Stronger knockback.
+	}
+
+	BattleEffect: {
+		DisplayName: Battle
+		Description: More enemies spawn.
+	}
+
+	ArcheryEffect: {
+		DisplayName: Archery
+		Description: +10% arrow damage and speed.
+	}
+
+	SummoningEffect: {
+		DisplayName: Summoning
+		Description: +1 minion.
+	}
+
+	IronskinEffect: {
+		DisplayName: Ironskin
+		Description: +8 defense.
+	}
+
+	SwiftnessEffect: {
+		DisplayName: Swiftness
+		Description: Run faster.
+	}
+
+	RegenerationEffect: {
+		DisplayName: Regeneration
+		Description: Regenerates life.
+	}
+
+	GravityEffect: {
+		DisplayName: Gravity
+		Description: Flip gravity.
+	}
+
+	WormholeEffect: {
+		DisplayName: Wormhole
+		Description: Teleport to an ally.
+	}
+
+	WeaknessEffect: {
+		DisplayName: Weakness
+		Description: The target hits softer.
+	}
+
+	GrowthEffect: {
+		DisplayName: Growth
+		Description: Grows trees, grass and herbs.
+	}
+
+	BeesEffect: {
+		DisplayName: Bees
+		Description: Releases bees.
+	}
+
+	BeaconEffect: {
+		DisplayName: Beacon
+		Description: Sets a temporary spawn point for one death.
+	}
+
+	PylonEffect: {
+		DisplayName: Pylon
+		Description: Places your own pylon.
+	}
+
+	ContagionEffect: {
+		DisplayName: Contagion
+		Description: The target's debuffs jump to its neighbours.
+	}
+
+	MidasEffect: {
+		DisplayName: Midas
+		Description: The target drops more coins.
+	}
+
+	SundialEffect: {
+		DisplayName: Sundial
+		Description: Speeds time up to dawn.
+	}
+
+	CorruptionEffect: {
+		DisplayName: Corruption
+		Description: Turns blocks into the Corruption.
+	}
+
+	CrimsonEffect: {
+		DisplayName: Crimson
+		Description: Turns blocks into the Crimson.
+	}
+
+	HallowEffect: {
+		DisplayName: Hallow
+		Description: Turns blocks into the Hallow.
+	}
+
+	PurificationEffect: {
+		DisplayName: Purification
+		Description: Purifies blocks.
+	}
+
+	MushroomEffect: {
+		DisplayName: Mushroom
+		Description: Turns blocks into a mushroom biome.
+	}
+
+	ShimmerEffect: {
+		DisplayName: Shimmer
+		Description: Places shimmer like a bucket.
+	}
+
+	BeetleEffect: {
+		DisplayName: Chitin
+		Description: A shell: less damage taken, up to 3 layers.
+	}
+
+	ShadowDodgeEffect: {
+		DisplayName: Shadow Dodge
+		Description: Dodge the next hit.
+	}
+
+	TrapForm: {
+		DisplayName: Trap
+		Description: A rune on the ground fires on an enemy.
+	}
+
+	WaveForm: {
+		DisplayName: Wave
+		Description: A slow crescent beam.
+	}
+
+	RingForm: {
+		DisplayName: Ring
+		Description: A ring of light spreads from you.
+	}
+
+	VineForm: {
+		DisplayName: Vine
+		Description: A thorn grows to the cursor through blocks.
+	}
+
+	BouncerForm: {
+		DisplayName: Bouncer
+		Description: A ball bounces off floors and walls.
+	}
+
+	RainForm: {
+		DisplayName: Rain
+		Description: A cloud above the cursor rains.
+	}
+
+	TentaclesForm: {
+		DisplayName: Tentacles
+		Description: Shadow tentacles crawl to the cursor.
+	}
+
+	ChargeForm: {
+		DisplayName: Charge
+		Description: Hold to charge a fireball.
+	}
+
+	DaggersForm: {
+		DisplayName: Daggers
+		Description: Daggers from behind you fly at the cursor.
 	}
 }
 
@@ -669,6 +1037,11 @@ Book: {
 }
 
 Editor: {
+	FilterAll: All effects
+	FilterDamage: Damage
+	FilterStates: States
+	FilterBuffs: Buffs
+	FilterWorld: World
 	ScrollUnnamed: Unnamed scroll
 	Inscribe: Inscribe x{0}
 	ScrollCount: Scrolls
@@ -691,7 +1064,7 @@ Editor: {
 	Clear: Clear
 	Active: Active
 	MakeActive: Select
-	UnknownGlyph: Glyph not learned yet
+	UnknownGlyph: Glyph not learned yet (right click: its handbook page)
 	DelayIdle: This Delay delays nothing and does not speed up the cast.
 	GlyphIdle: Does nothing here: it stays in the spell, costs its mana and does nothing.
 }

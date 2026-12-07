@@ -11,7 +11,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.StarShower
 	/// fan, all passing through the cursor point and on beyond it. Stars fire <see cref="Gap"/> ticks apart, left to right;
 	/// the next volley goes right to left, with slightly random angles. Each star runs the chain at <see cref="StarDamage"/>
 	/// on every creature on its path (once per star), so a target at the cursor takes the whole volley; a miss does nothing.
-	/// Split adds stars to the same fan and the volley's damage is shared among all stars; Radius widens the hit, Accelerate
+	/// Split adds stars to the same fan and the volley's damage (+10% per Split) is shared among all stars; Radius widens the hit, Accelerate
 	/// speeds the fall. Flight and drawing: <see cref="ShowerStar"/>.
 	/// </summary>
 	public class StarShowerForm : FormGlyph
@@ -27,7 +27,7 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.StarShower
 
 		/// <summary>Stars per volley, ticks between stars, damage of each.</summary>
 		public const int Stars = 5, Gap = 2;
-		public const float StarDamage = 0.9f;
+		public const float StarDamage = 0.75f;
 
 		/// <summary>Fan step between neighbouring stars (rad) and angle jitter.</summary>
 		const float FanStep = 0.15f, Jitter = 0.04f;
@@ -41,8 +41,12 @@ namespace ArcaneSyntax.Glyphs.Tier5.Forms.StarShower
 			var stats = cast.Spell.FormStats;
 			cast.InFlight = true;
 			int lines = Stars * GlyphStats.SplitParts(stats.Split);
-			// the volley's damage is shared among all stars: Split adds stars, not damage on the cursor target
-			cast.DamageScale *= StarDamage * stats.SpreadPenalty * Stars / lines;
+			// the volley's damage is shared among all stars, plus Split's usual bonus (110 / 120 / 130%): every star passes
+			// the cursor, so Split must not also take its per-part cut (that charged it twice and halved the volley)
+			float otherCuts = stats.SpreadPenalty / stats.SplitPenalty;   // Radius etc.
+			float splitTotal = 1f + GlyphStats.SplitBonus * System.Math.Min(stats.Split, 3);
+			cast.DamageScale *= StarDamage * otherCuts * splitTotal * Stars / lines;
+			cast.DigChance *= stats.SpreadPenalty;
 			int who = cast.Caster.whoAmI;
 			bool back = reverse[who];
 			reverse[who] = !back;

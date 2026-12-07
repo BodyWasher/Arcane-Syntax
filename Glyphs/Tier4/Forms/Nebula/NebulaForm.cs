@@ -19,13 +19,13 @@ namespace ArcaneSyntax.Glyphs.Tier4.Forms.Nebula
 		public override SpellTarget Produces => SpellTarget.Creature | SpellTarget.Tile | SpellTarget.Point;
 		public override bool HomesBySelf => true;   // turns toward targets by itself: Split parts deal 25%, as with Homing
 
-		public override int UseTime => 16;
+		public override int UseTime => Main.rand.Next(10, 13);   // 10-12 at random: some casts come faster, some slower (user)
 		public override int PlaceholderIcon => ItemID.NebulaBlaze;
 		public override Color InkColor => new(235, 90, 200);
 		public override AugmentStat AcceptedAugments => SpellBolt.FlyingAugments;
 
 		/// <summary>Damage for a single target and a slow cast: above normal.</summary>
-		public const float NebulaDamage = 1.3f;
+		public const float NebulaDamage = 1.5f;
 
 		/// <summary>Speed per update (3 updates per tick).</summary>
 		public const float Speed = 5f;
